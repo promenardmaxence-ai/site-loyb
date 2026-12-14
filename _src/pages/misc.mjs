@@ -1,0 +1,184 @@
+import { SITE } from '../site.mjs';
+import { ICON, VITRINE, SEO, pic, SERVICES, todo } from '../layout.mjs';
+
+const a = SITE.address;
+const mail = `<a href="mailto:${SITE.email}">${SITE.email}</a>`;
+
+export default [
+// =====================================================================
+{
+  path: '/a-propos.html',
+  title: 'À propos — Maxence Ménard, créateur de sites à Rouen | Loyb',
+  description: 'Derrière Loyb : Maxence Ménard, créateur de sites internet et référenceur à Rouen. Un seul interlocuteur, une méthode en quatre étapes.',
+  crumbs: [['À propos']],
+  hero: {
+    eyebrow: 'À propos',
+    h1: 'Un interlocuteur, pas un <em>service client</em>',
+    lede: 'Loyb, c’est une seule personne : Maxence Ménard. Vous parlez à celui qui conçoit, qui code et qui référence votre site.',
+    meta: '<span><b>5 ans</b> d’expérience</span><span><b>+40</b> projets livrés</span><span><b>2022</b> création du studio</span><span><b>Rouen</b>, Seine-Maritime</span>',
+  },
+  schema: [{ '@context': 'https://schema.org', '@type': 'AboutPage', url: SITE.url + '/a-propos.html', mainEntity: { '@type': 'Person', name: SITE.owner, jobTitle: 'Créateur de sites internet et référenceur', worksFor: { '@type': 'Organization', '@id': SITE.url + '/#loyb', name: 'Loyb' }, image: SITE.url + '/img/w/maxence-900.webp', address: { '@type': 'PostalAddress', addressLocality: a.city, addressCountry: 'FR' } } }],
+  body: `
+<section>
+  <div class="wrap split">
+    <figure class="reveal" style="margin:0;border-radius:var(--r-l);overflow:hidden;max-width:520px">${pic('maxence', 'Maxence Ménard, fondateur de Loyb, à Rouen', { sizes: '(min-width: 960px) 520px, 92vw' })}</figure>
+    <div class="prose">
+      <h2>Le parcours</h2>
+      <p>J'ai lancé Loyb en 2022 pour créer des sites internet pour des indépendants et des petites structures de la région rouennaise. Depuis, plus de quarante projets — cabinets de bien-être, conciergerie, enseigniste, créatrice de bijoux — avec la même exigence : un site n'est pas un objet de décoration, c'est un outil qui doit ramener des clients.</p>
+      <p>C'est pour ça que je ne sépare jamais le design du référencement. Un beau site que personne ne trouve ne sert à rien ; un site bien référencé qui n'inspire pas confiance ne convertit pas. Les deux se construisent ensemble, dès la première maquette.</p>
+      <p>Je forme aussi : écoles de communication, chefs d'entreprise et équipes. Transmettre oblige à clarifier sa méthode, et ça rend meilleur sur les projets.</p>
+      ${todo('Cohérence des chiffres', 'Le site indique « 5 ans d’expérience » et « studio créé en 2022 ». À confirmer (expérience antérieure à Loyb ?) pour que les deux informations ne paraissent pas contradictoires.')}
+    </div>
+  </div>
+</section>
+<section class="white">
+  <div class="wrap">
+    <div class="split wide-right" style="align-items:start">
+      <div class="sec-head" style="margin:0"><span class="eyebrow">La méthode</span><h2>Quatre étapes, aucune <em>surprise</em></h2><p class="lede">Des livrables à chaque étape, et une facture qui correspond au devis.</p></div>
+      <ol class="steps">
+        <li class="reveal"><h3>Découverte</h3><p>Un appel de vingt minutes, gratuit. Vos objectifs, votre clientèle, vos concurrents, vos contraintes. Vous repartez avec un avis honnête sur la pertinence du projet.</p></li>
+        <li class="reveal"><h3>Conception</h3><p>Arborescence, maquettes et choix éditoriaux. Rien n’est développé tant que vous n’avez pas validé ce que vous allez recevoir.</p></li>
+        <li class="reveal"><h3>Développement</h3><p>Intégration et référencement menés ensemble : structure des pages, balises, vitesse, version mobile, données structurées.</p></li>
+        <li class="reveal"><h3>Lancement</h3><p>Mise en ligne, tests, déclaration à Google, prise en main. Trente jours de garantie, puis un suivi si vous le souhaitez.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>`,
+  seeAlso: [['/realisations.html', 'Voir les réalisations', 'Portfolio'], ['/creation-site-internet-rouen.html', 'Création de site internet', 'Service'], ['/formateur-creation-site-web-rouen.html', 'Formation création de site web', 'Service']],
+},
+// =====================================================================
+{
+  path: '/contact.html',
+  title: 'Contact — Devis gratuit sous 24 h | Loyb, Rouen',
+  description: `Contactez Loyb à Rouen pour votre site internet ou votre référencement : ${SITE.phone}, devis gratuit sous 24 h, premier échange sans engagement.`,
+  crumbs: [['Contact']],
+  hero: { eyebrow: 'Contact', h1: 'Parlons de votre <em>projet</em>', lede: 'Un échange de vingt minutes suffit pour savoir si le projet tient debout, ce qu’il coûte et combien de temps il demande. C’est gratuit et sans engagement.', ctas: false },
+  schema: [{ '@context': 'https://schema.org', '@type': 'ContactPage', url: SITE.url + '/contact.html', mainEntity: { '@type': 'ProfessionalService', '@id': SITE.url + '/#loyb', name: 'Loyb', telephone: SITE.phoneIntl, email: SITE.email, address: { '@type': 'PostalAddress', streetAddress: a.street, postalCode: a.postalCode, addressLocality: a.city, addressCountry: 'FR' } } }],
+  body: `
+<section>
+  <div class="wrap contact-grid">
+    <div>
+      <div class="contact-list">
+        <a href="tel:${SITE.phoneIntl}"><small>Téléphone</small><b>${SITE.phone}</b><span class="small">Du lundi au vendredi</span></a>
+        <a href="mailto:${SITE.email}"><small>E-mail</small><b style="font-size:clamp(20px,2.4vw,28px);word-break:break-all">${SITE.email}</b><span class="small">Réponse sous 24 heures ouvrées</span></a>
+        <div><small>Adresse</small><b>${a.street}</b><span class="small">${a.postalCode} ${a.city}, Seine-Maritime</span></div>
+      </div>
+      <p class="small" style="margin-top:24px">J’interviens à Rouen, Elbeuf, Sotteville-lès-Rouen, Mont-Saint-Aignan, Le Havre, et à distance partout en France.</p>
+    </div>
+    <form class="form reveal" action="mailto:${SITE.email}" method="post" enctype="text/plain">
+      <h2 style="font-size:clamp(30px,3vw,40px)">Demander un devis gratuit</h2>
+      <div class="two">
+        <div class="field"><label for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="name" required></div>
+        <div class="field"><label for="entreprise">Entreprise</label><input type="text" id="entreprise" name="entreprise" autocomplete="organization"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+        <div class="field"><label for="tel">Téléphone</label><input type="tel" id="tel" name="tel" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="sujet">Votre besoin</label>
+        <select id="sujet" name="sujet">${SERVICES.map((s) => `<option>${s.label}</option>`).join('')}<option>Formation</option><option>Autre</option></select></div>
+      <div class="field"><label for="message">Votre projet</label><textarea id="message" name="message" required placeholder="Votre activité, ce que vous cherchez à obtenir, votre échéance…"></textarea></div>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Envoyer la demande ${ICON.arrow}</button>
+      <p class="small">Le formulaire ouvre votre messagerie avec votre demande pré-remplie. Vos données servent uniquement à vous répondre : voir la <a href="/politique-confidentialite.html" style="color:var(--blue)">politique de confidentialité</a>.</p>
+    </form>
+  </div>
+</section>`,
+  faq: [
+    ['Quel est votre délai de réalisation ?', 'Un site vitrine est livré en 2 à 4 semaines à partir du moment où les textes et les photos sont disponibles. Une boutique en ligne demande en général 6 à 10 semaines.'],
+    ['Quels sont vos tarifs ?', `Un site vitrine démarre à ${VITRINE}, design sur mesure et fondations du référencement comprises. Le référencement naturel démarre à ${SEO}/mois avec un engagement de 3 mois. Le devis détaillé est gratuit.`],
+    ['Proposez-vous un suivi après la mise en ligne ?', 'Oui. Chaque projet inclut 30 jours de garantie, puis une maintenance ou un suivi SEO si vous le souhaitez, sans obligation.'],
+    ['Intervenez-vous uniquement à Rouen ?', `Je suis basé au ${a.street} à Rouen et j’interviens dans toute la Seine-Maritime et la Normandie, et à distance au-delà.`],
+  ],
+  faqTitle: 'Ce qu’on me demande le plus <em>souvent</em>',
+  cta: false,
+},
+// =====================================================================
+{
+  path: '/mentions-legales.html',
+  title: 'Mentions légales | Loyb',
+  description: 'Mentions légales du site loyb.fr : éditeur, directeur de la publication, entreprise, hébergeur et propriété intellectuelle.',
+  crumbs: [['Mentions légales']],
+  hero: { h1: 'Mentions légales', lede: 'Dernière mise à jour : 14 décembre 2026', ctas: false },
+  body: `<section><div class="wrap prose">
+<h2>1. Éditeur du site</h2>
+<p>Le site loyb.fr est édité par ${SITE.owner}, sous la marque Loyb.</p>
+<ul><li>Adresse : ${a.street}, ${a.postalCode} ${a.city}, France</li><li>E-mail : ${mail}</li><li>Téléphone : ${SITE.phone}</li></ul>
+<h2>2. Directeur de la publication</h2>
+<p>${SITE.owner}, responsable de la publication et de la gestion technique du site.</p>
+<h2>3. Entreprise</h2>
+<p>L’entreprise est gérée par Céléna Chevet.</p>
+<ul><li>SIREN : 983 900 788</li><li>Adresse : ${a.street}, ${a.postalCode} ${a.city}, France</li></ul>
+<h2>4. Hébergeur</h2>
+<ul><li>Hostinger International Ltd.</li><li>61 Lordou Vironos Street, 6023 Larnaca, Chypre</li><li>Site web : <a href="https://www.hostinger.fr" target="_blank" rel="noopener">www.hostinger.fr</a></li></ul>
+<h2>5. Propriété intellectuelle</h2>
+<p>L’ensemble des éléments présents sur le site loyb.fr (textes, images, logos, graphismes, structure, code) est la propriété exclusive de Loyb, sauf mention contraire. Les captures d’écran des sites clients présentés dans les réalisations restent la propriété de leurs titulaires respectifs.</p>
+<p>Toute reproduction, représentation, modification, publication ou adaptation, totale ou partielle, est interdite sans autorisation écrite préalable.</p>
+<h2>6. Responsabilité</h2>
+<p>Loyb met tout en œuvre pour fournir des informations fiables et à jour. Des erreurs ou omissions peuvent toutefois survenir : l’utilisateur est invité à signaler toute inexactitude à l’adresse e-mail indiquée ci-dessus. Loyb ne saurait être tenu responsable des dommages directs ou indirects liés à l’utilisation du site.</p>
+<h2>7. Liens externes</h2>
+<p>Le site peut contenir des liens vers des sites tiers. Loyb n’est pas responsable de leur contenu, de leurs politiques de confidentialité ou de leurs pratiques.</p>
+<h2>8. Droit applicable</h2>
+<p>Les présentes mentions légales sont soumises au droit français. En cas de litige, compétence est attribuée aux tribunaux français.</p>
+<h2>9. Contact</h2>
+<p>Pour toute question relative au site ou à ses services : ${mail}</p>
+</div></section>`,
+  cta: false,
+},
+// =====================================================================
+{
+  path: '/politique-confidentialite.html',
+  title: 'Politique de confidentialité | Loyb',
+  description: 'Politique de confidentialité de loyb.fr : données collectées, finalités, durée de conservation, cookies et droits des utilisateurs (RGPD).',
+  crumbs: [['Politique de confidentialité']],
+  hero: { h1: 'Politique de confidentialité', lede: 'Dernière mise à jour : 14 décembre 2026', ctas: false },
+  body: `<section><div class="wrap prose">
+<p>Chez Loyb, nous attachons une grande importance à la protection de vos données personnelles. Cette politique vous informe, en toute transparence, sur la manière dont vos informations sont collectées, utilisées et protégées lors de votre visite sur loyb.fr.</p>
+<h2>1. Responsable du traitement</h2>
+<p>Le responsable du traitement est ${SITE.owner}, éditeur et directeur de la publication du site loyb.fr.</p>
+<ul><li>Adresse : ${a.street}, ${a.postalCode} ${a.city}, France</li><li>Contact : ${mail}</li><li>Téléphone : ${SITE.phone}</li></ul>
+<p>L’entreprise est gérée par Céléna Chevet (SIREN 983 900 788).</p>
+<h2>2. Données collectées</h2>
+<ul><li>Via le formulaire de contact : nom, entreprise, e-mail, téléphone, message.</li><li>Via la navigation : adresse IP, type de navigateur, pages consultées, durée de la visite (mesure d’audience via Google Analytics).</li></ul>
+<h2>3. Finalités du traitement</h2>
+<ul><li>Répondre à vos demandes de devis ou d’informations.</li><li>Améliorer la qualité du site et de nos services.</li><li>Réaliser des statistiques de fréquentation.</li></ul>
+<p>Aucune donnée n’est revendue ni transmise à des tiers à des fins commerciales.</p>
+<h2>4. Base légale</h2>
+<p>Le traitement repose sur votre consentement (formulaire de contact, cookies) et sur l’intérêt légitime de Loyb à assurer le bon fonctionnement et l’amélioration de son site.</p>
+<h2>5. Durée de conservation</h2>
+<ul><li>Données de contact : 3 ans après le dernier échange.</li><li>Données de navigation (Google Analytics) : 14 mois maximum.</li><li>Données contractuelles (clients) : 10 ans (obligation légale comptable).</li></ul>
+<h2>6. Cookies</h2>
+<p>Le site utilise des cookies de mesure d’audience (Google Analytics, cookies tiers). Vous pouvez les désactiver à tout moment dans les paramètres de votre navigateur.</p>
+${todo('Bandeau cookies', 'Les cookies Google Analytics nécessitent un consentement préalable selon les recommandations de la CNIL. Prévoir un bandeau de consentement, ou une configuration d’Analytics exemptée de consentement.')}
+<h2>7. Vos droits (RGPD)</h2>
+<p>Conformément au Règlement général sur la protection des données et à la loi Informatique et Libertés, vous disposez des droits d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité.</p>
+<p>Pour les exercer : ${mail}. Vous pouvez également introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>).</p>
+<h2>8. Sécurité des données</h2>
+<p>Nous mettons en œuvre les mesures techniques et organisationnelles nécessaires pour protéger vos données contre toute perte, altération ou accès non autorisé. Le site est hébergé par Hostinger.</p>
+<h2>9. Modifications</h2>
+<p>Cette politique peut être modifiée pour rester conforme aux évolutions légales et techniques. La version en vigueur est celle publiée sur cette page.</p>
+<h2>10. Contact</h2>
+<p>Pour toute question relative à cette politique ou à vos données : ${mail}</p>
+</div></section>`,
+  cta: false,
+},
+// =====================================================================
+{
+  path: '/404.html',
+  title: 'Page introuvable | Loyb',
+  description: 'Cette page n’existe pas ou a été déplacée. Retrouvez les services, les réalisations et le blog de Loyb, créateur de sites internet à Rouen.',
+  noindex: true,
+  og: 'index',
+  heroHtml: `<header class="hero dark e404">
+  <div class="wrap">
+    <div class="code" aria-hidden="true">404</div>
+    <h1 style="font-size:clamp(40px,6vw,76px);max-width:16ch">Cette page s’est <em>égarée</em>.</h1>
+    <p class="lede">Elle n’existe pas ou a changé d’adresse. Voici de quoi retrouver votre chemin.</p>
+    <div class="row"><a class="btn btn-primary" href="/">Retour à l’accueil ${ICON.arrow}</a><a class="btn btn-ghost" href="/realisations.html">Voir les réalisations</a></div>
+    <ul class="grid g3" style="list-style:none;margin-top:56px">
+      ${SERVICES.map((s) => `<li><a class="card" href="${s.href}" style="padding:22px 24px"><span class="ico">${ICON[s.icon]}</span><h2 style="font-family:var(--sans);font-size:18px;font-weight:600">${s.label}</h2><p>${s.short}</p></a></li>`).join('')}
+    </ul>
+  </div>
+</header>`,
+  cta: false,
+},
+];

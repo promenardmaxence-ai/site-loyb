@@ -9,7 +9,7 @@ git commit -q -m "$1
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || echo "(rien à committer)"
 GIT_TERMINAL_PROMPT=0 git push -q origin main
-curl -s -o /dev/null -w "webhook Hostinger : %{http_code}\n" -X POST "$(cat .deploy-webhook)"
+curl -s -o /dev/null -w "webhook Hostinger : %{http_code}\n" -X POST -H "Content-Type: application/json" -d "{}" "$(cat .deploy-webhook)"
 sleep 25
 local_size=$(wc -c < index.html | tr -d ' ')
 live_size=$(curl -s "https://loyb.fr/?v=$(date +%s)" | wc -c | tr -d ' ')

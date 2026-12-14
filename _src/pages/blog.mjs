@@ -1,0 +1,360 @@
+import { SITE } from '../site.mjs';
+import { ICON, VITRINE, SEO, pic, articleSchema, todo, esc } from '../layout.mjs';
+import { POSTS } from './posts-index.mjs';
+
+// Passer DRAFT à false une fois les 4 nouveaux articles relus : ils seront indexés et ajoutés au sitemap.
+const DRAFT = true;
+
+const toc = (items) => `<nav class="toc" aria-label="Sommaire"><h2>Sommaire</h2><ol>${items.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>`;
+const draftNote = DRAFT ? `<p class="draft" role="note"><b>Premier jet — en cours de relecture.</b> Cet article n’est pas encore définitif.</p>` : '';
+
+function article({ path, cat, h1, lede, date, dateLabel, modified, read, tocItems, body, seeAlso, draft = DRAFT, description, title }) {
+  const pg = {
+    path, title, description, ogType: 'article', noindex: draft,
+    crumbs: [['Blog', '/actualites.html'], [h1.replace(/<[^>]+>/g, '')]],
+    hero: {
+      eyebrow: cat, h1, lede, ctas: false,
+      extra: `<div class="article-meta"><span>Par <b>${SITE.owner}</b></span><span>Publié le <time datetime="${date}">${dateLabel}</time></span>${modified ? `<span>Mis à jour le <time datetime="${modified}">${new Date(modified).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</time></span>` : ''}<span>${read} de lecture</span></div>`,
+    },
+    lastmod: modified || date,
+    body: `<section><div class="wrap layout-aside">
+  <article class="prose">
+    ${draft ? draftNote : ''}
+    ${body}
+    <p style="margin-top:2.4em" class="small">Article rédigé par <a href="/a-propos.html">${SITE.owner}</a>, créateur de sites internet et référenceur à Rouen.</p>
+  </article>
+  <aside>${toc(tocItems)}
+    <div class="aside-card" style="margin-top:18px"><h3>Un projet ?</h3><p>Devis gratuit sous 24 h, premier échange sans engagement.</p><a class="btn btn-primary" href="/contact.html">Demander un devis gratuit</a></div>
+  </aside>
+</div></section>`,
+    seeAlso,
+    cta: { title: 'Besoin d’un avis sur votre <em>site</em> ?' },
+  };
+  pg.schema = [articleSchema(pg, { published: date, modified })];
+  return pg;
+}
+
+export default [
+// =====================================================================  liste du blog
+{
+  path: '/actualites.html',
+  title: 'Blog — Conseils site internet & SEO à Rouen | Loyb',
+  description: 'Le blog de Loyb : conseils pour créer un site internet, apparaître sur Google et attirer des clients à Rouen et en Normandie. Articles et projets.',
+  crumbs: [['Blog']],
+  hero: {
+    eyebrow: 'Blog',
+    h1: 'Conseils pour être <em>trouvé</em> et choisi',
+    lede: 'Création de site, référencement naturel, fiche Google, réseaux sociaux : des articles concrets pour les entreprises de Rouen et de Normandie, sans jargon.',
+    ctas: false,
+  },
+  schema: [{ '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog Loyb', url: SITE.url + '/actualites.html', inLanguage: 'fr-FR', publisher: { '@type': 'Organization', name: 'Loyb' }, blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: SITE.url + p.href, datePublished: p.date, author: { '@type': 'Person', name: SITE.owner } })) }],
+  body: `
+<section>
+  <div class="wrap">
+    <div class="posts">
+      ${POSTS.map((p, i) => `<a class="post reveal${i === 0 ? ' featured' : ''}" href="${p.href}"><span class="meta">${p.cat} · <time datetime="${p.date}">${p.dateLabel}</time> · ${p.read}</span><h2>${p.title}</h2><p>${p.excerpt}</p><span class="link">Lire l'article</span></a>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Sur les réseaux</span><h2>Projets & <em>publications</em></h2><p class="lede">Les dernières vidéos réalisées pour des clients, et les conseils publiés sur Instagram.</p></div>
+    <div class="social-posts">
+      <a class="social-post reveal" href="https://www.facebook.com/share/r/1ECQhCm1pM/" target="_blank" rel="noopener"><div><span class="small">Projet · 4 août 2026</span><h3>Nouveau client : Jean-Manuel Millin, gestion de patrimoine</h3><p>Première vidéo réalisée avec le directeur d’une agence Allianz spécialisée en gestion de patrimoine : l’épargne, une question de stratégie plus que de revenus.</p><span class="link">Voir la vidéo</span></div></a>
+      <a class="social-post reveal" href="https://www.instagram.com/p/DXHj9Wbic8H/" target="_blank" rel="noopener">${pic('eclat-soda', "Vidéo réalisée pour L'éclat de soi sur les petites habitudes alimentaires", { sizes: '(min-width:760px) 33vw, 92vw' })}<div><span class="small">Projet · 15 avril 2026</span><h3>L’éclat de soi : les petites habitudes qui changent tout</h3><p>Une vidéo courte pour les réseaux de L’éclat de soi sur l’impact des habitudes répétées.</p><span class="link">Voir la vidéo</span></div></a>
+      <a class="social-post reveal" href="https://www.instagram.com/p/DW9Q1mKAEBA/" target="_blank" rel="noopener">${pic('eclat-video', "Vidéo réalisée pour L'éclat de soi : un repas simple et équilibré", { sizes: '(min-width:760px) 33vw, 92vw' })}<div><span class="small">Projet · 10 avril 2026</span><h3>L’éclat de soi : un repas simple et équilibré</h3><p>Des produits bruts, une cuisson simple : une vidéo conseil tournée pour les réseaux sociaux du cabinet.</p><span class="link">Voir la vidéo</span></div></a>
+      <a class="social-post reveal" href="${SITE.social.instagram}" target="_blank" rel="noopener">${pic('meilleur-commercial', 'Visuel Loyb : votre site web donne-t-il envie de vous contacter ?', { sizes: '(min-width:760px) 33vw, 92vw' })}<div><span class="small">Conseil · Juillet 2026</span><h3>Votre site donne-t-il envie de vous contacter ?</h3><p>En quelques secondes, un visiteur décide de rester ou de partir chez la concurrence.</p><span class="link">Voir sur Instagram</span></div></a>
+      <a class="social-post reveal" href="${SITE.social.instagram}" target="_blank" rel="noopener">${pic('stat-81', 'Visuel Loyb : la plupart des clients cherchent une entreprise en ligne avant de la contacter', { sizes: '(min-width:760px) 33vw, 92vw' })}<div><span class="small">À la une · Juillet 2026</span><h3>Vos clients vous cherchent en ligne avant d’appeler</h3><p>Un site professionnel, rapide et bien référencé fait la différence avant même le premier contact.</p><span class="link">Voir sur Instagram</span></div></a>
+      <a class="social-post reveal" href="${SITE.social.instagram}" target="_blank" rel="noopener">${pic('seo-vs-pub', 'Visuel Loyb : référencement naturel ou publicité payante', { sizes: '(min-width:760px) 33vw, 92vw' })}<div><span class="small">Conseil · Avril 2026</span><h3>Référencement naturel ou publicité ?</h3><p>La publicité, c’est louer une vitrine. Le référencement, c’est en être propriétaire.</p><span class="link">Voir sur Instagram</span></div></a>
+    </div>
+    <div style="margin-top:24px">${todo('Vidéo Jean-Manuel Millin', 'Les fichiers img/millin-patrimoine.mp4 et .png référencés par l’ancienne page sont absents du projet : à fournir pour afficher un aperçu.')}</div>
+  </div>
+</section>`,
+  seeAlso: [
+    ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
+    ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
+    ['/realisations/les-lupalines.html', 'Étude de cas : Les Lupalines', 'Réalisation'],
+  ],
+},
+// =====================================================================  article existant : prix
+article({
+  path: '/article-prix-site-web-rouen.html', draft: false,
+  title: 'Prix d’un site web à Rouen en 2026 : combien prévoir ?',
+  description: `Prix d'un site web professionnel à Rouen en 2026 : site vitrine, e-commerce, landing page. Les tarifs du marché et ce qui les fait varier.`,
+  cat: 'Création de site', h1: 'Combien coûte un site web professionnel à <em>Rouen</em> en 2026 ?',
+  lede: 'Un site vitrine peut coûter 300 € chez un freelance débutant ou 8 000 € dans une grande agence. Entre les deux, voici les prix du marché, ce qui justifie l’écart, et comment ne pas payer trop cher pour un résultat décevant.',
+  date: '2026-04-15', dateLabel: '15 avril 2026', modified: '2026-12-14', read: '5 min',
+  tocItems: [['types', 'Les types de sites et leurs prix'], ['variations', 'Pourquoi les prix varient autant'], ['prestataires', 'Freelance, agence ou studio'], ['retenir', 'À retenir avant de choisir']],
+  body: `
+<h2 id="types">Les différents types de sites et leurs prix</h2>
+<table>
+  <thead><tr><th>Type de site</th><th>Prix du marché</th><th>Chez Loyb</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Site vitrine</strong><br><span class="small">3 à 6 pages, présentation de votre activité</span></td><td>700 € – 5 000 €</td><td><strong>dès ${VITRINE}</strong></td></tr>
+    <tr><td><strong>Landing page</strong><br><span class="small">Page unique orientée conversion</span></td><td>500 € – 2 500 €</td><td>Sur devis</td></tr>
+    <tr><td><strong>Site e-commerce</strong><br><span class="small">Boutique en ligne avec paiement</span></td><td>2 000 € – 15 000 €</td><td>Sur devis</td></tr>
+    <tr><td><strong>Référencement SEO</strong><br><span class="small">Accompagnement sur plusieurs mois</span></td><td>500 € – 2 000 €/mois</td><td><strong>dès ${SEO}/mois</strong></td></tr>
+  </tbody>
+</table>
+<p>Le détail de chaque offre est sur les pages <a href="/creation-site-internet-rouen.html">création de site internet</a>, <a href="/creation-site-e-commerce-rouen.html">création de site e-commerce</a> et <a href="/referencement-naturel-rouen.html">référencement naturel</a>.</p>
+<h2 id="variations">Pourquoi les prix varient autant</h2>
+<p>Un site web, ce n'est pas qu'une page sur internet. Derrière le prix, il y a du temps de travail, des compétences techniques et une stratégie. Voici ce qui fait monter ou baisser la facture.</p>
+<h3>Ce qui coûte (et qui vaut son prix)</h3>
+<ul>
+  <li>Un design sur mesure, adapté à votre image de marque.</li>
+  <li>Une optimisation pour Google intégrée dès la conception.</li>
+  <li>Un site rapide, sécurisé et adapté au téléphone.</li>
+  <li>Un accompagnement personnalisé tout au long du projet.</li>
+  <li>Des fonctionnalités spécifiques : réservation, paiement, espace client…</li>
+</ul>
+<h3>Ce qui fait baisser le prix (et pourquoi c'est risqué)</h3>
+<ul>
+  <li>Des modèles génériques achetés quelques dizaines d'euros et à peine modifiés.</li>
+  <li>Aucune optimisation pour Google : le site n'apparaît pas dans les résultats.</li>
+  <li>Pas de suivi après la livraison : vous êtes seul en cas de problème.</li>
+  <li>Un site mal adapté au mobile, alors que la majorité des visites se font sur téléphone.</li>
+</ul>
+<blockquote>Un site à 300 € qui n'apparaît pas sur Google et fait fuir les visiteurs sur mobile coûte en réalité bien plus cher qu'un site un peu plus cher qui ramène des clients.</blockquote>
+<h2 id="prestataires">Freelance, agence ou studio : quelles différences ?</h2>
+<p><strong>La grande agence</strong> apporte une équipe pluridisciplinaire et un processus structuré, mais avec un budget souvent élevé, plusieurs interlocuteurs et des délais de plusieurs mois.</p>
+<p><strong>Le freelance débutant</strong> propose des prix bas, avec une qualité et un suivi plus aléatoires, et rarement un vrai travail de référencement.</p>
+<p><strong>Un studio indépendant comme Loyb</strong> se situe entre les deux : un seul interlocuteur qui conçoit, développe et référence, avec une méthode claire et des délais courts (2 à 4 semaines pour un site vitrine).</p>
+<h2 id="retenir">À retenir avant de choisir</h2>
+<ul>
+  <li><strong>Le prix seul ne dit rien</strong> : regardez les réalisations, les avis clients et le suivi proposé.</li>
+  <li><strong>Un site sans référencement est invisible</strong> : vérifiez qu'il est inclus ou proposé.</li>
+  <li><strong>Méfiez-vous des prix anormalement bas</strong> : un site bâclé coûte plus cher à refaire.</li>
+  <li><strong>Un prestataire local</strong> connaît votre marché et vos concurrents, et vous pouvez le rencontrer.</li>
+</ul>
+<p>Pour voir à quoi ressemble un projet concret, lisez <a href="/realisations/les-lupalines.html">l'étude de cas Les Lupalines</a>.</p>`,
+  seeAlso: [
+    ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
+    ['/creation-site-e-commerce-rouen.html', 'Création de site e-commerce', 'Service'],
+    ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
+  ],
+}),
+// =====================================================================  nouvel article 1
+article({
+  path: '/delai-apparaitre-google-nouveau-site.html',
+  title: 'Combien de temps pour apparaître sur Google ? | Loyb',
+  description: "Nouveau site : combien de temps avant d'apparaître sur Google ? Indexation, premières positions, résultats durables, et ce qui accélère vraiment.",
+  cat: 'Référencement', h1: 'Combien de temps pour apparaître sur Google avec un <em>nouveau site</em> ?',
+  lede: 'Votre site est en ligne, mais personne ne le trouve encore. C’est normal. Voici ce qui se passe vraiment pendant les premiers mois, et ce que vous pouvez faire pour accélérer sans prendre de risques.',
+  date: '2026-12-14', dateLabel: '14 décembre 2026', read: '7 min',
+  tocItems: [['indexer', 'Être indexé n’est pas être visible'], ['etapes', 'Les étapes, mois par mois'], ['facteurs', 'Ce qui fait varier le délai'], ['accelerer', 'Ce qui accélère vraiment'], ['eviter', 'Ce qu’il faut éviter']],
+  body: `
+<p>C'est la question qu'on me pose le plus souvent juste après une mise en ligne : « Quand est-ce que je vais apparaître sur Google ? » La réponse honnête tient en deux temps. Votre site peut être <strong>connu</strong> de Google en quelques jours. Il lui faudra en revanche plusieurs mois pour être <strong>bien placé</strong> sur les recherches qui comptent pour vous.</p>
+
+<h2 id="indexer">Être indexé n'est pas être visible</h2>
+<p>Pour apparaître dans les résultats, une page doit d'abord être découverte par Google, puis ajoutée à son index. C'est l'<strong>indexation</strong>. Pour un site neuf et correctement déclaré, elle prend généralement de quelques jours à quelques semaines.</p>
+<p>Mais être indexé ne veut pas dire être trouvé. Tapez le nom exact de votre entreprise : vous apparaîtrez sans doute assez vite. Tapez « plombier Rouen » : c'est une autre histoire. Sur ces recherches, Google compare votre site à ceux qui sont en place depuis des années, et il lui faut du temps et des signaux pour vous faire confiance.</p>
+
+<h2 id="etapes">Les étapes, mois par mois</h2>
+<h3>Semaines 1 à 4 : la découverte</h3>
+<p>Google découvre le site, indexe les pages, et commence à les tester sur quelques recherches. Vous apparaissez sur votre nom, parfois sur des recherches très précises. Les positions bougent beaucoup : c'est normal.</p>
+<h3>Mois 2 et 3 : les premières positions</h3>
+<p>Les premières positions stables apparaissent sur les recherches longues et peu disputées, comme « électricien rénovation maison ancienne Bois-Guillaume ». Ce sont souvent elles qui amènent les premiers contacts.</p>
+<h3>Mois 3 à 6 : la consolidation</h3>
+<p>Si le site est bien construit et que la fiche Google est active, les positions se consolident sur les recherches principales. C'est aussi à ce moment qu'on peut mesurer ce qui fonctionne et renforcer les pages qui en ont besoin.</p>
+<h3>Au-delà de 6 mois</h3>
+<p>Sur les marchés concurrentiels, le travail continue : nouveaux contenus, liens depuis des sites locaux, avis clients. L'acquis se maintient avec un entretien régulier.</p>
+
+<h2 id="facteurs">Ce qui fait varier le délai</h2>
+<ul>
+  <li><strong>La concurrence</strong> : être premier sur « avocat Rouen » prend plus de temps que sur « restauration de meubles anciens Elbeuf ».</li>
+  <li><strong>La qualité technique</strong> : un site lent, mal structuré ou bloqué par erreur avance beaucoup moins vite.</li>
+  <li><strong>Le contenu</strong> : une page par service, qui répond vraiment aux questions de vos clients, se positionne plus vite qu'une page fourre-tout.</li>
+  <li><strong>L'historique du domaine</strong> : un nom de domaine qui existe déjà, avec des liens, part avec une longueur d'avance sur un domaine neuf.</li>
+  <li><strong>La présence locale</strong> : une fiche Google Business Profile complète accélère fortement la visibilité sur les recherches « près de moi ».</li>
+</ul>
+
+<h2 id="accelerer">Ce qui accélère vraiment</h2>
+<ol>
+  <li><strong>Déclarer le site dans la Google Search Console</strong>, et y envoyer le plan du site (sitemap). Vous verrez aussi quelles pages sont indexées et sur quelles recherches vous apparaissez.</li>
+  <li><strong>Créer ou mettre à jour votre fiche Google Business Profile</strong>, avec le lien vers le site. Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google</a> détaille chaque étape.</li>
+  <li><strong>Avoir une page par service</strong>, avec un titre et une description propres à chacune.</li>
+  <li><strong>Obtenir quelques liens locaux</strong> : annuaires sérieux, partenaires, fournisseurs, associations de commerçants.</li>
+  <li><strong>Demander des avis</strong> à vos clients satisfaits, régulièrement.</li>
+</ol>
+
+<h2 id="eviter">Ce qu'il faut éviter</h2>
+<ul>
+  <li>Acheter des liens en masse ou des « packs SEO » à bas prix : au mieux inutiles, au pire pénalisants.</li>
+  <li>Changer toute la structure du site tous les mois : laissez à Google le temps de comprendre vos pages.</li>
+  <li>Oublier une consigne de non-indexation laissée pendant le développement : c'est plus fréquent qu'on ne le croit. J'en parle dans l'article sur <a href="/erreurs-petit-site-introuvable-google.html">les erreurs qui empêchent un site d'être trouvé</a>.</li>
+</ul>
+<p>En résumé : quelques jours pour exister, quelques semaines pour les premières apparitions, trois à six mois pour des positions solides sur des recherches locales. Si vous voulez qu'on regarde où en est votre site, l'audit proposé avec l'<a href="/referencement-naturel-rouen.html">accompagnement en référencement naturel</a> est gratuit.</p>`,
+  seeAlso: [
+    ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
+    ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
+    ['/fiche-google-business-profile-commercants-rouen.html', 'Guide de la fiche Google Business Profile', 'Article'],
+  ],
+}),
+// =====================================================================  nouvel article 2
+article({
+  path: '/site-vitrine-ou-boutique-en-ligne-rouen.html',
+  title: 'Site vitrine ou boutique en ligne : que choisir ? | Loyb',
+  description: 'Commerce à Rouen : faut-il un site vitrine ou une boutique en ligne ? Les questions à se poser, les coûts cachés et des exemples concrets pour trancher.',
+  cat: 'Création de site', h1: 'Site vitrine ou boutique en ligne : que choisir pour un <em>commerce</em> à Rouen ?',
+  lede: 'Vendre en ligne fait envie, mais ce n’est pas toujours la bonne réponse. Voici les questions à se poser avant de choisir, et les solutions intermédiaires auxquelles on pense rarement.',
+  date: '2026-12-14', dateLabel: '14 décembre 2026', read: '7 min',
+  tocItems: [['difference', 'La vraie différence'], ['questions', 'Cinq questions pour trancher'], ['intermediaires', 'Les solutions intermédiaires'], ['exemples', 'Trois cas concrets'], ['decider', 'Comment décider']],
+  body: `
+<p>Un fleuriste de la rive gauche, une boutique de déco du Vieux-Marché, une créatrice de bijoux près de Rouen : tous se posent un jour la même question. Faut-il un simple site pour se présenter, ou une vraie boutique en ligne pour vendre ? La réponse dépend moins de la technique que de votre façon de travailler.</p>
+
+<h2 id="difference">La vraie différence</h2>
+<p>Un <strong>site vitrine</strong> présente votre activité et pousse le visiteur à vous contacter ou à venir en magasin. Son but est de générer des appels, des visites, des demandes de devis.</p>
+<p>Une <strong>boutique en ligne</strong> vend directement : catalogue, panier, paiement, livraison. Elle ouvre votre commerce à des clients qui ne passeront jamais devant votre vitrine, mais elle ajoute un second métier : préparer, expédier, gérer les retours et le service après-vente.</p>
+
+<h2 id="questions">Cinq questions pour trancher</h2>
+<h3>1. Vos produits voyagent-ils bien ?</h3>
+<p>Un bijou, un livre ou un objet de déco s'expédient facilement. Un bouquet frais, un gâteau ou un meuble volumineux beaucoup moins. Si la livraison est compliquée ou chère, la vente en ligne sera difficile à rentabiliser.</p>
+<h3>2. Combien de produits, et avec quel stock ?</h3>
+<p>Une boutique en ligne doit être à jour. Si vous avez des centaines de références qui changent chaque semaine, prévoyez du temps pour les photos, les descriptions et le suivi du stock.</p>
+<h3>3. Qui va préparer les commandes ?</h3>
+<p>Emballer, expédier, répondre aux questions, gérer un retour : comptez ce temps honnêtement. Une boutique en ligne qui répond lentement abîme votre réputation plus vite qu'une absence de boutique.</p>
+<h3>4. Votre clientèle est-elle locale ou nationale ?</h3>
+<p>Si vos clients viennent essentiellement de la métropole rouennaise, un site vitrine bien référencé localement, relié à une <a href="/fiche-google-business-profile-commercants-rouen.html">fiche Google Business Profile</a> soignée, peut suffire à remplir votre magasin.</p>
+<h3>5. Votre marge supporte-t-elle les frais ?</h3>
+<p>Frais de paiement, emballage, livraison offerte au-delà d'un montant, photos, retours : ces coûts s'ajoutent à la création du site. Faites le calcul sur un panier type avant de vous lancer.</p>
+
+<h2 id="intermediaires">Les solutions intermédiaires</h2>
+<ul>
+  <li><strong>Le catalogue sans paiement</strong> : vos produits sont présentés en ligne, et le client réserve ou demande la disponibilité.</li>
+  <li><strong>Le retrait en magasin</strong> : le client commande et paie en ligne, puis vient chercher sa commande. Pas d'expédition à gérer.</li>
+  <li><strong>La prise de rendez-vous</strong> : pour les métiers de service, c'est souvent plus utile qu'une boutique.</li>
+  <li><strong>Une petite sélection en ligne</strong> : quelques produits phares ou des cartes cadeaux, plutôt que tout le catalogue.</li>
+</ul>
+
+<h2 id="exemples">Trois cas concrets</h2>
+<p><strong>Une créatrice de bijoux</strong> : produits légers, faciles à expédier, clientèle qui dépasse largement la Normandie. La boutique en ligne a tout son sens. C'est le cas des <a href="/realisations/les-lupalines.html">Lupalines</a>, dont l'étude de cas détaille la démarche.</p>
+<p><strong>Un artisan du bâtiment</strong> : il ne vend pas de produits, il vend des interventions. Un site vitrine avec des pages par prestation et un formulaire de devis est la bonne réponse.</p>
+<p><strong>Une boulangerie</strong> : produits frais, clientèle de quartier. Un site vitrine avec horaires, produits du moment et commande à retirer pour les fêtes est plus utile qu'une boutique complète.</p>
+
+<h2 id="decider">Comment décider</h2>
+<p>Si vous avez répondu « oui » aux questions sur la livraison, le temps et la clientèle élargie, une boutique en ligne peut devenir un vrai relais de croissance. Sinon, commencez par un site vitrine solide, bien référencé, et ajoutez la vente en ligne plus tard si la demande se confirme : un site bien conçu peut évoluer.</p>
+<p>Pour en savoir plus : <a href="/creation-site-internet-rouen.html">création de site vitrine</a> et <a href="/creation-site-e-commerce-rouen.html">création de boutique en ligne</a>.</p>`,
+  seeAlso: [
+    ['/creation-site-e-commerce-rouen.html', 'Création de site e-commerce', 'Service'],
+    ['/site-internet-artisan-commercant-rouen.html', 'Site internet pour artisans et commerçants', 'Service'],
+    ['/realisations/les-lupalines.html', 'Étude de cas : Les Lupalines', 'Réalisation'],
+  ],
+}),
+// =====================================================================  nouvel article 3
+article({
+  path: '/fiche-google-business-profile-commercants-rouen.html',
+  title: 'Fiche Google Business Profile : guide commerçants | Loyb',
+  description: 'Le guide de la fiche Google Business Profile pour les commerçants de Rouen : création, catégories, photos, horaires, avis et publications, pas à pas.',
+  cat: 'Référencement local', h1: 'Fiche Google Business Profile : le guide pour les <em>commerçants</em> rouennais',
+  lede: 'Quand on cherche « fleuriste Rouen » ou « coiffeur près de moi », la carte Google s’affiche avant les sites. Votre fiche Google est souvent la première chose que voit un client. Voici comment la rendre efficace.',
+  date: '2026-12-14', dateLabel: '14 décembre 2026', read: '8 min',
+  tocItems: [['pourquoi', 'Pourquoi la fiche compte autant'], ['creer', 'Créer ou récupérer sa fiche'], ['remplir', 'Les informations à soigner'], ['photos', 'Photos et publications'], ['avis', 'Les avis clients'], ['site', 'Fiche et site : le duo']],
+  body: `
+<p>Pour une recherche locale, Google affiche souvent en haut de page une carte avec trois établissements. Être dans ce trio peut valoir plus qu'une première place dans les résultats classiques. Ce qui décide de votre présence dans ce bloc, c'est en grande partie votre <strong>fiche Google Business Profile</strong>.</p>
+
+<h2 id="pourquoi">Pourquoi la fiche compte autant</h2>
+<p>La fiche regroupe en un seul endroit ce que cherche un client pressé : adresse, horaires, téléphone, itinéraire, photos, avis. Sur téléphone, il peut vous appeler ou lancer le GPS sans même passer par votre site. Pour un commerce de proximité, c'est un outil gratuit et puissant, à condition de bien le remplir et de le faire vivre.</p>
+
+<h2 id="creer">Créer ou récupérer sa fiche</h2>
+<ol>
+  <li>Cherchez votre établissement sur Google Maps : une fiche existe peut-être déjà, créée automatiquement ou par un client.</li>
+  <li>Si elle existe, revendiquez-la. Sinon, créez-la depuis l'espace Google Business Profile, avec un compte Google que vous gardez pour l'entreprise.</li>
+  <li>Validez la fiche : Google propose plusieurs méthodes de validation selon les cas. Tant qu'elle n'est pas validée, vos modifications n'apparaissent pas.</li>
+</ol>
+<p>Conseil : utilisez une adresse e-mail professionnelle que vous contrôlez, et non celle d'un ancien prestataire ou d'un salarié.</p>
+
+<h2 id="remplir">Les informations à soigner</h2>
+<h3>Le nom</h3>
+<p>Indiquez le nom réel de votre commerce, tel qu'il figure sur votre devanture. Ajouter des mots-clés (« Boulangerie Dupont meilleur pain Rouen ») est contraire aux règles de Google et peut entraîner la suspension de la fiche.</p>
+<h3>La catégorie principale</h3>
+<p>C'est l'un des réglages les plus importants. Choisissez la catégorie la plus précise possible (« fleuriste » plutôt que « magasin »), puis ajoutez quelques catégories secondaires pertinentes.</p>
+<h3>L'adresse ou la zone desservie</h3>
+<p>Si vous recevez des clients, indiquez votre adresse exacte. Si vous vous déplacez chez eux (artisan, dépanneur), vous pouvez masquer l'adresse et indiquer les communes desservies.</p>
+<h3>Les horaires</h3>
+<p>Des horaires faux font perdre des clients et génèrent des avis négatifs. Pensez aux horaires exceptionnels : jours fériés, vacances, ouvertures du dimanche avant Noël.</p>
+<h3>La description, les produits et les services</h3>
+<p>Décrivez votre activité simplement, comme vous la présenteriez à un client. Ajoutez vos principaux produits ou services, avec des photos et, si possible, des prix indicatifs.</p>
+<h3>Le lien vers votre site</h3>
+<p>Renseignez l'adresse de votre site, et vérifiez que les coordonnées (nom, adresse, téléphone) y sont <strong>exactement les mêmes</strong> que sur la fiche.</p>
+
+<h2 id="photos">Photos et publications</h2>
+<ul>
+  <li>Une photo de la devanture, pour être reconnu dans la rue.</li>
+  <li>Des photos de l'intérieur, de l'équipe et des produits, récentes et lumineuses.</li>
+  <li>Des publications régulières : nouveautés, événements, offres de saison. Elles montrent que le commerce est actif.</li>
+</ul>
+
+<h2 id="avis">Les avis clients</h2>
+<p>Les avis rassurent les futurs clients et comptent dans la visibilité locale. Quelques règles simples :</p>
+<ul>
+  <li><strong>Demandez-les</strong> à vos clients satisfaits, au bon moment : en caisse, par un petit carton avec un QR code, ou dans un e-mail de remerciement.</li>
+  <li><strong>Répondez à tous</strong>, les positifs comme les négatifs, calmement et de façon personnalisée.</li>
+  <li><strong>N'achetez jamais d'avis</strong> et ne conditionnez pas une remise à un avis positif : c'est interdit et sanctionné.</li>
+</ul>
+
+<h2 id="site">Fiche et site : le duo</h2>
+<p>La fiche fait apparaître votre commerce sur la carte ; le site convainc ceux qui veulent en savoir plus, et renforce la fiche aux yeux de Google. Un site avec une page par service et des coordonnées cohérentes rend la fiche plus solide.</p>
+<p>Pour aller plus loin : la page <a href="/site-internet-artisan-commercant-rouen.html">site internet pour artisans et commerçants</a> et l'accompagnement en <a href="/referencement-naturel-rouen.html">référencement naturel local</a>, qui inclut l'optimisation de la fiche.</p>`,
+  seeAlso: [
+    ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
+    ['/site-internet-artisan-commercant-rouen.html', 'Site internet pour artisans et commerçants', 'Service'],
+    ['/delai-apparaitre-google-nouveau-site.html', 'Combien de temps pour apparaître sur Google ?', 'Article'],
+  ],
+}),
+// =====================================================================  nouvel article 4
+article({
+  path: '/erreurs-petit-site-introuvable-google.html',
+  title: 'Les erreurs qui rendent un petit site introuvable | Loyb',
+  description: "Pages non indexées, titres identiques, site lent : les erreurs qui empêchent un petit site d'être trouvé sur Google, et comment les corriger.",
+  cat: 'Référencement', h1: 'Les erreurs qui empêchent un petit site d’être <em>trouvé</em> sur Google',
+  lede: 'Beaucoup de petites entreprises ont un site correct en apparence, mais invisible sur Google. Le plus souvent, la cause tient en quelques erreurs simples à repérer et à corriger.',
+  date: '2026-12-14', dateLabel: '14 décembre 2026', read: '7 min',
+  tocItems: [['technique', 'Les erreurs techniques'], ['contenu', 'Les erreurs de contenu'], ['local', 'Les erreurs de présence locale'], ['verifier', 'Comment vérifier votre site']],
+  body: `
+<p>Quand un site n'apparaît pas sur Google, on pense souvent qu'il faut « faire du SEO », comme si c'était une couche à ajouter. En réalité, la plupart des petits sites sont pénalisés par des erreurs de base. Voici les plus fréquentes, classées par type.</p>
+
+<h2 id="technique">Les erreurs techniques</h2>
+<h3>1. Le site demande à Google de ne pas l'indexer</h3>
+<p>Pendant la construction, beaucoup d'outils cochent une option « ne pas indexer ». Si personne ne la retire à la mise en ligne, Google respecte la consigne : le site reste invisible. C'est l'erreur la plus simple à corriger, et l'une des plus coûteuses.</p>
+<h3>2. Le site est lent, surtout sur téléphone</h3>
+<p>Des photos de plusieurs mégaoctets, des animations lourdes, trop de modules : la page met longtemps à s'afficher. Les visiteurs partent, et Google le remarque. Compresser les images et alléger le site suffit souvent à changer la donne.</p>
+<h3>3. Le site n'est pas pensé pour le mobile</h3>
+<p>Google évalue d'abord la version mobile de votre site. Un texte minuscule, des boutons trop proches ou un menu illisible sur téléphone pèsent sur votre visibilité.</p>
+<h3>4. Des pages changent d'adresse sans redirection</h3>
+<p>Lors d'une refonte, les anciennes adresses disparaissent. Sans redirection vers les nouvelles, les positions acquises sont perdues. La page <a href="/refonte-site-internet-rouen.html">refonte de site internet</a> explique comment l'éviter.</p>
+
+<h2 id="contenu">Les erreurs de contenu</h2>
+<h3>5. Une seule page pour tous les services</h3>
+<p>Un électricien qui fait du dépannage, de la rénovation et des bornes de recharge a tout intérêt à avoir trois pages. Une page fourre-tout ne peut pas bien se positionner sur trois recherches différentes.</p>
+<h3>6. Des titres de page identiques ou vides</h3>
+<p>« Accueil », « Page 1 », ou le même titre sur toutes les pages : Google ne sait pas de quoi parle chaque page. Chaque page doit avoir un titre unique qui décrit son sujet et, si c'est pertinent, votre ville.</p>
+<h3>7. Le texte est dans les images</h3>
+<p>Un joli visuel avec vos services écrits dessus est illisible pour Google. Le texte important doit être du vrai texte, dans la page.</p>
+<h3>8. Trop peu de contenu utile</h3>
+<p>Trois lignes par service ne répondent pas aux questions de vos clients. Expliquez ce que vous faites, pour qui, comment, dans quels délais, avec quelles garanties.</p>
+<h3>9. Aucun lien entre les pages</h3>
+<p>Les liens internes aident les visiteurs et Google à comprendre quelles pages sont importantes. Une page de service qui n'est liée depuis nulle part est difficile à trouver.</p>
+
+<h2 id="local">Les erreurs de présence locale</h2>
+<h3>10. Pas de fiche Google, ou une fiche à l'abandon</h3>
+<p>Pour une recherche locale, la carte Google passe souvent avant les sites. Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a> explique comment la remplir.</p>
+<h3>11. Des coordonnées différentes partout</h3>
+<p>Une adresse écrite de trois façons, un ancien numéro sur un annuaire, un nom différent sur Facebook : ces incohérences brouillent les signaux envoyés à Google. Harmonisez nom, adresse et téléphone partout.</p>
+<h3>12. Votre ville n'apparaît nulle part</h3>
+<p>Si votre site ne mentionne jamais Rouen ni les communes où vous intervenez, Google a du mal à vous associer à une recherche locale. Mentionnez-les naturellement, là où c'est utile.</p>
+
+<h2 id="verifier">Comment vérifier votre site</h2>
+<ul>
+  <li>Tapez <code>site:votresite.fr</code> dans Google pour voir combien de pages sont indexées.</li>
+  <li>Déclarez votre site dans la Google Search Console : elle signale les pages exclues et les problèmes d'affichage mobile.</li>
+  <li>Testez la vitesse de votre site sur téléphone avec l'outil PageSpeed Insights de Google.</li>
+  <li>Vérifiez que chaque page a un titre différent en regardant l'onglet de votre navigateur.</li>
+</ul>
+<p>Si vous préférez un regard extérieur, l'audit proposé avec l'<a href="/referencement-naturel-rouen.html">accompagnement en référencement naturel</a> est gratuit. Et si les problèmes viennent de la structure même du site, une <a href="/creation-site-internet-rouen.html">nouvelle version bien construite</a> est parfois plus rentable que des corrections au cas par cas.</p>`,
+  seeAlso: [
+    ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
+    ['/refonte-site-internet-rouen.html', 'Refonte de site internet', 'Service'],
+    ['/delai-apparaitre-google-nouveau-site.html', 'Combien de temps pour apparaître sur Google ?', 'Article'],
+  ],
+}),
+];

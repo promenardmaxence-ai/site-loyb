@@ -1,0 +1,389 @@
+// Gabarit commun : <head>, en-tête, pied de page, blocs réutilisables, JSON-LD.
+import fs from 'fs';
+import path from 'path';
+import { SITE, fmtPrice } from './site.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..');
+const SIZES = JSON.parse(fs.readFileSync(path.join(ROOT, '_src/image-sizes.json'), 'utf8'));
+export const TODAY = '2026-12-14';
+export const VERSION = Date.now().toString(36);
+
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const strip = (s) => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+export const VITRINE = fmtPrice(SITE.prices.vitrine);
+export const SEO = fmtPrice(SITE.prices.seo);
+
+// ------------------------------------------------------------------ icônes (un seul style : trait 1,75)
+const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+export const ICON = {
+  arrow: ic('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  chevron: ic('<path d="M6 9l6 6 6-6"/>'),
+  phone: ic('<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/>'),
+  monitor: ic('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
+  bag: ic('<path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 016 0"/>'),
+  search: ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
+  refresh: ic('<path d="M20 11a8 8 0 00-14.8-4M4 4v4h4"/><path d="M4 13a8 8 0 0014.8 4M20 20v-4h-4"/>'),
+  store: ic('<path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0z"/><path d="M10 20v-5h4v5"/>'),
+  chat: ic('<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>'),
+  cap: ic('<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'),
+  pin: ic('<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
+  mobile: ic('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'),
+  speed: ic('<path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1117 0"/>'),
+  shield: ic('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>'),
+  pen: ic('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>'),
+  chart: ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>'),
+  link: ic('<path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/>'),
+  card: ic('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>'),
+  gift: ic('<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 4s0 4 4 4zM12 8s1.5-5 4-4 0 4-4 4z"/>'),
+  book: ic('<path d="M4 4h6a3 3 0 013 3v13a2.5 2.5 0 00-2.5-2.5H4V4zM20 4h-6a3 3 0 00-3 3"/><path d="M20 4v13.5h-6.5A2.5 2.5 0 0011 20"/>'),
+  camera: ic('<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/>'),
+  facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.4V2.2L14.3 2C11 2 10.3 4.4 10.3 6v2.5H8V12h2.3v10H14V12h3.1l.4-3.5H14z"/></svg>',
+  instagram: ic('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'),
+};
+
+// ------------------------------------------------------------------ navigation
+export const SERVICES = [
+  { href: '/creation-site-internet-rouen.html', label: 'Création de site internet', short: 'Site vitrine sur mesure', icon: 'monitor' },
+  { href: '/creation-site-e-commerce-rouen.html', label: 'Boutique en ligne', short: 'Site e-commerce', icon: 'bag' },
+  { href: '/refonte-site-internet-rouen.html', label: 'Refonte de site', short: 'Moderniser un site existant', icon: 'refresh' },
+  { href: '/site-internet-artisan-commercant-rouen.html', label: 'Artisans & commerçants', short: 'Un site pensé pour votre métier', icon: 'store' },
+  { href: '/referencement-naturel-rouen.html', label: 'Référencement naturel', short: 'Être trouvé sur Google', icon: 'search' },
+  { href: '/community-manager-rouen.html', label: 'Community manager', short: 'Réseaux sociaux & contenus', icon: 'chat' },
+];
+export const CITIES = [
+  { href: '/creation-site-internet-rouen.html', label: 'Rouen' },
+  { href: '/creation-site-internet-elbeuf.html', label: 'Elbeuf' },
+  { href: '/creation-site-internet-sotteville-les-rouen.html', label: 'Sotteville-lès-Rouen' },
+  { href: '/creation-site-internet-mont-saint-aignan.html', label: 'Mont-Saint-Aignan' },
+  { href: '/creation-site-internet-le-havre.html', label: 'Le Havre' },
+];
+
+// ------------------------------------------------------------------ images
+// <picture> WebP à partir de img/w/<nom>-<largeur>.webp
+export function pic(name, alt, { widths, sizes = '100vw', eager = false, cls = '' } = {}) {
+  const ws = widths || Object.keys(SIZES).filter((k) => k.startsWith(name + '-') && /^\d+$/.test(k.slice(name.length + 1))).map((k) => +k.slice(name.length + 1)).sort((a, b) => a - b);
+  if (!ws.length) throw new Error('image inconnue : ' + name);
+  const big = ws[ws.length - 1];
+  const [w, h] = SIZES[`${name}-${big}`];
+  const srcset = ws.map((x) => `/img/w/${name}-${x}.webp ${SIZES[`${name}-${x}`][0]}w`).join(', ');
+  return `<img src="/img/w/${name}-${big}.webp" srcset="${srcset}" sizes="${sizes}" alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ''}>`;
+}
+
+// mockup ordinateur (+ téléphone facultatif)
+export function mockup({ desk, phone, alt, altPhone, eager = false, tag = '', sizes = '(min-width: 960px) 640px, 92vw' }) {
+  return `<div class="mock">
+  ${tag}
+  <div class="mock-laptop"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="screen">${pic(desk, alt, { sizes, eager })}</div></div>
+  <div class="mock-base" aria-hidden="true"></div>
+  ${phone ? `<div class="mock-phone"><div class="screen">${pic(phone, altPhone || alt + ' — version mobile', { sizes: '180px', eager })}</div></div>` : ''}
+</div>`;
+}
+
+// ------------------------------------------------------------------ projets (données réelles uniquement)
+export const PROJECTS = {
+  lupalines: {
+    name: 'Les Lupalines', url: 'https://www.leslupalines.fr', display: 'leslupalines.fr',
+    sector: 'Bijoux en cuir recyclé faits main, près de Rouen', type: 'Site e-commerce sur mesure + référencement naturel',
+    desk: 'lupalines-desktop', phone: 'lupalines-mobile',
+    alt: "Page d'accueil du site e-commerce Les Lupalines, bijoux en cuir recyclé faits main près de Rouen",
+    text: "Une boutique en ligne sur mesure pour une créatrice de bijoux en cuir recyclé : catalogue par catégories, paiement sécurisé, journal et pages cadeaux, le tout construit pour être trouvé sur Google.",
+    caseStudy: '/realisations/les-lupalines.html',
+  },
+  leclatdesoi: {
+    name: "L'éclat de soi", url: 'https://www.leclatdesoi.fr/', display: 'leclatdesoi.fr',
+    sector: 'Nutrition et bien-être, Montville (près de Rouen)', type: 'Site vitrine',
+    desk: 'leclatdesoi-desktop',
+    alt: "Site vitrine de L'éclat de soi, espace nutrition et bien-être à Montville près de Rouen",
+    text: "Un site vitrine pour un cabinet de nutrition et de bien-être : présentation de l'accompagnement, prise de rendez-vous directe.",
+  },
+  greginstall: {
+    name: 'Greg Install', url: 'https://greginstall.com/', display: 'greginstall.com',
+    sector: 'Fabrication et pose d’enseignes', type: 'Site vitrine',
+    desk: 'greginstall-desktop', phone: 'greginstall-mobile',
+    alt: "Site vitrine de Greg Install, fabricant et installateur d'enseignes",
+    text: "Un site vitrine qui met en avant les réalisations d'un fabricant-installateur d'enseignes, avec une demande de devis en ligne.",
+  },
+  lavandcaux: {
+    name: 'Lav and Caux', url: null, display: null,
+    sector: 'Conciergerie haut de gamme, Seine-Maritime', type: 'Site vitrine',
+    desk: 'lavandcaux-desktop',
+    alt: 'Site vitrine de Lav and Caux, conciergerie haut de gamme en Seine-Maritime',
+    text: "Un site vitrine pour une conciergerie haut de gamme : présentation des services et de la zone d'intervention.",
+    todo: 'TODO — adresse en ligne du site Lav and Caux à fournir (l’ancienne adresse de test ne répond plus).',
+  },
+  eclatsocial: {
+    name: "L'éclat de soi — réseaux sociaux", url: 'https://www.facebook.com/profile.php?id=61574748990851', display: 'Facebook',
+    sector: 'Nutrition et bien-être', type: 'Community management & vidéo',
+    img: 'eclat-video',
+    alt: "Vidéo courte réalisée par Loyb pour les réseaux sociaux de L'éclat de soi",
+    text: "Des vidéos courtes tournées en cabine pour les réseaux sociaux : conseils, coulisses et parcours de clientes.",
+    linkLabel: 'Voir la page Facebook',
+  },
+};
+
+export function workCard(key, { lvl = 'h3' } = {}) {
+  const p = PROJECTS[key];
+  const visual = p.desk
+    ? `<div class="work-visual"><div class="mock-laptop"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="screen">${pic(p.desk, p.alt, { sizes: '(min-width:1100px) 360px, (min-width:720px) 45vw, 90vw', widths: [720] })}</div></div></div>`
+    : `<div class="work-visual" style="padding:0">${pic(p.img, p.alt, { sizes: '(min-width:1100px) 380px, 90vw', widths: [400, 610], cls: 'cover' })}</div>`;
+  const link = p.caseStudy
+    ? `<a class="link" href="${p.caseStudy}">Lire l'étude de cas</a>`
+    : p.url ? `<a class="link" href="${p.url}" target="_blank" rel="noopener">${p.linkLabel || 'Voir le projet'}<span class="sr-only"> ${esc(p.name)} (nouvel onglet)</span></a>`
+    : `<p class="na">${esc(p.todo)}</p>`;
+  return `<article class="work reveal">
+  ${visual}
+  <div class="work-body">
+    <div class="work-meta"><span class="tag">${esc(p.type)}</span></div>
+    <${lvl}>${esc(p.name)}</${lvl}>
+    <p><b>${esc(p.sector)}</b>. ${esc(p.text)}</p>
+    ${link}
+  </div>
+</article>`;
+}
+
+// carte « projet phare » Les Lupalines
+export function featureLupalines({ heading = 'h3', eager = false } = {}) {
+  const p = PROJECTS.lupalines;
+  return `<article class="feature reveal">
+  <div class="feature-visual">${mockup({ desk: p.desk, phone: p.phone, alt: p.alt, eager, sizes: '(min-width: 960px) 600px, 88vw' })}</div>
+  <div class="feature-copy">
+    <span class="badge">Projet phare</span>
+    <${heading} class="display">Les Lupalines</${heading}>
+    <p>${esc(p.text)}</p>
+    <dl class="facts">
+      <div><dt>Client</dt><dd>Les Lupalines</dd></div>
+      <div><dt>Secteur</dt><dd>${esc(p.sector)}</dd></div>
+      <div><dt>Type</dt><dd>${esc(p.type)}</dd></div>
+      <div><dt>En ligne</dt><dd><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--blue-l)">${p.display}<span class="sr-only"> (nouvel onglet)</span></a></dd></div>
+    </dl>
+    <div class="row"><a class="btn btn-primary" href="${p.caseStudy}">Lire l'étude de cas ${ICON.arrow}</a><a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener">Voir le projet<span class="sr-only"> (nouvel onglet)</span></a></div>
+  </div>
+</article>`;
+}
+
+// bloc « Réalisation liée »
+export function relatedProject(key = 'lupalines') {
+  if (key === 'lupalines') {
+    return `<section class="alt"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Réalisation liée</span><h2>Un exemple <em>concret</em></h2></div>
+  ${featureLupalines()}
+</div></section>`;
+  }
+  return `<section class="alt"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Réalisation liée</span><h2>Un exemple <em>concret</em></h2></div>
+  <div class="grid g2">${workCard(key)}${workCard('lupalines')}</div>
+</div></section>`;
+}
+
+// FAQ (HTML + JSON-LD)
+export function faqBlock(faq, title = 'Questions fréquentes') {
+  if (!faq || !faq.length) return '';
+  return `<section><div class="wrap"><div class="split wide-right" style="align-items:start">
+  <div class="sec-head" style="margin:0"><span class="eyebrow">FAQ</span><h2>${title}</h2></div>
+  <div class="faq">${faq.map(([q, a]) => `<details class="reveal"><summary>${q}</summary><div class="a">${a}</div></details>`).join('')}</div>
+</div></div></section>`;
+}
+const faqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
+
+// liens vers d'autres pages
+export function seeAlso(items, title = 'À voir aussi') {
+  if (!items || !items.length) return '';
+  return `<section class="tight"><div class="wrap">
+  <h2 class="sr-only">${title}</h2>
+  <div class="related">${items.map(([href, label, kicker]) => `<a href="${href}" class="reveal"><small>${kicker || 'À voir aussi'}</small><b>${label}</b><span>Découvrir →</span></a>`).join('')}</div>
+</div></section>`;
+}
+
+export function ctaBand({ title = 'Parlons de votre <em>projet</em>', text = "Un premier échange de vingt minutes, gratuit et sans engagement, suffit pour savoir ce dont vous avez besoin, ce que ça coûte et combien de temps il faut. Réponse sous 24 h.", btn = 'Demander un devis gratuit' } = {}) {
+  return `<section><div class="wrap"><div class="cta-band reveal">
+  <span class="eyebrow">Devis gratuit</span>
+  <h2>${title}</h2>
+  <p>${text}</p>
+  <div class="row"><a class="btn btn-primary" href="/contact.html">${btn} ${ICON.arrow}</a><a class="btn btn-ghost" href="tel:${SITE.phoneIntl}">${ICON.phone} ${SITE.phone}</a></div>
+</div></div></section>`;
+}
+
+export function todo(title, text) {
+  return `<div class="todo" role="note"><b>TODO — ${title}</b><span>${text}</span></div>`;
+}
+
+// ------------------------------------------------------------------ en-tête / pied
+function header(current) {
+  const cur = (h) => (h === current ? ' aria-current="page"' : '');
+  return `<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Loyb — accueil"><img src="/img/logo-loyb.png" alt="Loyb" width="99" height="28" style="width:auto;height:24px;border-radius:0"></a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li class="has-sub">
+          <button class="nav-sub-btn" type="button" aria-expanded="false" aria-controls="sub-services">Services ${ICON.chevron}</button>
+          <ul class="sub" id="sub-services">
+            ${SERVICES.map((s) => `<li><a href="${s.href}"${cur(s.href)}>${s.label}<small>${s.short}</small></a></li>`).join('\n            ')}
+          </ul>
+        </li>
+        <li><a href="/realisations.html"${cur('/realisations.html')}>Réalisations</a></li>
+        <li><a href="/formateur-creation-site-web-rouen.html"${cur('/formateur-creation-site-web-rouen.html')}>Formation</a></li>
+        <li><a href="/actualites.html"${cur('/actualites.html')}>Blog</a></li>
+        <li><a href="/contact.html"${cur('/contact.html')}>Contact</a></li>
+      </ul>
+      <a class="btn btn-primary" href="/contact.html">Devis gratuit</a>
+    </nav>
+  </div>
+</header>`;
+}
+
+function footer() {
+  const a = SITE.address;
+  return `<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="/" aria-label="Loyb — accueil"><img src="/img/logo-loyb.png" alt="Loyb" width="99" height="28" loading="lazy"></a>
+        <p>Création de sites internet, référencement naturel, community management et formation, à Rouen et en Normandie.</p>
+        <address>
+          ${a.street}<br>${a.postalCode} ${a.city}<br>
+          <a href="tel:${SITE.phoneIntl}">${SITE.phone}</a><br>
+          <a href="mailto:${SITE.email}">${SITE.email}</a>
+        </address>
+        <div class="socials">
+          <a href="${SITE.social.facebook}" target="_blank" rel="noopener" aria-label="Loyb sur Facebook (nouvel onglet)">${ICON.facebook}</a>
+          <a href="${SITE.social.instagram}" target="_blank" rel="noopener" aria-label="Loyb sur Instagram (nouvel onglet)">${ICON.instagram}</a>
+        </div>
+      </div>
+      <div><h4>Services</h4><ul>${SERVICES.map((s) => `<li><a href="${s.href}">${s.label}</a></li>`).join('')}<li><a href="/formateur-creation-site-web-rouen.html">Formation</a></li></ul></div>
+      <div><h4>Villes</h4><ul>${CITIES.map((c) => `<li><a href="${c.href}">Site internet ${c.label}</a></li>`).join('')}</ul></div>
+      <div><h4>Réalisations</h4><ul><li><a href="/realisations/les-lupalines.html">Les Lupalines</a></li><li><a href="/realisations.html">Tous les projets</a></li></ul>
+        <h4 style="margin-top:28px">Ressources</h4><ul><li><a href="/actualites.html">Blog</a></li><li><a href="/article-prix-site-web-rouen.html">Prix d'un site à Rouen</a></li></ul></div>
+      <div><h4>Loyb</h4><ul><li><a href="/a-propos.html">À propos</a></li><li><a href="/contact.html">Contact & devis</a></li><li><a href="/mentions-legales.html">Mentions légales</a></li><li><a href="/politique-confidentialite.html">Confidentialité</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Loyb — ${SITE.owner}, ${a.city} (Normandie)</span><span>Site conçu et référencé par Loyb</span></div>
+    <div class="foot-big" aria-hidden="true">Loyb.</div>
+  </div>
+</footer>
+<div class="mobile-bar" aria-label="Contact rapide">
+  <a class="btn call" href="tel:${SITE.phoneIntl}">${ICON.phone} Appeler</a>
+  <a class="btn btn-primary" href="/contact.html">Devis gratuit</a>
+</div>`;
+}
+
+function breadcrumbs(crumbs) {
+  return `<nav class="crumbs" aria-label="Fil d'Ariane"><ol>${crumbs.map(([label, href], i) => (i < crumbs.length - 1 && href ? `<li><a href="${href}">${label}</a></li>` : `<li aria-current="page">${label}</li>`)).join('')}</ol></nav>`;
+}
+const crumbSchema = (crumbs) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([label, href], i) => ({ '@type': 'ListItem', position: i + 1, name: strip(label), ...(href ? { item: SITE.url + href } : {}) })) });
+
+// ------------------------------------------------------------------ hero de page
+export function pageHero({ crumbs, eyebrow, h1, lede, ctas = true, meta = '', ctaLabel = 'Demander un devis gratuit', secondary = ['/realisations.html', 'Voir mes réalisations'], extra = '' }) {
+  return `<header class="hero page-hero dark">
+  <div class="wrap">
+    ${breadcrumbs(crumbs)}
+    <div style="margin-top:clamp(34px,5vw,64px)">
+      ${eyebrow ? `<span class="eyebrow">${eyebrow}</span>` : ''}
+      <h1>${h1}</h1>
+      ${lede ? `<p class="lede">${lede}</p>` : ''}
+      ${ctas ? `<div class="row"><a class="btn btn-primary" href="/contact.html">${ctaLabel} ${ICON.arrow}</a>${secondary ? `<a class="btn btn-ghost" href="${secondary[0]}">${secondary[1]}</a>` : ''}</div>` : ''}
+      ${meta ? `<div class="hero-meta">${meta}</div>` : ''}
+      ${extra}
+    </div>
+  </div>
+</header>`;
+}
+
+// ------------------------------------------------------------------ page complète
+export function renderPage(pg) {
+  const url = SITE.url + (pg.path === '/index.html' ? '/' : pg.path);
+  const crumbs = pg.crumbs ? [['Accueil', '/'], ...pg.crumbs] : null;
+  const og = `${SITE.url}/img/og/${pg.og || pg.path.replace(/^\//, '').replace(/\//g, '-').replace(/\.html$/, '')}.jpg`;
+  const schemas = [...(pg.schema || [])];
+  if (crumbs) schemas.push(crumbSchema(crumbs.map(([l, h], i) => [l, i === crumbs.length - 1 ? pg.path : h])));
+  if (pg.faq && pg.faq.length) schemas.push(faqSchema(pg.faq));
+
+  if (pg.title.length > 60) console.warn(`⚠ title > 60 (${pg.title.length}) : ${pg.path}`);
+  if (pg.description.length > 155) console.warn(`⚠ description > 155 (${pg.description.length}) : ${pg.path}`);
+
+  const hero = pg.heroHtml || (pg.hero === false ? '' : pageHero({ crumbs, ...pg.hero }));
+  const body = [hero, pg.body || '', pg.related ? relatedProject(pg.related) : '', faqBlock(pg.faq, pg.faqTitle), seeAlso(pg.seeAlso), pg.cta === false ? '' : ctaBand(pg.cta || {})].join('\n');
+
+  return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(pg.title)}</title>
+<meta name="description" content="${esc(pg.description)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="${pg.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
+<meta name="theme-color" content="#0B1020">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=${VERSION}">
+${pg.preload || ''}
+<meta property="og:type" content="${pg.ogType || 'website'}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Loyb">
+<meta property="og:title" content="${esc(pg.ogTitle || pg.title)}">
+<meta property="og:description" content="${esc(pg.description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(pg.ogTitle || pg.title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(pg.ogTitle || pg.title)}">
+<meta name="twitter:description" content="${esc(pg.description)}">
+<meta name="twitter:image" content="${og}">
+${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
+<script>document.documentElement.classList.add('js')</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.gaId}');</script>
+</head>
+<body>
+${header(pg.path)}
+<main id="contenu">
+${body}
+</main>
+${footer()}
+<script src="/js/site.js?v=${VERSION}" defer></script>
+</body>
+</html>
+`;
+}
+
+// ------------------------------------------------------------------ schéma de l'entreprise (accueil)
+export function businessSchema() {
+  const a = SITE.address;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': SITE.url + '/#loyb',
+    name: 'Loyb',
+    description: 'Création de sites internet, référencement naturel, community management et formation à Rouen et en Normandie.',
+    url: SITE.url + '/',
+    logo: SITE.url + '/img/logo-loyb.png',
+    image: SITE.url + '/img/og/index.jpg',
+    telephone: SITE.phoneIntl,
+    email: SITE.email,
+    founder: { '@type': 'Person', name: SITE.owner },
+    address: { '@type': 'PostalAddress', streetAddress: a.street, postalCode: a.postalCode, addressLocality: a.city, addressRegion: a.region, addressCountry: a.country },
+    geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+    areaServed: SITE.areaServed.map((c) => ({ '@type': 'City', name: c })),
+    priceRange: `À partir de ${SITE.prices.vitrine} €`,
+    makesOffer: [
+      { '@type': 'Offer', name: 'Création de site vitrine', price: SITE.prices.vitrine, priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', minPrice: SITE.prices.vitrine, priceCurrency: 'EUR' }, url: SITE.url + '/creation-site-internet-rouen.html' },
+      { '@type': 'Offer', name: 'Référencement naturel (SEO)', priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: SITE.prices.seo, priceCurrency: 'EUR', unitText: 'MON' }, url: SITE.url + '/referencement-naturel-rouen.html' },
+    ],
+    sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.pagesJaunes],
+  };
+}
+
+export function serviceSchema(name, path, description, extra = {}) {
+  return { '@context': 'https://schema.org', '@type': 'Service', name, serviceType: name, description, url: SITE.url + path, provider: { '@type': 'ProfessionalService', '@id': SITE.url + '/#loyb', name: 'Loyb', telephone: SITE.phoneIntl, address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, postalCode: SITE.address.postalCode, addressLocality: SITE.address.city, addressCountry: 'FR' } }, ...extra };
+}
+
+export function articleSchema(pg, { published, modified, image }) {
+  return { '@context': 'https://schema.org', '@type': 'Article', headline: strip(pg.hero.h1), description: pg.description, datePublished: published, dateModified: modified || published, inLanguage: 'fr-FR', mainEntityOfPage: SITE.url + pg.path, image: image || `${SITE.url}/img/og/${pg.path.replace(/^\//, '').replace(/\.html$/, '')}.jpg`, author: { '@type': 'Person', name: SITE.owner, url: SITE.url + '/a-propos.html' }, publisher: { '@type': 'Organization', name: 'Loyb', logo: { '@type': 'ImageObject', url: SITE.url + '/img/logo-loyb.png' } } };
+}

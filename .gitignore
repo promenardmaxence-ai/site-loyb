@@ -7,3 +7,6 @@ desktop.ini
 CLAUDE.md
 *.zip
 .deploy-webhook
+node_modules/
+package-lock.json
+img/raw/

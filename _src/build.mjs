@@ -1,0 +1,111 @@
+// Génère toutes les pages HTML, le sitemap et robots.txt.
+// Usage : node _src/build.mjs
+import fs from 'fs';
+import path from 'path';
+import { pathToFileURL } from 'url';
+import { SITE } from './site.mjs';
+import { renderPage, TODAY } from './layout.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..');
+const dir = path.join(ROOT, '_src/pages');
+const pages = [];
+for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.mjs') && f !== 'posts-index.mjs').sort()) {
+  const mod = await import(pathToFileURL(path.join(dir, f)).href);
+  pages.push(...mod.default);
+}
+
+const seen = new Set();
+for (const pg of pages) {
+  if (seen.has(pg.path)) throw new Error('page en double : ' + pg.path);
+  seen.add(pg.path);
+  const out = path.join(ROOT, pg.path);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, renderPage(pg));
+}
+console.log(`${pages.length} pages générées`);
+
+// vérif. titres / descriptions uniques
+for (const k of ['title', 'description']) {
+  const m = new Map();
+  for (const p of pages) { if (m.has(p[k])) console.warn(`⚠ ${k} identique : ${p.path} / ${m.get(p[k])}`); m.set(p[k], p.path); }
+}
+
+// sitemap (pages indexables uniquement)
+const urls = pages.filter((p) => !p.noindex && p.path !== '/404.html').map((p) => {
+  const loc = SITE.url + (p.path === '/index.html' ? '/' : p.path);
+  return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${p.lastmod || TODAY}</lastmod>\n  </url>`;
+});
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+console.log(`sitemap : ${urls.length} URL`);
+
+// liste pour les images de partage
+fs.writeFileSync(path.join(ROOT, '_src/pages.json'), JSON.stringify(pages.map((p) => ({ path: p.path, og: p.og, title: p.ogTitle || p.title, kicker: p.ogKicker || (p.hero && p.hero.eyebrow) || 'Loyb', h1: p.hero && p.hero.h1 })), null, 1));
+
+// ------------------------------------------------------------------ redirections 301
+// Anciennes adresses -> nouvelles. Les deux mécanismes coexistent :
+// .htaccess (vraie 301) + page de secours qui redirige si le .htaccess n'est pas lu.
+const REDIRECTS = {
+  '/creation-site-web-rouen.html': '/creation-site-internet-rouen.html',
+  '/community-management-rouen.html': '/community-manager-rouen.html',
+};
+for (const [from, to] of Object.entries(REDIRECTS)) {
+  fs.writeFileSync(path.join(ROOT, from), `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Page déplacée | Loyb</title>
+<link rel="canonical" href="${SITE.url}${to}">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace(${JSON.stringify(to)})</script></head>
+<body><p>Cette page a déménagé : <a href="${to}">${SITE.url}${to}</a></p></body></html>
+`);
+}
+
+fs.writeFileSync(path.join(ROOT, '.htaccess'), `# loyb.fr — généré par _src/build.mjs
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# HTTPS + domaine sans www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\\. [NC]
+RewriteRule ^(.*)$ https://loyb.fr/$1 [R=301,L]
+
+# outils internes non publics
+RewriteRule ^(_src|node_modules)(/|$) - [F,L]
+RewriteRule (^|/)(CLAUDE\\.md|package(-lock)?\\.json|\\.deploy-webhook)$ - [F,L]
+</IfModule>
+
+# anciennes adresses (redirections permanentes)
+${Object.entries(REDIRECTS).map(([f, t]) => `Redirect 301 ${f} ${SITE.url}${t}`).join('\n')}
+
+# compression
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml text/plain
+</IfModule>
+
+# cache navigateur
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\\.(css|js|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\\.(webp|png|jpe?g)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+`);
+console.log('redirections + .htaccess écrits');
