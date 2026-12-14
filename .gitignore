@@ -6,3 +6,4 @@ desktop.ini
 *.log
 CLAUDE.md
 *.zip
+.deploy-webhook

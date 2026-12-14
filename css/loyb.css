@@ -480,3 +480,7 @@ a.cardx:hover{ background:var(--card-2); }
   *,*::before,*::after{ transition:none !important; animation:none !important; }
   .rise{ opacity:1; transform:none; }
 }
+
+/* TODO visible (contenu à fournir) */
+.todo-box{display:flex;flex-direction:column;gap:6px;max-width:640px;margin-inline:auto;padding:22px 24px;border:2px dashed #F5B83D;border-radius:var(--r);background:rgba(245,184,61,.08);color:inherit;text-align:center;font-size:14.5px}
+.todo-box b{color:#F5B83D;letter-spacing:.02em}
