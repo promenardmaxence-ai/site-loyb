@@ -253,14 +253,13 @@ function footer() {
           <a href="${SITE.social.instagram}" target="_blank" rel="noopener" aria-label="Loyb sur Instagram (nouvel onglet)">${ICON.instagram}</a>
         </div>
       </div>
-      <div><h4>Services</h4><ul>${SERVICES.map((s) => `<li><a href="${s.href}">${s.label}</a></li>`).join('')}<li><a href="/formateur-creation-site-web-rouen.html">Formation</a></li></ul></div>
-      <div><h4>Villes</h4><ul>${CITIES.map((c) => `<li><a href="${c.href}">Site internet ${c.label}</a></li>`).join('')}</ul></div>
-      <div><h4>Réalisations</h4><ul><li><a href="/realisations/les-lupalines.html">Les Lupalines</a></li><li><a href="/realisations.html">Tous les projets</a></li></ul>
-        <h4 style="margin-top:28px">Ressources</h4><ul><li><a href="/actualites.html">Blog</a></li><li><a href="/article-prix-site-web-rouen.html">Prix d'un site à Rouen</a></li></ul></div>
-      <div><h4>Loyb</h4><ul><li><a href="/a-propos.html">À propos</a></li><li><a href="/contact.html">Contact & devis</a></li><li><a href="/mentions-legales.html">Mentions légales</a></li><li><a href="/politique-confidentialite.html">Confidentialité</a></li></ul></div>
+      <div><p class="foot-h">Services</p><ul>${SERVICES.map((s) => `<li><a href="${s.href}">${s.label}</a></li>`).join('')}<li><a href="/formateur-creation-site-web-rouen.html">Formation</a></li></ul></div>
+      <div><p class="foot-h">Villes</p><ul>${CITIES.map((c) => `<li><a href="${c.href}">Site internet ${c.label}</a></li>`).join('')}</ul></div>
+      <div><p class="foot-h">Réalisations</p><ul><li><a href="/realisations/les-lupalines.html">Les Lupalines</a></li><li><a href="/realisations.html">Tous les projets</a></li></ul>
+        <p class="foot-h" style="margin-top:28px">Ressources</p><ul><li><a href="/actualites.html">Blog</a></li><li><a href="/article-prix-site-web-rouen.html">Prix d'un site à Rouen</a></li></ul></div>
+      <div><p class="foot-h">Loyb</p><ul><li><a href="/a-propos.html">À propos</a></li><li><a href="/contact.html">Contact & devis</a></li><li><a href="/mentions-legales.html">Mentions légales</a></li><li><a href="/politique-confidentialite.html">Confidentialité</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Loyb — ${SITE.owner}, ${a.city} (Normandie)</span><span>Site conçu et référencé par Loyb</span></div>
-    <div class="foot-big" aria-hidden="true">Loyb.</div>
   </div>
 </footer>
 <div class="mobile-bar" aria-label="Contact rapide">
@@ -338,8 +337,8 @@ ${pg.preload || ''}
 <meta name="twitter:image" content="${og}">
 ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 <script>document.documentElement.classList.add('js')</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.gaId}');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.gaId}');
+(function(){var done=false,ev=['scroll','pointerdown','keydown','touchstart'];function go(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,go)});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}';document.head.appendChild(s)}ev.forEach(function(e){addEventListener(e,go,{passive:true,once:true})});addEventListener('load',function(){setTimeout(go,5000)})})();</script>
 </head>
 <body>
 ${header(pg.path)}

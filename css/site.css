@@ -392,7 +392,7 @@ a.card:hover,.card.hover:hover{transform:translateY(-4px);box-shadow:var(--shado
 .site-foot{background:var(--ink);color:var(--on-ink);padding:clamp(64px,8vw,110px) 0 36px}
 .foot-top{display:grid;gap:44px;padding-bottom:56px;border-bottom:1px solid var(--line-d)}
 @media(min-width:900px){.foot-top{grid-template-columns:1.4fr repeat(4,1fr)}}
-.foot-top h4{color:var(--gold);font-size:12px;margin-bottom:18px}
+.foot-h{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
 .foot-top ul{list-style:none;display:grid;gap:10px;font-size:15px}
 .foot-top a{color:var(--on-ink-muted);text-decoration:none;transition:color .2s}
 .foot-top a:hover{color:var(--on-ink)}
@@ -405,7 +405,7 @@ a.card:hover,.card.hover:hover{transform:translateY(-4px);box-shadow:var(--shado
 .socials svg{width:18px;height:18px}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;font-size:13.5px;color:var(--on-ink-muted)}
 .foot-bottom a{color:var(--on-ink-muted)}
-.foot-big{font-family:var(--serif);font-size:clamp(64px,15vw,220px);line-height:.85;letter-spacing:-.02em;color:rgba(255,255,255,.06);margin-top:40px;user-select:none}
+.site-foot .wrap::after{content:"Loyb.";display:block;font-family:var(--serif);font-size:clamp(64px,15vw,220px);line-height:.85;letter-spacing:-.02em;color:rgba(255,255,255,.06);margin-top:40px;user-select:none}
 
 /* ---------- 404 ---------- */
 .e404{min-height:100vh;display:grid;align-items:center}
