@@ -17,34 +17,32 @@ export default [{
   description: `Loyb crée des sites internet sur mesure et les fait remonter sur Google, à Rouen et en Normandie. Site vitrine dès ${VITRINE}, devis gratuit sous 24 h.`,
   ogTitle: 'Loyb — Création de site internet & référencement à Rouen',
   schema: [businessSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Loyb', url: SITE.url + '/', inLanguage: 'fr-FR' }],
-  preload: `<link rel="preload" as="image" href="/img/w/lupalines-desktop-1440.webp" imagesrcset="/img/w/lupalines-desktop-720.webp 720w, /img/w/lupalines-desktop-1440.webp 1440w" imagesizes="(min-width: 960px) 600px, 92vw" fetchpriority="high">`,
+  preload: `<link rel="preload" as="image" href="/img/w/portrait-530.webp" imagesrcset="/img/w/portrait-400.webp 400w, /img/w/portrait-530.webp 530w" imagesizes="(min-width: 960px) 440px, 80vw" fetchpriority="high">`,
   heroHtml: `<header class="hero hero-home dark">
   <div class="wrap">
-    <div class="split wide-left">
+    <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Agence web — création de site & référencement</span>
-        <h1>Votre site internet à Rouen, votre meilleur <em>commercial.</em></h1>
-        <p class="lede">Je conçois des sites sur mesure qui inspirent confiance, se trouvent sur Google et transforment les visites en demandes de devis, pour les entreprises de Rouen et de Normandie.</p>
+        <span class="eyebrow">Agence web à Rouen — création de site & référencement</span>
+        <h1>Votre site internet, votre meilleur <em>commercial.</em></h1>
+        <p class="lede">Des sites sur mesure qui inspirent confiance, se trouvent sur Google et transforment les visites en demandes de devis, pour les entreprises de Rouen et de Normandie.</p>
         <div class="row">
           <a class="btn btn-primary" href="/contact.html">Demander un devis gratuit ${ICON.arrow}</a>
           <a class="btn btn-ghost" href="/realisations.html">Voir mes réalisations</a>
         </div>
-        <div class="hero-meta"><span><b>Site vitrine</b> dès ${VITRINE}</span><span><b>Réponse</b> sous 24 h</span><span><b>Basé</b> à Rouen</span></div>
       </div>
-      <div>${mockup({ desk: 'lupalines-desktop', phone: 'lupalines-mobile', alt: PROJECTS.lupalines.alt, eager: true, sizes: '(min-width: 960px) 600px, 92vw', tag: '<a class="mock-tag" href="/realisations/les-lupalines.html" style="text-decoration:none"><small>Réalisation récente</small><b>Les Lupalines →</b></a>' })}</div>
+      <figure class="portrait">
+        <div class="portrait-frame">${pic('portrait', 'Maxence Ménard, fondateur de Loyb, créateur de sites internet et référenceur à Rouen', { sizes: '(min-width: 960px) 440px, 80vw', eager: true })}</div>
+        <figcaption class="portrait-card"><b>Maxence Ménard</b><span>Fondateur de Loyb · Rouen</span><small>Un seul interlocuteur, du devis au suivi</small></figcaption>
+      </figure>
     </div>
-  </div>
-</header>
-<section class="dark tight" style="padding-top:clamp(48px,6vw,80px)">
-  <div class="wrap">
     <div class="stats">
       <div><b>5 ans</b><span>d'expérience</span></div>
       <div><b>+40</b><span>projets livrés</span></div>
-      <div><b>2–4 sem.</b><span>pour un site vitrine</span></div>
-      <div><b>1</b><span>seul interlocuteur, du devis au suivi</span></div>
+      <div><b>2–4 sem.</b><span>de réalisation</span></div>
+      <div><b>Dès ${VITRINE}</b><span>pour un site vitrine</span></div>
     </div>
   </div>
-</section>`,
+</header>`,
   hero: false,
   body: `
 <section>
@@ -66,29 +64,12 @@ export default [{
       <span class="eyebrow">Réalisations</span>
       <h2>Des projets qui <em>travaillent</em> pour leurs clients</h2>
     </div>
-    ${featureLupalines({ heading: 'h3', eager: false })}
-    <div class="grid g3 mt-l">
+    <div class="grid g3">
       ${workCard('greginstall')}
+      ${workCard('lupalines')}
       ${workCard('leclatdesoi')}
-      ${workCard('eclatsocial')}
     </div>
     <div class="mt-l"><a class="btn btn-ghost" href="/realisations.html">Toutes les réalisations ${ICON.arrow}</a></div>
-  </div>
-</section>
-
-<section class="white">
-  <div class="wrap">
-    <div class="split">
-      <figure class="reveal" style="margin:0;border-radius:var(--r-l);overflow:hidden;max-width:520px">
-        ${pic('maxence', 'Maxence Ménard, fondateur de Loyb, créateur de sites internet et référenceur à Rouen', { sizes: '(min-width: 960px) 520px, 92vw' })}
-      </figure>
-      <div class="sec-head reveal" style="margin:0">
-        <span class="eyebrow">Le studio</span>
-        <h2>Un interlocuteur, pas un <em>service client</em></h2>
-        <p class="lede">Loyb, c'est Maxence Ménard. Vous parlez à celui qui conçoit, qui code et qui référence votre site : pas de chef de projet intermédiaire, pas de sous-traitance.</p>
-        <div><a class="link" href="/a-propos.html">Mon parcours et ma méthode</a></div>
-      </div>
-    </div>
   </div>
 </section>
 

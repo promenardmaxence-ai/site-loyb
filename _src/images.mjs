@@ -28,6 +28,7 @@ const JOBS = [
   ['lup-produit-mobile', 'img/raw/lup-produit-mobile.png', [260, 520], { w: 780, h: 1647 }],
   ['lup-categorie-mobile', 'img/raw/lup-categorie-mobile.png', [260, 520], { w: 780, h: 1647 }],
   ['maxence', 'img/Maxence_photo_film.jpeg', [480, 900]],
+  ['portrait', 'img/loyb-creation-site-web-rouen.png', [400, 530]],
 ];
 
 const sizes = {};

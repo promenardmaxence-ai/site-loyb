@@ -157,16 +157,11 @@ export function featureLupalines({ heading = 'h3', eager = false } = {}) {
 }
 
 // bloc « Réalisation liée »
-export function relatedProject(key = 'lupalines') {
-  if (key === 'lupalines') {
-    return `<section class="alt"><div class="wrap">
-  <div class="sec-head"><span class="eyebrow">Réalisation liée</span><h2>Un exemple <em>concret</em></h2></div>
-  ${featureLupalines()}
-</div></section>`;
-  }
+export function relatedProject(key = 'greginstall') {
+  const keys = [key, ...['greginstall', 'leclatdesoi', 'lupalines'].filter((k) => k !== key)].slice(0, 3);
   return `<section class="alt"><div class="wrap">
-  <div class="sec-head"><span class="eyebrow">Réalisation liée</span><h2>Un exemple <em>concret</em></h2></div>
-  <div class="grid g2">${workCard(key)}${workCard('lupalines')}</div>
+  <div class="sec-head"><span class="eyebrow">Réalisations</span><h2>Des exemples <em>concrets</em></h2></div>
+  <div class="grid g3">${keys.map((k) => workCard(k)).join('')}</div>
 </div></section>`;
 }
 
@@ -219,7 +214,6 @@ function header(current) {
           </ul>
         </li>
         <li><a href="/realisations.html"${cur('/realisations.html')}>Réalisations</a></li>
-        <li><a href="/formateur-creation-site-web-rouen.html"${cur('/formateur-creation-site-web-rouen.html')}>Formation</a></li>
         <li><a href="/actualites.html"${cur('/actualites.html')}>Blog</a></li>
         <li><a href="/contact.html"${cur('/contact.html')}>Contact</a></li>
       </ul>

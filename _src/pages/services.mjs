@@ -18,7 +18,7 @@ export default [
     meta: `<span><b>Dès ${VITRINE}</b> — site vitrine</span><span><b>2 à 4 semaines</b> de réalisation</span><span><b>30 jours</b> de garantie</span>`,
   },
   schema: [serviceSchema('Création de site internet', '/creation-site-internet-rouen.html', 'Création de sites vitrines sur mesure à Rouen et en Normandie.', { areaServed: 'Rouen', offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: SITE.prices.vitrine, priceCurrency: 'EUR' } } })],
-  related: 'lupalines',
+  related: 'leclatdesoi',
   body: `
 <section>
   <div class="wrap layout-aside">
@@ -425,7 +425,7 @@ export default [
     ctaLabel: 'Demander un programme',
   },
   schema: [serviceSchema('Formation à la création de site web', '/formateur-creation-site-web-rouen.html', 'Formations à la création de site web, au référencement naturel et aux réseaux sociaux, à Rouen et en Normandie.', { areaServed: 'Normandie' })],
-  related: 'lupalines',
+  related: 'greginstall',
   body: `
 <section>
   <div class="wrap prose">
