@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/
+*.log
+CLAUDE.md
+*.zip

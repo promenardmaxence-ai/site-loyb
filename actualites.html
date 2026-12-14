@@ -44,6 +44,36 @@
     "blogPost": [
       {
         "@type": "BlogPosting",
+        "headline": "Nouveau client — Jean-Manuel Millin, gestion de patrimoine (Allianz)",
+        "description": "Loyb accompagne Jean-Manuel Millin, directeur d'une agence Allianz spécialisée en gestion de patrimoine. Découvrez la première vidéo réalisée avec lui : l'épargne n'est pas une question de revenus, mais de stratégie.",
+        "image": "https://loyb.fr/img/millin-patrimoine.png",
+        "author": { "@type": "Person", "name": "Maxence Ménard" },
+        "publisher": { "@type": "Organization", "name": "Loyb" },
+        "datePublished": "2026-08-04",
+        "url": "https://loyb.fr/actualites.html"
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "81% des Français cherchent une entreprise en ligne avant de la contacter",
+        "description": "En 2025, 81% des consommateurs se renseignent sur internet avant de contacter une entreprise. Si votre site n'est pas professionnel, rapide et moderne, vous perdez ces clients avant même qu'ils vous connaissent.",
+        "image": "https://loyb.fr/img/stat-81-pourcent.png",
+        "author": { "@type": "Person", "name": "Maxence Ménard" },
+        "publisher": { "@type": "Organization", "name": "Loyb" },
+        "datePublished": "2026-07-09",
+        "url": "https://loyb.fr/actualites.html"
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "Votre site web donne-t-il envie de vous contacter ?",
+        "description": "Votre site est la première impression que vous laissez à vos futurs clients. Bien conçu, il devient votre meilleur commercial : il travaille 24h/24, sans congés.",
+        "image": "https://loyb.fr/img/site-web-meilleur-commercial.png",
+        "author": { "@type": "Person", "name": "Maxence Ménard" },
+        "publisher": { "@type": "Organization", "name": "Loyb" },
+        "datePublished": "2026-07-09",
+        "url": "https://loyb.fr/actualites.html"
+      },
+      {
+        "@type": "BlogPosting",
         "headline": "Le SEO génère 10x plus de trafic que la pub payante",
         "description": "Vous payez Google Ads chaque mois… et dès que vous coupez le budget, vous disparaissez. 58% du trafic web mondial vient du référencement naturel, contre seulement 5% pour les annonces.",
         "image": "https://loyb.fr/img/seo-vs-pub.png",
@@ -99,7 +129,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/shell.css">
 
   <style>
     /* ============================================================
@@ -109,20 +141,20 @@
     html, body { overflow-x: hidden; max-width: 100vw; width: 100%; }
 
     :root {
-      --bg:          #050508;
-      --bg-2:        #08080f;
-      --bg-card:     #0e0e18;
-      --bg-card-2:   #12121e;
-      --accent:      #2563EB;
-      --accent-h:    #1d4ed8;
-      --accent-2:    #60a5fa;
-      --accent-glow: rgba(37, 99, 235, 0.25);
-      --white:       #ffffff;
-      --g1:          #e2e8f0;
-      --g2:          #94a3b8;
-      --g3:          #475569;
-      --border:      rgba(255,255,255,0.07);
-      --border-2:    rgba(255,255,255,0.12);
+      --bg:          #050A24;
+      --bg-2:        #0A1236;
+      --bg-card:     #111B47;
+      --bg-card-2:   #162154;
+      --accent:      #245FE7;
+      --accent-h:    #1B4CC4;
+      --accent-2:    #4F86FF;
+      --accent-glow: rgba(36,95,231,.25);
+      --white:       #FFFFFF;
+      --g1:          rgba(255,255,255,.88);
+      --g2:          rgba(255,255,255,.60);
+      --g3:          rgba(255,255,255,.44);
+      --border:      rgba(255,255,255,.09);
+      --border-2:    rgba(255,255,255,.16);
     }
 
     html { scroll-behavior: smooth; }
@@ -189,7 +221,7 @@
     .btn-primary:hover {
       background: var(--accent-h);
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(37,99,235,.4);
+      box-shadow: 0 12px 28px rgba(36,95,231,.30);
     }
     .btn-outline {
       background: transparent;
@@ -354,6 +386,10 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+    .article-video {
+      background: #000;
+      object-fit: cover;
     }
     .article-thumb-placeholder {
       width: 100%;
@@ -552,7 +588,7 @@
       border-radius: 50%;
       pointer-events: none;
       transform: translate(-50%, -50%);
-      box-shadow: 0 0 8px 2px rgba(37,99,235,.45);
+      box-shadow: none;
       transition: transform .08s ease, opacity .2s ease;
       will-change: left, top;
     }
@@ -569,45 +605,29 @@
 <!-- ============================================================
      NAVBAR
 ============================================================ -->
-<nav id="nav">
-  <div class="container">
-    <div class="nav-inner">
-      <div class="nav-left">
-        <a href="index.html" class="nav-logo">
-          <img src="img/Logo_transparent_loyb.png" alt="Loyb — Création de site web et référencement naturel à Rouen">
-        </a>
-        <div class="nav-sep"></div>
-        <ul class="nav-links">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="index.html#portfolio">Portfolio</a></li>
-          <li><a href="actualites.html" class="active">Actualités</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
-          <li><a href="index.html#faq">FAQ</a></li>
+<header class="lb-nav" data-open="false">
+  <div class="lb-nav-in">
+    <a class="lb-nav-logo" href="index.html">LOYB.</a>
+    <button class="lb-nav-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="lb-nav-panel">
+      <nav aria-label="Navigation principale">
+        <ul class="lb-nav-links">
+          <li><a href="creation-site-web-rouen.html">Création de site</a></li>
+          <li><a href="referencement-naturel-rouen.html">Référencement</a></li>
+          <li><a href="community-management-rouen.html">Community management</a></li>
+          <li><a href="formateur-creation-site-web-rouen.html">Formation</a></li>
+          <li><a href="realisations.html">Réalisations</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="actualites.html" aria-current="page">Actualités</a></li>
         </ul>
-      </div>
-      <a href="index.html#contact" class="btn btn-primary nav-cta" style="font-size:13px;padding:11px 22px;">Me contacter</a>
-      <div class="nav-right">
-        <div class="hamburger" id="hamburger">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
+      </nav>
+      <a class="lb-nav-cta" href="contact.html">Devis gratuit</a>
     </div>
   </div>
-</nav>
+</header>
 
-<!-- Mobile Menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <ul class="mobile-links">
-    <li><a href="index.html"            onclick="closeMenu()">Accueil</a></li>
-    <li><a href="index.html#services"   onclick="closeMenu()">Services</a></li>
-    <li><a href="index.html#portfolio"  onclick="closeMenu()">Portfolio</a></li>
-    <li><a href="actualites.html"       onclick="closeMenu()">Actualités</a></li>
-    <li><a href="index.html#contact"    onclick="closeMenu()">Contact</a></li>
-    <li><a href="index.html#faq"        onclick="closeMenu()">FAQ</a></li>
-  </ul>
-  <a href="index.html#contact" class="btn btn-primary" onclick="closeMenu()" style="margin-top:32px;justify-content:center;">Me contacter</a>
-</div>
 
 <!-- ============================================================
      HERO
@@ -644,9 +664,87 @@
     <!-- Grille -->
     <div class="articles-grid">
 
+      <!-- ARTICLE — Projets (Jean-Manuel Millin / Allianz) -->
+      <article class="article-card fade-up" data-cat="projets">
+        <video class="article-thumb article-video" src="img/millin-patrimoine.mp4" poster="img/millin-patrimoine.png"
+               autoplay muted loop playsinline preload="metadata"
+               aria-label="Extrait de la vidéo réalisée avec Jean-Manuel Millin — gestion de patrimoine Allianz"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"></video>
+        <div class="article-thumb-placeholder" style="display:none;">
+          <div class="thumb-icon">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="cat-tag cat-projets">Projets</span>
+            <span class="article-date">4 août 2026</span>
+          </div>
+          <h2>Nouveau client — Jean-Manuel Millin, gestion de patrimoine (Allianz)</h2>
+          <p>Loyb accompagne désormais Jean-Manuel, directeur d'une agence Allianz spécialisée en gestion de patrimoine. Son message : l'épargne n'est pas une question de revenus, c'est avant tout une question de stratégie. Pas besoin d'un gros patrimoine pour commencer — tout part d'une meilleure compréhension de sa situation actuelle. Il met à disposition un simulateur gratuit pour évaluer la faisabilité de ses projets d'épargne et d'investissement : aucun produit à vendre, aucune obligation, juste une première estimation pour y voir plus clair. Voici la première vidéo réalisée avec lui.</p>
+          <div class="article-footer">
+            <a href="https://www.facebook.com/share/r/1ECQhCm1pM/" target="_blank" rel="noopener" class="article-link">
+              Voir la vidéo
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <span class="read-time">Vidéo · 4 août</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARTICLE — À la une (81%) -->
+      <article class="article-card fade-up" data-cat="alune">
+        <img loading="lazy" decoding="async" src="img/stat-81-pourcent.png" alt="81% des consommateurs français cherchent une entreprise en ligne avant de la contacter" class="article-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="article-thumb-placeholder" style="display:none;">
+          <div class="thumb-icon">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="cat-tag cat-alune">À la une</span>
+            <span class="article-date">Juillet 2026</span>
+          </div>
+          <h2>81% des Français cherchent une entreprise en ligne avant de la contacter</h2>
+          <p>En 2025, 81% des consommateurs se renseignent sur internet avant de contacter une entreprise. Si votre site n'est pas professionnel, rapide et moderne, vous perdez ces clients avant même qu'ils vous connaissent. Un design qui inspire confiance, un site rapide sur mobile et un bon référencement font toute la différence.</p>
+          <div class="article-footer">
+            <a href="https://www.instagram.com/loyb__/" target="_blank" rel="noopener" class="article-link">
+              Voir sur Instagram
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <span class="read-time">1 min de lecture</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARTICLE — Conseils (site = meilleur commercial) -->
+      <article class="article-card fade-up d1" data-cat="conseils">
+        <img loading="lazy" decoding="async" src="img/site-web-meilleur-commercial.png" alt="Votre site web, votre meilleur commercial qui travaille 24h/24 sans congés" class="article-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="article-thumb-placeholder" style="display:none;">
+          <div class="thumb-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+        </div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="cat-tag cat-conseils">Conseils</span>
+            <span class="article-date">Juillet 2026</span>
+          </div>
+          <h2>Votre site web donne-t-il envie de vous contacter ?</h2>
+          <p>Votre site, c'est la première impression que vous laissez à vos futurs clients. En quelques secondes, ils décident de rester ou de partir chez la concurrence. Bien conçu, il devient votre meilleur commercial : il travaille 24h/24, sans congés. Optimisé SEO, design sur-mesure, compatible mobile et livré clé en main.</p>
+          <div class="article-footer">
+            <a href="https://www.instagram.com/loyb__/" target="_blank" rel="noopener" class="article-link">
+              Voir sur Instagram
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <span class="read-time">1 min de lecture</span>
+          </div>
+        </div>
+      </article>
+
       <!-- ARTICLE 1 — Conseils -->
       <article class="article-card fade-up" data-cat="conseils">
-        <img src="img/seo-vs-pub.png" alt="SEO vs publicité payante — Le référencement naturel génère 10x plus de trafic" class="article-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img loading="lazy" decoding="async" src="img/seo-vs-pub.png" alt="SEO vs publicité payante — Le référencement naturel génère 10x plus de trafic" class="article-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="article-thumb-placeholder" style="display:none;">
           <div class="thumb-icon">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -671,7 +769,7 @@
 
       <!-- ARTICLE 2 — Projets -->
       <article class="article-card fade-up d1" data-cat="projets">
-        <img src="img/eclat-repas.png" alt="L'éclat de soi — Repas sain et équilibré, contenu créé par Loyb" class="article-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img loading="lazy" decoding="async" src="img/eclat-repas.png" alt="L'éclat de soi — Repas sain et équilibré, contenu créé par Loyb" class="article-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="article-thumb-placeholder" style="display:none;">
           <div class="thumb-icon">
             <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -696,7 +794,7 @@
 
       <!-- ARTICLE 3 — Projets -->
       <article class="article-card fade-up d2" data-cat="projets">
-        <img src="img/eclat-soda.png" alt="L'éclat de soi — Elle a perdu 16 kg sans régime extrême, contenu créé par Loyb" class="article-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <img loading="lazy" decoding="async" src="img/eclat-soda.png" alt="L'éclat de soi — Elle a perdu 16 kg sans régime extrême, contenu créé par Loyb" class="article-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="article-thumb-placeholder" style="display:none;">
           <div class="thumb-icon">
             <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -757,66 +855,55 @@
     <div class="badge fade-up" style="margin-bottom:20px;">Devis gratuit sous 24h</div>
     <h2 class="fade-up d1">Vous avez un projet ?<br><span style="color:var(--g3);">Parlons-en.</span></h2>
     <p class="fade-up d2">Je vous réponds sous 24h pour étudier votre situation et vous proposer la meilleure approche.</p>
-    <a href="index.html#contact" class="btn btn-primary fade-up d3">Me contacter</a>
+    <a href="contact.html" class="btn btn-primary fade-up d3">Me contacter</a>
   </div>
 </section>
 
 <!-- ============================================================
      FOOTER
 ============================================================ -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="f-brand">
-        <span class="f-logo">LOYB</span>
-        <p>Agence création de site internet et référencement naturel à Rouen. Votre visibilité en Normandie commence ici.</p>
-        <div class="f-address">
-          Rouen, 76000<br>
-          Seine-Maritime, Normandie<br>
-          Elbeuf · Sotteville · Mont-Saint-Aignan
-        </div>
+<footer class="lb-foot">
+  <div class="wrap">
+    <div class="lb-foot-in">
+      <div>
+        <span class="lb-foot-logo">LOYB.</span>
+        <p class="lb-foot-addr">
+          Création de site web et référencement naturel<br>
+          à Rouen et en Normandie.
+        </p>
+        <address class="lb-foot-addr">
+          17 passage de la Luciline<br>
+          76000 Rouen — Seine-Maritime<br>
+          <a href="tel:+33603418915">06 03 41 89 15</a><br>
+          <a href="mailto:pro.menardmaxence@gmail.com">pro.menardmaxence@gmail.com</a>
+        </address>
       </div>
-      <div class="f-col">
-        <h4>Navigation</h4>
-        <ul class="f-links">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="index.html#portfolio">Portfolio</a></li>
+      <div>
+        <h4>Prestations</h4>
+        <ul>
+          <li><a href="creation-site-web-rouen.html">Création de site web</a></li>
+          <li><a href="referencement-naturel-rouen.html">Référencement naturel</a></li>
+          <li><a href="community-management-rouen.html">Community management</a></li>
+          <li><a href="formateur-creation-site-web-rouen.html">Formation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Le studio</h4>
+        <ul>
+          <li><a href="realisations.html">Réalisations</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
           <li><a href="actualites.html">Actualités</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="article-prix-site-web-rouen.html">Prix d'un site web</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
-      </div>
-      <div class="f-col">
-        <h4>Services</h4>
-        <ul class="f-links">
-          <li><a href="index.html#services">Création de site web</a></li>
-          <li><a href="index.html#services">Référencement naturel</a></li>
-          <li><a href="index.html#services">Community manager</a></li>
-          <li><a href="index.html#contact">Devis gratuit</a></li>
-        </ul>
-      </div>
-      <div class="f-col">
-        <h4>Réseaux sociaux</h4>
-        <div class="social-row">
-          <a href="https://www.facebook.com/lightonyourbusiness?locale=fr_FR" class="soc" aria-label="Facebook" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/loyb__/" class="soc" aria-label="Instagram" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.3.27 16.95.07 15.67.01 15.26 0 12 0zm0 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12c0-3.2.01-3.58.07-4.85.15-3.23 1.67-4.77 4.92-4.92C8.42 2.17 8.8 2.16 12 2.16zm0 3.68a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zm0 10.16a4 4 0 110-8 4 4 0 010 8zm6.4-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
-          </a>
-        </div>
-        <div style="margin-top: 28px;">
-          <img src="img/Logo_transparent_loyb.png" alt="Loyb — Agence web et SEO à Rouen" style="height: 145px; width: auto; display: block;">
-        </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 Loyb. Tous droits réservés.</p>
-      <p>
-        <a href="mentions-legales.html">Mentions légales</a>
-        &nbsp;·&nbsp;
+    <div class="lb-foot-bottom">
+      <span>© 2026 Loyb — Rouen, Normandie</span>
+      <span>
+        <a href="mentions-legales.html">Mentions légales</a> ·
         <a href="politique-confidentialite.html">Politique de confidentialité</a>
-      </p>
+      </span>
     </div>
   </div>
 </footer>
@@ -826,27 +913,8 @@
 ============================================================ -->
 <script>
   /* ---------- Navbar scroll ---------- */
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive: true });
+  /* Bandeau et menu mobile : js/loyb.js */
 
-  /* ---------- Mobile menu ---------- */
-  const burger  = document.getElementById('hamburger');
-  const mobileM = document.getElementById('mobileMenu');
-  const navCta  = document.querySelector('#nav .nav-cta');
-  burger.addEventListener('click', () => {
-    burger.classList.toggle('open');
-    mobileM.classList.toggle('open');
-    if (navCta) navCta.classList.toggle('menu-open');
-  });
-  function closeMenu() {
-    burger.classList.remove('open');
-    mobileM.classList.remove('open');
-    if (navCta) navCta.classList.remove('menu-open');
-  }
-
-  /* ---------- Scroll animations ---------- */
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -895,5 +963,6 @@
   })();
 </script>
 
+<script src="js/loyb.js"></script>
 </body>
 </html>
