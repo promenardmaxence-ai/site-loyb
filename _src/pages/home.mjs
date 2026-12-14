@@ -44,6 +44,13 @@ export default [{
   </div>
 </header>`,
   hero: false,
+  faqTitle: 'Vos questions, nos <em>réponses</em>',
+  faq: [
+    ['Combien coûte un site internet avec Loyb ?', `Un site vitrine sur mesure démarre à ${VITRINE}, design, version mobile et bases du référencement comprises. Boutiques en ligne et refontes sont sur devis, gratuit et envoyé sous 24 h.`],
+    ['Combien de temps faut-il pour créer un site ?', 'Comptez 2 à 4 semaines pour un site vitrine, à partir du moment où les textes et les photos sont disponibles.'],
+    ['Mon site sera-t-il bien référencé sur Google ?', `Chaque site est livré avec les fondations du référencement : structure, titres, vitesse, données structurées et déclaration à Google. Pour viser les premières positions, un <a href="/referencement-naturel-rouen.html">accompagnement SEO</a> est proposé à partir de ${SEO}/mois.`],
+    ['Travaillez-vous en dehors de Rouen ?', 'Oui : dans toute la métropole rouennaise, à Elbeuf, au Havre et partout en Normandie, avec un premier rendez-vous sur place puis un suivi à distance.'],
+  ],
   body: `
 <section>
   <div class="wrap">

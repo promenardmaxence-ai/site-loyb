@@ -1,6 +1,18 @@
 // Liste des articles du blog (utilisée par l'accueil, le blog et le sitemap)
 export const POSTS = [
   {
+    href: '/agence-web-ou-freelance-rouen.html',
+    title: 'Agence web ou freelance à Rouen : comment choisir ?',
+    excerpt: "Agences, indépendants, plateformes : les critères qui comptent vraiment, les questions à poser avant de signer et les signaux d'alerte.",
+    date: '2026-12-14', dateLabel: '14 décembre 2026', read: '6 min', cat: 'Création de site',
+  },
+  {
+    href: '/referencement-intelligence-artificielle-chatgpt.html',
+    title: 'Être trouvé par ChatGPT et l’IA de Google',
+    excerpt: "Les réponses générées par l'IA changent la recherche. Ce qui compte désormais pour une entreprise locale, et ce qui ne change pas.",
+    date: '2026-12-14', dateLabel: '14 décembre 2026', read: '6 min', cat: 'Référencement',
+  },
+  {
     href: '/delai-apparaitre-google-nouveau-site.html',
     title: 'Combien de temps pour apparaître sur Google avec un nouveau site ?',
     excerpt: "Indexation, premières positions, résultats durables : ce qui se passe vraiment pendant les premiers mois d'un nouveau site, et comment accélérer sans tricher.",

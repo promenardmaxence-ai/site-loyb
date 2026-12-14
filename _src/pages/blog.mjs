@@ -356,4 +356,97 @@ article({
     ['/delai-apparaitre-google-nouveau-site.html', 'Combien de temps pour apparaître sur Google ?', 'Article'],
   ],
 }),
+// =====================================================================  agence ou freelance
+article({
+  path: '/agence-web-ou-freelance-rouen.html',
+  title: 'Agence web ou freelance à Rouen : comment choisir ? | Loyb',
+  description: 'Agence web, freelance ou plateforme : comment choisir le bon prestataire pour votre site à Rouen ? Les critères qui comptent et les questions à poser.',
+  cat: 'Création de site', h1: 'Agence web ou freelance à Rouen : comment <em>choisir</em> ?',
+  lede: 'Agences, indépendants, plateformes de mise en relation : les offres ne manquent pas à Rouen. Voici comment comparer ce qui est comparable, et éviter les mauvaises surprises après la signature.',
+  date: '2026-12-14', dateLabel: '14 décembre 2026', read: '6 min',
+  tocItems: [['options', 'Les trois grandes options'], ['criteres', 'Les critères qui comptent vraiment'], ['questions', 'Les questions à poser avant de signer'], ['signaux', 'Les signaux d’alerte'], ['local', 'Pourquoi choisir un prestataire local']],
+  body: `
+<p>Quand on cherche quelqu'un pour créer son site à Rouen, on tombe vite sur trois types de résultats : des agences web, des indépendants, et des plateformes qui listent des dizaines de profils. Tous promettent un beau site bien référencé. La différence se joue ailleurs : dans la méthode, l'interlocuteur et ce qui se passe après la mise en ligne.</p>
+
+<h2 id="options">Les trois grandes options</h2>
+<h3>L'agence web</h3>
+<p>Une équipe avec des rôles séparés : commercial, chef de projet, graphiste, développeur, parfois rédacteur. C'est rassurant pour les gros projets qui demandent beaucoup de compétences en même temps. En contrepartie, le prix intègre cette organisation, et vous parlez rarement à la personne qui construit réellement votre site.</p>
+<h3>Le freelance</h3>
+<p>Un indépendant qui gère le projet de bout en bout. L'échange est direct et le tarif souvent plus accessible. Le risque : un profil très bon en graphisme mais faible en référencement, ou l'inverse. Il faut vérifier qu'il couvre bien tout ce dont vous avez besoin.</p>
+<h3>Les plateformes et les outils à faire soi-même</h3>
+<p>Les plateformes de mise en relation permettent de comparer des profils et des tarifs horaires. Les outils de création en ligne permettent de tout faire seul. Ces solutions conviennent pour tester une idée, beaucoup moins quand le site doit ramener des clients durablement.</p>
+
+<h2 id="criteres">Les critères qui comptent vraiment</h2>
+<ul>
+  <li><strong>Les réalisations</strong> : ouvrez les sites en ligne, sur votre téléphone. Sont-ils rapides, clairs, faciles à utiliser ?</li>
+  <li><strong>Le référencement intégré dès le départ</strong> : structure des pages, titres, vitesse, version mobile. Un site joli mais invisible ne sert à rien.</li>
+  <li><strong>L'interlocuteur</strong> : qui répond quand vous avez une question, six mois après la livraison ?</li>
+  <li><strong>La propriété</strong> : le nom de domaine et le site doivent être à votre nom, pas à celui du prestataire.</li>
+  <li><strong>L'autonomie</strong> : pourrez-vous modifier un texte ou une photo sans payer une intervention ?</li>
+</ul>
+
+<h2 id="questions">Les questions à poser avant de signer</h2>
+<ol>
+  <li>Qu'est-ce qui est inclus dans le prix, et qu'est-ce qui sera facturé en plus ?</li>
+  <li>Combien coûtent l'hébergement et le nom de domaine chaque année ?</li>
+  <li>Le site est-il construit pour Google dès la première version ?</li>
+  <li>Verrai-je une maquette avant le développement ?</li>
+  <li>Que se passe-t-il si je veux changer de prestataire plus tard ?</li>
+</ol>
+<p>Pour avoir des repères de prix, l'article <a href="/article-prix-site-web-rouen.html">combien coûte un site web à Rouen</a> détaille ce qui fait varier un devis.</p>
+
+<h2 id="signaux">Les signaux d'alerte</h2>
+<ul>
+  <li>Une promesse de « première page Google garantie » : personne ne peut garantir une position.</li>
+  <li>Un abonnement mensuel obligatoire sans lequel le site disparaît.</li>
+  <li>Aucune réalisation consultable en ligne.</li>
+  <li>Un devis sans détail des pages et des fonctionnalités.</li>
+</ul>
+
+<h2 id="local">Pourquoi choisir un prestataire local</h2>
+<p>Travailler avec quelqu'un basé à Rouen n'est pas obligatoire, mais c'est un vrai plus : un rendez-vous sur place pour comprendre votre activité, une connaissance des quartiers et des communes de la métropole, et un référencement local pensé pour les recherches que font vos clients.</p>
+<p>C'est l'approche de Loyb : un seul interlocuteur, du devis au suivi, avec le design et le référencement menés ensemble. Découvrez la <a href="/creation-site-internet-rouen.html">création de site internet à Rouen</a> ou parcourez <a href="/realisations.html">les réalisations</a>.</p>`,
+  seeAlso: [
+    ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
+    ['/article-prix-site-web-rouen.html', 'Combien coûte un site web à Rouen ?', 'Article'],
+    ['/realisations.html', 'Les réalisations', 'Portfolio'],
+  ],
+}),
+// =====================================================================  référencement et IA
+article({
+  path: '/referencement-intelligence-artificielle-chatgpt.html',
+  title: 'Être trouvé par ChatGPT et l’IA de Google | Loyb',
+  description: 'ChatGPT, réponses IA de Google : comment une entreprise locale peut-elle y apparaître ? Ce qui change pour le référencement, et ce qui ne change pas.',
+  cat: 'Référencement', h1: 'Être trouvé par <em>ChatGPT</em> et l’IA de Google',
+  lede: 'De plus en plus de personnes posent leurs questions à une intelligence artificielle plutôt qu’à un moteur de recherche. Pour une entreprise locale, faut-il tout changer ? Non. Mais certaines choses comptent davantage.',
+  date: '2026-12-14', dateLabel: '14 décembre 2026', read: '6 min',
+  tocItems: [['change', 'Ce qui change'], ['sources', 'Où les IA trouvent leurs réponses'], ['actions', 'Ce que vous pouvez faire'], ['pieges', 'Les pièges à éviter']],
+  body: `
+<p>« Quel est un bon plombier à Rouen ? », « Qui peut créer un site pour mon restaurant ? » : ces questions sont aujourd'hui posées à Google, mais aussi à ChatGPT ou aux réponses générées par l'IA en haut des résultats Google. On parle parfois de <strong>GEO</strong> (optimisation pour les moteurs génératifs). Derrière le nouveau sigle, les fondamentaux restent les mêmes.</p>
+
+<h2 id="change">Ce qui change</h2>
+<p>Au lieu d'une liste de liens, l'utilisateur reçoit une réponse rédigée, qui cite parfois quelques entreprises ou quelques sources. Il y a donc moins de places, et chacune compte davantage. Être cité suppose que l'IA ait trouvé des informations claires, cohérentes et fiables sur vous.</p>
+
+<h2 id="sources">Où les IA trouvent leurs réponses</h2>
+<p>Les assistants s'appuient sur ce qui est publié en ligne : votre site, votre fiche Google, les annuaires, les avis, les articles qui parlent de vous. Plus ces sources sont complètes et concordantes, plus il est simple de vous recommander avec confiance.</p>
+
+<h2 id="actions">Ce que vous pouvez faire</h2>
+<ul>
+  <li><strong>Une page par service</strong>, qui dit clairement ce que vous faites, pour qui et où. Une IA reprend plus facilement une information explicite qu'une formule vague.</li>
+  <li><strong>Des réponses aux vraies questions</strong> de vos clients : prix, délais, zone d'intervention. Une FAQ bien écrite est idéale.</li>
+  <li><strong>Des données structurées</strong> : ce balisage invisible décrit votre entreprise, votre adresse et vos services dans un format que les machines lisent directement.</li>
+  <li><strong>Une fiche Google soignée</strong> et des avis réguliers : voyez le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a>.</li>
+  <li><strong>Les mêmes coordonnées partout</strong> : nom, adresse et téléphone identiques sur le site, la fiche Google et les annuaires.</li>
+  <li><strong>Un site rapide et accessible</strong>, dont le texte important n'est pas enfermé dans des images.</li>
+</ul>
+
+<h2 id="pieges">Les pièges à éviter</h2>
+<p>Inutile de publier des dizaines de pages générées automatiquement : elles diluent votre message et n'inspirent confiance ni aux visiteurs ni aux moteurs. Méfiez-vous aussi des offres qui promettent d'« apparaître dans ChatGPT » en quelques jours : personne ne contrôle ces réponses.</p>
+<p>La bonne nouvelle, c'est qu'un site bien construit pour Google l'est aussi, en grande partie, pour les IA. C'est ce que nous travaillons dans l'<a href="/referencement-naturel-rouen.html">accompagnement en référencement naturel</a>, et les sites que je livre en intègrent les bases dès la <a href="/creation-site-internet-rouen.html">création</a>.</p>`,
+  seeAlso: [
+    ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
+    ['/erreurs-petit-site-introuvable-google.html', 'Les erreurs qui rendent un site introuvable', 'Article'],
+    ['/fiche-google-business-profile-commercants-rouen.html', 'Guide de la fiche Google Business Profile', 'Article'],
+  ],
+}),
 ];
