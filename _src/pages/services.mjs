@@ -1,5 +1,5 @@
 import { SITE } from '../site.mjs';
-import { ICON, VITRINE, SEO, serviceSchema, todo } from '../layout.mjs';
+import { ICON, VITRINE, SEO, serviceSchema, todo, metierLink, cityLink } from '../layout.mjs';
 
 const card = (icon, title, text) => `<div class="card reveal"><span class="ico">${ICON[icon]}</span><h3>${title}</h3><p>${text}</p></div>`;
 const crumbsSvc = (label) => [[label]];
@@ -8,13 +8,13 @@ export default [
 // =====================================================================
 {
   path: '/creation-site-internet-rouen.html',
-  title: 'Création site internet Rouen — Site vitrine dès 800 € | Loyb',
-  description: `Création de site internet à Rouen : site vitrine sur mesure, rapide, optimisé pour Google. Dès ${VITRINE}, livré en 2 à 4 semaines. Devis gratuit sous 24 h.`,
-  crumbs: crumbsSvc('Création de site internet à Rouen'),
+  title: 'Création site vitrine Rouen dès 800 € — Freelance | Loyb',
+  description: `Création de site vitrine à Rouen pour petite entreprise : sur mesure, rapide, visible sur Google. Dès ${VITRINE}. Devis gratuit sous 24 h.`,
+  crumbs: crumbsSvc('Création de site vitrine à Rouen'),
   hero: {
-    eyebrow: 'Site vitrine sur mesure',
-    h1: 'Création de site internet à <em>Rouen</em>',
-    lede: `Un site vitrine dessiné pour votre activité, rapide sur téléphone et construit pour être trouvé sur Google. Livré clé en main en 2 à 4 semaines, à partir de ${VITRINE}.`,
+    eyebrow: 'Création de site internet pour petite entreprise',
+    h1: 'Création de site vitrine à <em>Rouen</em>',
+    lede: 'Un site vitrine dessiné pour votre activité, rapide sur téléphone et construit pour être trouvé sur Google, par un freelance rouennais qui reste votre seul interlocuteur.',
     meta: `<span><b>Dès ${VITRINE}</b> — site vitrine</span><span><b>2 à 4 semaines</b> de réalisation</span><span><b>30 jours</b> de garantie</span>`,
   },
   schema: [serviceSchema('Création de site internet', '/creation-site-internet-rouen.html', 'Création de sites vitrines sur mesure à Rouen et en Normandie.', { areaServed: 'Rouen', offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: SITE.prices.vitrine, priceCurrency: 'EUR' } } })],
@@ -25,7 +25,7 @@ export default [
     <div class="prose">
       <h2>Un site qui travaille pour <em>vous</em></h2>
       <p>Avant d'appeler une entreprise, la plupart des gens regardent son site. En quelques secondes, ils se font une idée : sérieux ou amateur, à jour ou abandonné, rassurant ou confus. Un site vitrine bien conçu répond à cette question à votre place, à toute heure, y compris quand vous êtes sur un chantier ou en rendez-vous.</p>
-      <p>À Rouen, je crée des sites vitrines pour des artisans, des commerces, des cabinets, des indépendants et des PME. Chaque projet part d'une page blanche : pas de modèle acheté en ligne et à peine retouché, mais une structure pensée pour votre métier, vos clients et les recherches qu'ils tapent sur Google.</p>
+      <p>La création de site internet pour une petite entreprise à Rouen, c'est mon quotidien : je crée des sites vitrines pour des artisans, des commerces, des cabinets, des indépendants et des PME. Chaque projet part d'une page blanche : pas de modèle acheté en ligne et à peine retouché, mais une structure pensée pour votre métier, vos clients et les recherches qu'ils tapent sur Google.</p>
       <h2>Ce que comprend un site vitrine</h2>
       <p>Un site vitrine compte en général de 3 à 6 pages : l'accueil, vos prestations, vos réalisations ou votre équipe, une page de contact, et les mentions légales. Le tarif de départ, <strong>${VITRINE}</strong>, couvre :</p>
       <ul>
@@ -78,10 +78,11 @@ export default [
     ['Mon site sera-t-il visible sur Google ?', 'Il est livré avec les fondations du référencement : structure, balises, vitesse, version mobile, données structurées et plan du site déclaré à Google. Pour des recherches très disputées, un accompagnement SEO dans la durée est recommandé.'],
     ['Faut-il prévoir un abonnement ?', 'Il n’y a pas d’abonnement obligatoire pour le site lui-même. Seuls l’hébergement et le nom de domaine sont des frais annuels, présentés clairement dans le devis.'],
   ],
+  reviews: true,
   seeAlso: [
     ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
-    ['/site-internet-artisan-commercant-rouen.html', 'Site internet pour artisans et commerçants', 'Service'],
-    ['/article-prix-site-web-rouen.html', 'Combien coûte un site web à Rouen ?', 'Article'],
+    metierLink('/site-internet-artisan-commercant-rouen.html'),
+    cityLink('/creation-site-internet-sotteville-les-rouen.html'),
   ],
 },
 // =====================================================================
@@ -304,17 +305,25 @@ export default [
 // =====================================================================
 {
   path: '/site-internet-artisan-commercant-rouen.html',
-  title: 'Site internet artisan Rouen — Commerçants & artisans | Loyb',
-  description: `Site internet pour artisan et commerçant à Rouen : être trouvé sur Google Maps, recevoir des appels et des demandes de devis. Dès ${VITRINE}.`,
+  title: 'Site internet artisan Rouen dès 800 € — Freelance | Loyb',
+  description: `Site internet pour artisan et commerçant à Rouen : être trouvé sur Google Maps et faire venir des clients. Dès ${VITRINE}. Devis gratuit sous 24 h.`,
   crumbs: crumbsSvc('Site internet pour artisans et commerçants'),
   hero: {
     eyebrow: 'Artisans & commerçants',
     h1: 'Site internet pour <em>artisan</em> à Rouen',
-    lede: 'Plombiers, électriciens, menuisiers, boulangers, fleuristes, coiffeurs : un site simple, rapide et rassurant, qui vous fait apparaître quand on cherche votre métier près de chez soi, et qui fait sonner le téléphone.',
+    lede: 'Boulangers, bouchers, fleuristes, cordonniers, garagistes, boutiques indépendantes : un site simple, rapide et rassurant, qui vous fait apparaître quand on cherche votre métier près de chez soi, et qui fait venir les clients en magasin.',
     meta: `<span><b>Dès ${VITRINE}</b></span><span><b>Appel</b> en un geste sur mobile</span><span><b>Google Maps</b> & fiche Google</span>`,
   },
   schema: [serviceSchema('Site internet pour artisans et commerçants', '/site-internet-artisan-commercant-rouen.html', 'Création de sites internet pour artisans et commerçants à Rouen.', { areaServed: 'Rouen', audience: { '@type': 'BusinessAudience', name: 'Artisans et commerçants' } })],
-  related: 'greginstall',
+  related: 'lupalines',
+  reviews: true,
+  steps: [
+    ['Un rendez-vous dans votre boutique', 'Je viens voir votre commerce ou votre atelier : votre clientèle, vos produits, ce qui vous distingue de l’enseigne d’à côté. Devis sous 24 h.'],
+    ['Textes et photos', 'Je rédige les textes à partir de notre échange et je peux faire des photos simples sur place. Vous relisez, vous corrigez.'],
+    ['Le site et la fiche Google', 'Je construis le site et j’harmonise votre fiche Google Business Profile : mêmes horaires, même adresse, mêmes catégories.'],
+    ['Mise en ligne et prise en main', 'Le site est déclaré à Google et je vous montre comment changer vos horaires, vos produits du moment ou une fermeture exceptionnelle.'],
+  ],
+  stepsTitle: 'Votre site en quatre <em>étapes</em>',
   body: `
 <section>
   <div class="wrap prose">
@@ -337,8 +346,22 @@ export default [
 
 <section class="white">
   <div class="wrap prose">
-    <h2>Un exemple : Greg Install</h2>
-    <p>Greg Install fabrique et installe des enseignes. Son site vitrine met en avant ce qui convainc le plus dans ce métier : les réalisations. Les photos d'enseignes posées, de véhicules habillés et de signalétique servent de preuve, et chaque visiteur peut demander un devis directement en ligne. <a href="https://greginstall.com/" target="_blank" rel="noopener">Voir le site Greg Install<span class="sr-only"> (nouvel onglet)</span></a>.</p>
+    <h2>Commerçant ou artisan de proximité : des besoins précis</h2>
+    <p>Un boulanger n'a pas les mêmes besoins qu'un garagiste, mais tous partagent un point : leurs clients habitent ou travaillent à quelques kilomètres. Le site doit donc dire clairement <strong>où</strong> vous trouver, <strong>quand</strong> vous êtes ouvert et <strong>pourquoi</strong> venir chez vous plutôt qu'ailleurs.</p>
+    <ul>
+      <li><strong>Commerce de bouche</strong> : produits phares, commandes pour les fêtes, horaires du dimanche, allergènes sur demande.</li>
+      <li><strong>Fleuriste</strong> : compositions en photo, commandes pour un événement, livraison locale.</li>
+      <li><strong>Garage, cordonnerie, retouches</strong> : liste des prestations, délais habituels, prise de rendez-vous ou demande de devis.</li>
+      <li><strong>Boutique indépendante</strong> : nouveautés, marques proposées, et si besoin une petite <a href="/creation-boutique-en-ligne-createur-artisan.html">boutique en ligne pour créateur et artisan</a>.</li>
+    </ul>
+    <h2>Les erreurs que je vois le plus souvent</h2>
+    <ul>
+      <li>Des horaires différents sur le site, la fiche Google et la vitrine.</li>
+      <li>Un numéro de téléphone écrit dans une image, impossible à toucher sur mobile.</li>
+      <li>Une seule page « Nos services » qui ne se positionne sur aucune recherche.</li>
+      <li>Aucune photo réelle du lieu : le client ne sait pas à quoi s'attendre.</li>
+    </ul>
+    <p>Vous êtes plombier, électricien ou menuisier ? La page <a href="/site-internet-entreprise-batiment-rouen.html">site internet pour entreprise du bâtiment</a> est faite pour vous.</p>
     <h2>Combien ça coûte, et combien de temps ça prend ?</h2>
     <p>Un site vitrine pour artisan ou commerçant démarre à <strong>${VITRINE}</strong>, avec les fondations du référencement local incluses. Il est livré en 2 à 4 semaines à partir du moment où vous m'avez transmis vos photos et vos informations. Pas besoin d'avoir tout prêt : je vous aide à rassembler les contenus, et je peux rédiger les textes à partir d'un simple échange.</p>
     <p>Pour aller plus loin sur votre visibilité locale, lisez le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a>. Si vous hésitez à vendre en ligne, voyez l'article <a href="/site-vitrine-ou-boutique-en-ligne-rouen.html">site vitrine ou boutique en ligne</a>.</p>
@@ -349,11 +372,12 @@ export default [
     ['Je n’ai pas le temps d’écrire les textes. Comment faire ?', 'Un échange d’une heure suffit : je rédige les textes à partir de ce que vous m’expliquez, et vous les relisez avant la mise en ligne.'],
     ['Pourrai-je mettre à jour mes horaires ou mes photos ?', 'Oui. Une prise en main est prévue pour que vous modifiiez vous-même horaires, photos et actualités, depuis un ordinateur ou un téléphone.'],
     ['Combien coûte un site pour un artisan à Rouen ?', `À partir de ${VITRINE} pour un site vitrine sur mesure, référencement local de base inclus. Le devis précise le nombre de pages et les options.`],
+    ['Mon commerce est dans un petit quartier, est-ce utile ?', 'Oui, c’est même là que c’est le plus rentable : sur une recherche « près de moi », la concurrence est limitée aux commerces du secteur, et un site bien construit fait vite la différence.'],
   ],
   seeAlso: [
-    ['/fiche-google-business-profile-commercants-rouen.html', 'Guide de la fiche Google Business Profile', 'Article'],
-    ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
-    ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
+    ['/creation-site-internet-rouen.html', 'Création de site vitrine à Rouen', 'Service'],
+    metierLink('/site-internet-restaurant-rouen.html'),
+    cityLink('/creation-site-internet-sotteville-les-rouen.html'),
   ],
 },
 // =====================================================================

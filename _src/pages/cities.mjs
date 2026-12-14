@@ -1,4 +1,4 @@
-import { ICON, VITRINE, serviceSchema } from '../layout.mjs';
+import { ICON, VITRINE, serviceSchema, metierLink } from '../layout.mjs';
 
 const card = (icon, title, text) => `<div class="card reveal"><span class="ico">${ICON[icon]}</span><h3>${title}</h3><p>${text}</p></div>`;
 const city = (name, path) => serviceSchema(`Création de site internet à ${name}`, path, `Création de sites internet et référencement local pour les entreprises de ${name}.`, { areaServed: { '@type': 'City', name } });
@@ -9,7 +9,7 @@ export default [
   path: '/creation-site-internet-elbeuf.html',
   title: 'Création site internet Elbeuf — Site vitrine & SEO | Loyb',
   description: `Création de site internet à Elbeuf et dans l'agglomération elbeuvienne : site vitrine sur mesure, référencement local. Dès ${VITRINE}, à 20 min de Rouen.`,
-  crumbs: [['Création de site internet à Rouen', '/creation-site-internet-rouen.html'], ['Elbeuf']],
+  crumbs: [['Zones d’intervention', '/zones-intervention.html'], ['Elbeuf']],
   hero: {
     eyebrow: 'Elbeuf & agglomération',
     h1: 'Création de site internet à <em>Elbeuf</em>',
@@ -56,18 +56,14 @@ export default [
     ['Mon entreprise est à Elbeuf, dois-je viser Rouen sur Google ?', 'Pas en priorité. Il est plus rentable d’être bien placé sur votre secteur, où la concurrence est plus faible, puis d’élargir si vous intervenez réellement plus loin.'],
     ['Combien coûte un site internet à Elbeuf ?', `Le tarif est le même qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
   ],
-  seeAlso: [
-    ['/site-internet-artisan-commercant-rouen.html', 'Site internet pour artisans et commerçants', 'Service'],
-    ['/fiche-google-business-profile-commercants-rouen.html', 'Guide de la fiche Google Business Profile', 'Article'],
-    ['/creation-site-internet-sotteville-les-rouen.html', 'Site internet à Sotteville-lès-Rouen', 'Ville voisine'],
-  ],
+  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-restaurant-rouen.html')],
 },
 // =====================================================================
 {
   path: '/creation-site-internet-sotteville-les-rouen.html',
   title: 'Création site internet Sotteville-lès-Rouen | Loyb',
   description: `Création de site internet à Sotteville-lès-Rouen : sites vitrines pour commerces, artisans et indépendants de la rive gauche. Dès ${VITRINE}, devis 24 h.`,
-  crumbs: [['Création de site internet à Rouen', '/creation-site-internet-rouen.html'], ['Sotteville-lès-Rouen']],
+  crumbs: [['Zones d’intervention', '/zones-intervention.html'], ['Sotteville-lès-Rouen']],
   hero: {
     eyebrow: 'Rive gauche',
     h1: 'Création de site internet à <em>Sotteville-lès-Rouen</em>',
@@ -113,18 +109,14 @@ export default [
     ['Comment me démarquer des entreprises de Rouen sur Google ?', 'En misant sur votre secteur réel : fiche Google soignée à la bonne adresse, pages qui mentionnent naturellement votre quartier et vos communes voisines, et avis clients réguliers.'],
     ['Pouvez-vous faire les photos de mon commerce ?', 'Pour des photos simples du lieu et de l’équipe, oui, lors du rendez-vous sur place. Pour un shooting produit plus poussé, je vous oriente vers un photographe.'],
   ],
-  seeAlso: [
-    ['/site-internet-artisan-commercant-rouen.html', 'Site internet pour artisans et commerçants', 'Service'],
-    ['/creation-site-internet-elbeuf.html', 'Site internet à Elbeuf', 'Ville voisine'],
-    ['/site-vitrine-ou-boutique-en-ligne-rouen.html', 'Site vitrine ou boutique en ligne ?', 'Article'],
-  ],
+  seeAlso: [metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), metierLink('/site-internet-restaurant-rouen.html')],
 },
 // =====================================================================
 {
   path: '/creation-site-internet-mont-saint-aignan.html',
   title: 'Création site internet Mont-Saint-Aignan | Loyb',
   description: `Création de site internet à Mont-Saint-Aignan : professions libérales, cabinets, jeunes entreprises et commerces du plateau nord. Dès ${VITRINE}.`,
-  crumbs: [['Création de site internet à Rouen', '/creation-site-internet-rouen.html'], ['Mont-Saint-Aignan']],
+  crumbs: [['Zones d’intervention', '/zones-intervention.html'], ['Mont-Saint-Aignan']],
   hero: {
     eyebrow: 'Plateau nord',
     h1: 'Création de site internet à <em>Mont-Saint-Aignan</em>',
@@ -170,18 +162,14 @@ export default [
     ['Intervenez-vous dans les écoles de Mont-Saint-Aignan ?', 'Oui, j’interviens comme formateur auprès des écoles et des équipes, sur la création de site, le référencement et les réseaux sociaux. Le programme est adapté à chaque public.'],
     ['Combien de temps pour créer le site d’un cabinet ?', 'Comptez 2 à 4 semaines pour un site vitrine, à partir du moment où les textes et les photos sont disponibles.'],
   ],
-  seeAlso: [
-    ['/formateur-creation-site-web-rouen.html', 'Formation création de site web', 'Service'],
-    ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
-    ['/erreurs-petit-site-introuvable-google.html', 'Les erreurs qui empêchent d’être trouvé', 'Article'],
-  ],
+  seeAlso: [metierLink('/site-internet-therapeute-praticien-rouen.html'), metierLink('/site-internet-restaurant-rouen.html'), metierLink('/creation-boutique-en-ligne-createur-artisan.html')],
 },
 // =====================================================================
 {
   path: '/creation-site-internet-le-havre.html',
   title: 'Création site internet Le Havre — Site vitrine & SEO | Loyb',
   description: `Création de site internet au Havre : sites vitrines et boutiques en ligne pour entreprises portuaires, commerces et indépendants. Dès ${VITRINE}.`,
-  crumbs: [['Création de site internet à Rouen', '/creation-site-internet-rouen.html'], ['Le Havre']],
+  crumbs: [['Zones d’intervention', '/zones-intervention.html'], ['Le Havre']],
   hero: {
     eyebrow: 'Le Havre & estuaire',
     h1: 'Création de site internet au <em>Havre</em>',
@@ -227,10 +215,6 @@ export default [
     ['Mon référencement visera-t-il Le Havre ou Rouen ?', 'Le Havre, et les communes où vous intervenez réellement. Votre fiche Google et vos pages sont construites autour de votre adresse et de votre secteur.'],
     ['Y a-t-il des frais de déplacement ?', 'Ils sont indiqués clairement dans le devis s’il y en a. Le premier échange en visio est gratuit.'],
   ],
-  seeAlso: [
-    ['/creation-site-e-commerce-rouen.html', 'Création de site e-commerce', 'Service'],
-    ['/refonte-site-internet-rouen.html', 'Refonte de site internet', 'Service'],
-    ['/realisations/les-lupalines.html', 'Étude de cas : Les Lupalines', 'Réalisation'],
-  ],
+  seeAlso: [metierLink('/site-internet-restaurant-rouen.html'), metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html')],
 },
 ];

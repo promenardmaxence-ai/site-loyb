@@ -1,0 +1,261 @@
+// Nouvelles pages villes + page « zones d'intervention » avec carte SVG statique.
+import { SITE } from '../site.mjs';
+import { ICON, VITRINE, CITIES, METIERS, serviceSchema, metierLink, cityLink } from '../layout.mjs';
+
+const card = (icon, title, text) => `<div class="card reveal"><span class="ico">${ICON[icon]}</span><h3>${title}</h3><p>${text}</p></div>`;
+const offer = { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: SITE.prices.vitrine, priceCurrency: 'EUR' } };
+const city = (name, path) => serviceSchema(`Création de site internet à ${name}`, path, `Création de sites internet et référencement local pour les entreprises de ${name}.`, { areaServed: { '@type': 'City', name }, offers: offer });
+const crumbs = (label) => [['Zones d’intervention', '/zones-intervention.html'], [label]];
+
+// ------------------------------------------------------------------ carte de l'agglomération (SVG, sans dépendance)
+const PTS = [
+  ['Rouen', 49.4432, 1.0993, '/creation-site-internet-rouen.html', 'b'],
+  ['Mont-Saint-Aignan', 49.4636, 1.0889, '/creation-site-internet-mont-saint-aignan.html', 'a'],
+  ['Bois-Guillaume', 49.4627, 1.1206, '/creation-site-internet-bois-guillaume.html', 'r'],
+  ['Darnétal', 49.4447, 1.1508, '/creation-site-internet-darnetal.html', 'b'],
+  ['Sotteville-lès-Rouen', 49.4100, 1.0900, '/creation-site-internet-sotteville-les-rouen.html', 'r'],
+  ['Le Grand-Quevilly', 49.4097, 1.0403, '/creation-site-internet-le-grand-quevilly.html', 'b'],
+  ['Elbeuf', 49.2866, 1.0078, '/creation-site-internet-elbeuf.html', 'r'],
+];
+function zoneMap() {
+  const W = 620, H = 820, lng0 = 0.975, lng1 = 1.19, lat0 = 49.27, lat1 = 49.485;
+  const kx = Math.cos(49.4 * Math.PI / 180);
+  const sx = (W - 60) / ((lng1 - lng0) * kx), sy = (H - 130) / (lat1 - lat0), s = Math.min(sx, sy);
+  const X = (lng) => 30 + (lng - lng0) * kx * s, Y = (lat) => 40 + (lat1 - lat) * s;
+  const [rx, ry] = [X(1.0993), Y(49.4432)];
+  const rings = [5, 10, 20].map((km) => { const r = km / 111 * s; return `<circle cx="${rx}" cy="${ry}" r="${r.toFixed(1)}" fill="none" stroke="rgba(201,166,107,.35)" stroke-dasharray="4 6"/>${ry + r + 18 < H - 90 ? `<text x="${rx}" y="${(ry + r + 18).toFixed(1)}" text-anchor="middle" fill="rgba(201,166,107,.8)" font-size="13" font-family="Inter,Arial,sans-serif">${km} km</text>` : ''}`; }).join('');
+  const dots = PTS.map(([n, lat, lng, href, side]) => {
+    const x = X(lng), y = Y(lat), main = n === 'Rouen';
+    const tx = side === 'l' ? x - 12 : side === 'r' ? x + 12 : x, anchor = side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle';
+    const ty = side === 'a' ? y - 14 : side === 'b' ? y + 26 : y + 5;
+    return `<a href="${href}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${main ? 9 : 6}" fill="${main ? '#C9A66B' : '#245FE7'}" stroke="#0B1020" stroke-width="2"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" fill="#F7F5F0" font-size="${main ? 18 : 15}" font-weight="${main ? 600 : 500}" font-family="Inter,Arial,sans-serif">${n}</text></a>`;
+  }).join('');
+  return `<svg class="map-zones" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="map-t map-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="map-t">Carte des zones d’intervention de Loyb autour de Rouen</title>
+  <desc id="map-d">Rouen au centre, entourée de Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Grand-Quevilly et Elbeuf, avec des cercles à 5, 10 et 20 km. Le Havre et Caen sont accompagnés à distance.</desc>
+  <rect width="${W}" height="${H}" fill="#0B1020"/>
+  ${rings}${dots}
+  <text x="30" y="${H - 58}" fill="rgba(247,245,240,.7)" font-size="15" font-family="Inter,Arial,sans-serif">← Le Havre (environ 1 h) · Caen (environ 1 h 30)</text>
+  <text x="30" y="${H - 28}" fill="rgba(247,245,240,.45)" font-size="12" font-family="Inter,Arial,sans-serif">Carte schématique — distances à vol d’oiseau depuis Rouen</text>
+</svg>`;
+}
+
+const CITY_INFO = [
+  ['Rouen', '/creation-site-internet-rouen.html', 'Bureau au 17 passage Luciline, rendez-vous dans tout le centre et sur les deux rives.'],
+  ['Mont-Saint-Aignan', '/creation-site-internet-mont-saint-aignan.html', 'Juste au nord de Rouen : professions libérales, cabinets, campus.'],
+  ['Bois-Guillaume', '/creation-site-internet-bois-guillaume.html', 'Sur le plateau nord, à environ 10 à 15 minutes : commerces et praticiens.'],
+  ['Darnétal', '/creation-site-internet-darnetal.html', 'À l’est, dans la vallée du Robec : artisans et commerces de centre-ville.'],
+  ['Sotteville-lès-Rouen', '/creation-site-internet-sotteville-les-rouen.html', 'Rive gauche, à quelques minutes : commerces de proximité et artisans.'],
+  ['Le Grand-Quevilly', '/creation-site-internet-le-grand-quevilly.html', 'Rive gauche, côté Seine : entreprises de services, bâtiment, commerces.'],
+  ['Elbeuf', '/creation-site-internet-elbeuf.html', 'À environ 20 km : un bassin de vie à part, avec ses propres recherches Google.'],
+  ['Le Havre', '/creation-site-internet-le-havre.html', 'À environ 1 h : premier rendez-vous sur place, puis suivi en visio.'],
+];
+
+export default [
+// =====================================================================  Bois-Guillaume
+{
+  path: '/creation-site-internet-bois-guillaume.html',
+  title: 'Création site internet Bois-Guillaume dès 800 € | Loyb',
+  description: `Création de site internet à Bois-Guillaume : site vitrine sur mesure pour commerces et praticiens du plateau nord. Dès ${VITRINE}, devis gratuit sous 24 h.`,
+  crumbs: crumbs('Bois-Guillaume'),
+  hero: {
+    eyebrow: 'Bois-Guillaume & plateau nord',
+    h1: 'Création de site internet à <em>Bois-Guillaume</em>',
+    lede: 'Pour les commerces, les professions libérales et les entreprises du plateau nord de Rouen : un site sur mesure qui vous fait trouver par les habitants du secteur, pas seulement par ceux du centre-ville.',
+    meta: `<span><b>Dès ${VITRINE}</b></span><span><b>10 à 15 min</b> de Rouen</span><span><b>Rendez-vous</b> sur place</span>`,
+  },
+  schema: [city('Bois-Guillaume', '/creation-site-internet-bois-guillaume.html')],
+  related: 'leclatdesoi',
+  body: `
+<section>
+  <div class="wrap prose">
+    <h2>Une commune résidentielle aux portes de <em>Rouen</em></h2>
+    <p>Bois-Guillaume s'étend sur le plateau nord, entre Mont-Saint-Aignan, Isneauville et les hauteurs de Rouen. C'est une commune résidentielle et familiale, où l'on trouve beaucoup de professions libérales, de cabinets de santé, de commerces de proximité et de petites entreprises de services. Les clients y sont souvent fidèles, mais exigeants : ils comparent avant de choisir, et ils le font sur Google.</p>
+    <p>Depuis mon bureau rouennais, Bois-Guillaume est à une dizaine de minutes en voiture selon la circulation. Je viens donc volontiers vous rencontrer sur place pour le premier rendez-vous, voir votre cabinet ou votre boutique, et parfois faire quelques photos.</p>
+    <h2>Les activités que j'accompagne sur le plateau nord</h2>
+  </div>
+  <div class="wrap mt-l">
+    <div class="grid g3">
+      ${card('user', 'Praticiens et cabinets', 'Kinés, ostéopathes, psychologues, coachs : un site qui rassure, explique votre approche et mène à la prise de rendez-vous.')}
+      ${card('store', 'Commerces de proximité', 'Boulangeries, fleuristes, instituts : horaires, produits du moment et accès, à jour sur le site et sur Google Maps.')}
+      ${card('shield', 'Artisans et services', 'Rénovation, jardinage, dépannage : une page par prestation, vos chantiers en photo et une demande de devis simple.')}
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap prose">
+    <h2>Être trouvé à Bois-Guillaume, pas noyé dans Rouen</h2>
+    <p>Quand un habitant cherche « kiné Bois-Guillaume » ou « fleuriste près de chez moi », Google privilégie les entreprises proches et clairement associées à la commune. Pour en profiter :</p>
+    <ul>
+      <li><strong>mentionnez votre commune et vos voisines</strong> (Mont-Saint-Aignan, Isneauville, Bihorel) là où c'est utile, sans les répéter artificiellement ;</li>
+      <li><strong>soignez votre fiche Google</strong> : bonne catégorie, horaires exacts, photos récentes, avis réguliers ;</li>
+      <li><strong>affichez les mêmes coordonnées partout</strong> : site, fiche Google, annuaires professionnels ;</li>
+      <li><strong>donnez les informations pratiques</strong> : stationnement, accès en bus, accessibilité du cabinet.</li>
+    </ul>
+    <p>Pour un cabinet, la page <a href="/site-internet-therapeute-praticien-rouen.html">site internet pour thérapeute</a> détaille ce qui inspire confiance avant un premier rendez-vous. Pour un salon, voyez le <a href="/site-internet-coiffeur-institut-beaute-rouen.html">site internet pour coiffeur et institut de beauté</a>.</p>
+    <h2>Prix, délais et déroulé</h2>
+    <p>Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, bases du référencement local comprises, et se réalise en 2 à 4 semaines. Premier rendez-vous chez vous, maquette validée avant le développement, mise en ligne et prise en main : le détail est sur la page <a href="/creation-site-internet-rouen.html">création de site vitrine à Rouen</a>. Votre voisine directe, <a href="/creation-site-internet-mont-saint-aignan.html">Mont-Saint-Aignan</a>, a aussi sa page.</p>
+  </div>
+</section>`,
+  faq: [
+    ['Vous déplacez-vous à Bois-Guillaume ?', 'Oui. Le premier rendez-vous se fait dans votre cabinet, votre boutique ou vos locaux. La suite avance par téléphone et visio, avec un nouveau rendez-vous si besoin.'],
+    ['Combien coûte un site internet à Bois-Guillaume ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
+    ['Mon cabinet est à Bois-Guillaume mais mes patients viennent de tout le plateau, comment le gérer ?', 'Votre site indique votre adresse et cite naturellement les communes d’où viennent vos patients. Votre fiche Google fait le reste pour les recherches « près de moi ».'],
+    ['Pouvez-vous aussi gérer ma fiche Google ?', 'Oui, sa mise en place et son harmonisation avec le site font partie du lancement. Un suivi régulier est possible avec l’accompagnement en référencement.'],
+  ],
+  seeAlso: [metierLink('/site-internet-therapeute-praticien-rouen.html'), metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), metierLink('/site-internet-entreprise-batiment-rouen.html')],
+},
+// =====================================================================  Le Grand-Quevilly
+{
+  path: '/creation-site-internet-le-grand-quevilly.html',
+  title: 'Création site internet Grand-Quevilly dès 800 € | Loyb',
+  description: `Création de site internet au Grand-Quevilly : site vitrine sur mesure pour artisans et commerces de la rive gauche. Dès ${VITRINE}, devis gratuit sous 24 h.`,
+  crumbs: crumbs('Le Grand-Quevilly'),
+  hero: {
+    eyebrow: 'Le Grand-Quevilly & rive gauche',
+    h1: 'Création de site internet au <em>Grand-Quevilly</em>',
+    lede: 'Pour les artisans, les commerces et les entreprises de services du Grand-Quevilly et de la rive gauche : un site sur mesure, rapide sur mobile, qui vous rend visible auprès des clients du secteur.',
+    meta: `<span><b>Dès ${VITRINE}</b></span><span><b>Environ 15 min</b> de Rouen</span><span><b>Rendez-vous</b> sur place</span>`,
+  },
+  schema: [city('Le Grand-Quevilly', '/creation-site-internet-le-grand-quevilly.html')],
+  related: 'greginstall',
+  body: `
+<section>
+  <div class="wrap prose">
+    <h2>Une ville de la rive gauche tournée vers la <em>Seine</em></h2>
+    <p>Le Grand-Quevilly se trouve au sud-ouest de Rouen, dans une boucle de la Seine, à côté du Petit-Quevilly et de Petit-Couronne. Son histoire est liée au port et à l'industrie ; la ville accueille aussi des équipements connus de toute la métropole comme le Zénith et le Parc des expositions. On y trouve des quartiers résidentiels, des commerces, et beaucoup d'entreprises de services et du bâtiment qui travaillent dans toute l'agglomération.</p>
+    <p>Depuis mon bureau rouennais, comptez environ un quart d'heure en voiture ou en métro selon l'heure. Je me déplace pour le premier rendez-vous, dans vos locaux ou sur un chantier.</p>
+    <h2>Les entreprises que j'accompagne sur la rive gauche</h2>
+  </div>
+  <div class="wrap mt-l">
+    <div class="grid g3">
+      ${card('shield', 'Bâtiment et dépannage', 'Plombiers, électriciens, menuisiers, enseignistes : vos chantiers en photo, une page par prestation et une demande de devis rapide.')}
+      ${card('store', 'Commerces et restauration', 'Horaires, produits, carte, accès : des informations exactes sur le site et sur Google Maps pour faire venir les clients du quartier.')}
+      ${card('user', 'Services aux entreprises', 'Nettoyage, logistique, maintenance, sous-traitance : un site sérieux qui présente vos savoir-faire et vos références.')}
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap prose">
+    <h2>Être trouvé au Grand-Quevilly et dans les communes voisines</h2>
+    <p>Beaucoup d'entreprises de la rive gauche interviennent bien au-delà de leur commune. Votre site doit donc dire clairement où vous êtes, et jusqu'où vous allez :</p>
+    <ul>
+      <li><strong>une zone d'intervention explicite</strong> : Grand-Quevilly, Petit-Quevilly, Sotteville, Saint-Étienne-du-Rouvray, Petit-Couronne… ;</li>
+      <li><strong>une page par prestation</strong>, plutôt qu'une longue liste sur une seule page ;</li>
+      <li><strong>des réalisations locales</strong>, avec le type de travaux et la commune quand le client est d'accord ;</li>
+      <li><strong>une fiche Google cohérente</strong> avec le site, à la bonne adresse et dans la bonne catégorie.</li>
+    </ul>
+    <p>Pour les artisans, la page <a href="/site-internet-entreprise-batiment-rouen.html">site internet pour entreprise du bâtiment</a> détaille ce qui fait sonner le téléphone ; pour les commerçants, voyez le <a href="/site-internet-artisan-commercant-rouen.html">site internet pour artisan et commerçant</a>.</p>
+    <h2>Prix, délais et déroulé</h2>
+    <p>Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, bases du référencement local comprises, et se réalise en 2 à 4 semaines. La méthode complète est sur la page <a href="/creation-site-internet-rouen.html">création de site vitrine à Rouen</a>. Votre entreprise est de l'autre côté du boulevard ? Voyez aussi <a href="/creation-site-internet-sotteville-les-rouen.html">Sotteville-lès-Rouen</a>.</p>
+  </div>
+</section>`,
+  faq: [
+    ['Vous déplacez-vous au Grand-Quevilly ?', 'Oui, pour le premier rendez-vous dans vos locaux ou sur un chantier. La suite se fait par téléphone et visio.'],
+    ['J’interviens dans toute la métropole, dois-je mettre en avant le Grand-Quevilly ?', 'Votre adresse reste la base pour Google. Le site présente ensuite votre zone d’intervention réelle, sans créer des dizaines de pages identiques.'],
+    ['Combien coûte un site internet au Grand-Quevilly ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
+    ['Pouvez-vous reprendre mon ancien site ?', 'Oui. Une refonte conserve ce qui fonctionne déjà sur Google et redirige les anciennes pages, pour ne pas perdre votre visibilité.'],
+  ],
+  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-coiffeur-institut-beaute-rouen.html')],
+},
+// =====================================================================  Darnétal
+{
+  path: '/creation-site-internet-darnetal.html',
+  title: 'Création site internet Darnétal dès 800 € — Freelance | Loyb',
+  description: `Création de site internet à Darnétal : site vitrine ou boutique pour artisans, créateurs et commerces de la vallée du Robec. Dès ${VITRINE}, devis gratuit 24 h.`,
+  crumbs: crumbs('Darnétal'),
+  hero: {
+    eyebrow: 'Darnétal & est de la métropole',
+    h1: 'Création de site internet à <em>Darnétal</em>',
+    lede: 'Pour les artisans, les créateurs et les commerces de Darnétal et des communes voisines : un site sur mesure qui met en valeur votre savoir-faire et vous fait trouver par les clients de l’est rouennais.',
+    meta: `<span><b>Dès ${VITRINE}</b></span><span><b>Environ 10 min</b> de Rouen</span><span><b>Rendez-vous</b> à l’atelier</span>`,
+  },
+  schema: [city('Darnétal', '/creation-site-internet-darnetal.html')],
+  related: 'lupalines',
+  body: `
+<section>
+  <div class="wrap prose">
+    <h2>Une ville d'artisans, dans la vallée du <em>Robec</em></h2>
+    <p>Darnétal s'étire dans la vallée du Robec et de l'Aubette, juste à l'est de Rouen. Ancienne ville drapière, elle a gardé un centre commerçant, une tradition d'ateliers et d'artisans, et des repères comme la Tour Carrée. Avec Saint-Léger-du-Bourg-Denis, Roncherolles et Saint-Jacques-sur-Darnétal, elle forme un secteur où les clients aiment acheter près de chez eux.</p>
+    <p>Depuis mon bureau rouennais, Darnétal est à une dizaine de minutes. Je viens volontiers à votre atelier ou dans votre boutique pour le premier rendez-vous : voir comment vous travaillez est la meilleure façon de le raconter sur un site.</p>
+    <h2>Les activités que j'accompagne à Darnétal</h2>
+  </div>
+  <div class="wrap mt-l">
+    <div class="grid g3">
+      ${card('gift', 'Créateurs et artisans d’art', 'Bijoux, céramique, bois, textile : une vitrine ou une boutique en ligne qui vend vos créations au-delà du marché local.')}
+      ${card('store', 'Commerces du centre', 'Horaires, produits, services, accès : des informations à jour pour faire venir les clients du secteur.')}
+      ${card('shield', 'Artisans du bâtiment', 'Une page par prestation, vos chantiers en photo et une zone d’intervention claire sur tout l’est de la métropole.')}
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap prose">
+    <h2>Être trouvé dans l'est rouennais</h2>
+    <p>Sur Google, une entreprise de Darnétal a un avantage : la concurrence y est bien plus faible qu'en plein centre de Rouen. Encore faut-il que Google sache où vous êtes et ce que vous faites :</p>
+    <ul>
+      <li><strong>votre métier et votre commune dans les titres de pages</strong>, écrits naturellement ;</li>
+      <li><strong>une fiche Google complète</strong>, avec des photos de l'atelier ou de la boutique ;</li>
+      <li><strong>des contenus qui racontent votre savoir-faire</strong> : c'est ce qui vous distingue d'une enseigne ;</li>
+      <li><strong>des coordonnées identiques partout</strong>, du site aux annuaires.</li>
+    </ul>
+    <p>Vous vendez vos créations ? La page <a href="/creation-boutique-en-ligne-createur-artisan.html">boutique en ligne pour créateur et artisan</a> présente l'exemple des Lupalines, créatrice de bijoux près de Rouen. Pour un commerce, voyez le <a href="/site-internet-artisan-commercant-rouen.html">site internet pour artisan et commerçant</a>.</p>
+    <h2>Prix, délais et déroulé</h2>
+    <p>Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, bases du référencement local comprises, et se réalise en 2 à 4 semaines ; une boutique en ligne est sur devis. Le détail est sur la page <a href="/creation-site-internet-rouen.html">création de site vitrine à Rouen</a>. Plus au nord, <a href="/creation-site-internet-bois-guillaume.html">Bois-Guillaume</a> a aussi sa page.</p>
+  </div>
+</section>`,
+  faq: [
+    ['Vous déplacez-vous à Darnétal ?', 'Oui, à votre atelier ou dans votre boutique pour le premier rendez-vous. La suite avance par téléphone et visio.'],
+    ['Je suis créateur à Darnétal, puis-je vendre dans toute la France ?', 'Oui. Une boutique en ligne bien référencée touche des clients partout en France, tout en restant visible localement.'],
+    ['Combien coûte un site internet à Darnétal ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure ; une boutique en ligne est sur devis.`],
+    ['Pouvez-vous faire les photos de mon atelier ?', 'Pour des photos simples du lieu et du travail en cours, oui, lors du rendez-vous. Pour un shooting produit poussé, je vous oriente vers un photographe.'],
+  ],
+  seeAlso: [metierLink('/creation-boutique-en-ligne-createur-artisan.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-entreprise-batiment-rouen.html')],
+},
+// =====================================================================  page des zones
+{
+  path: '/zones-intervention.html',
+  title: 'Création site internet Rouen et alentours dès 800 € | Loyb',
+  description: `Création de site internet à Rouen et alentours : Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville, Elbeuf, Le Havre. Dès ${VITRINE}, devis 24 h.`,
+  crumbs: [['Zones d’intervention']],
+  hero: {
+    eyebrow: 'Zones d’intervention',
+    h1: 'Création de site internet à Rouen et <em>alentours</em>',
+    lede: 'Basé au 17 passage Luciline à Rouen, je me déplace dans toute la métropole pour le premier rendez-vous, puis nous avançons à distance. Plus loin, au Havre ou à Caen, le projet se mène en visio avec un rendez-vous sur place.',
+  },
+  schema: [serviceSchema('Création de site internet à Rouen et alentours', '/zones-intervention.html', 'Création de sites internet et référencement local à Rouen, dans la métropole et en Normandie.', { areaServed: SITE.areaServed.map((name) => ({ '@type': 'City', name })), offers: offer })],
+  body: `
+<section>
+  <div class="wrap">
+    <div class="split" style="align-items:start">
+      <figure style="margin:0;position:sticky;top:110px">${zoneMap()}</figure>
+      <ul class="grid" style="list-style:none;gap:14px">
+        ${CITY_INFO.map(([n, href, t]) => `<li><a class="card reveal" href="${href}" style="display:block;padding:20px 24px;text-decoration:none"><h2 style="font-size:24px;display:flex;gap:10px;align-items:center"><span class="ico" style="margin:0">${ICON.pin}</span>Site internet à ${n}</h2><p style="margin-top:6px">${t}</p></a></li>`).join('\n        ')}
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="white">
+  <div class="wrap prose">
+    <h2>Comment je travaille selon la distance</h2>
+    <p><strong>Dans la métropole rouennaise</strong> (Rouen, Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Grand-Quevilly, Elbeuf), le premier rendez-vous se fait chez vous. Je découvre votre lieu, votre clientèle, et je fais parfois quelques photos. La suite avance par téléphone et visio, avec un rendez-vous de présentation de la maquette si vous le souhaitez.</p>
+    <p><strong>Au Havre, à Caen et ailleurs en Normandie</strong>, nous faisons le premier échange en visio, puis je me déplace quand c'est utile. Pour les boutiques de créateurs, tout peut se faire à distance, partout en France.</p>
+    <p>Le prix ne change pas selon la ville : un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, et le premier rendez-vous est gratuit. Votre commune n'est pas listée ? <a href="/contact.html">Écrivez-moi</a>, j'interviens bien au-delà de ces villes.</p>
+    <p>Pour trouver la page la plus proche de votre activité, voyez aussi les <a href="/site-internet-par-metier.html">sites internet par métier</a>.</p>
+  </div>
+</section>`,
+  faq: [
+    ['Facturez-vous les déplacements ?', 'Non pour le premier rendez-vous dans la métropole rouennaise. Pour un déplacement plus lointain, c’est indiqué clairement dans le devis.'],
+    ['Peut-on tout faire à distance ?', 'Oui. Beaucoup de projets avancent par téléphone et visio après un premier rendez-vous, et certains se font entièrement à distance.'],
+    ['Intervenez-vous à Caen ?', 'Oui, avec un premier échange en visio puis un rendez-vous sur place si besoin.'],
+    ['Le prix change-t-il selon la ville ?', `Non : un site vitrine sur mesure démarre à ${VITRINE} partout.`],
+  ],
+  seeAlso: [
+    ['/creation-site-internet-rouen.html', 'Création de site vitrine à Rouen', 'Service'],
+    ['/site-internet-par-metier.html', 'Site internet professionnel par métier', 'Par métier'],
+    ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
+  ],
+},
+];

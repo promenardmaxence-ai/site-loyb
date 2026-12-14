@@ -39,7 +39,15 @@ export const SITE = {
 
   gaId: 'G-P4TDKG7LRT',
 
-  areaServed: ['Rouen', 'Elbeuf', 'Sotteville-lès-Rouen', 'Mont-Saint-Aignan', 'Le Havre', 'Caen'],
+  areaServed: ['Rouen', 'Elbeuf', 'Sotteville-lès-Rouen', 'Mont-Saint-Aignan', 'Bois-Guillaume', 'Le Grand-Quevilly', 'Darnétal', 'Le Havre', 'Caen'],
+
+  // TODO : coller ici le lien « Laisser un avis » de la fiche Google Business Profile
+  // (fiche Google > Demander des avis). Le lien apparaît dans le pied de page dès qu'il est rempli.
+  googleReviewUrl: null,
+
+  // TODO : 3 vrais avis clients. Le bloc « Avis clients » s'affiche dès qu'il y en a au moins un.
+  // Format : { name: 'Prénom', company: 'Entreprise', job: 'Métier', url: 'https://site-du-client.fr', text: 'Texte exact de l’avis' }
+  reviews: [],
 };
 
 export const fmtPrice = (n) => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' €';

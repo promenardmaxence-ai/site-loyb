@@ -37,6 +37,7 @@ export const ICON = {
   card: ic('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>'),
   gift: ic('<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 4s0 4 4 4zM12 8s1.5-5 4-4 0 4-4 4z"/>'),
   book: ic('<path d="M4 4h6a3 3 0 013 3v13a2.5 2.5 0 00-2.5-2.5H4V4zM20 4h-6a3 3 0 00-3 3"/><path d="M20 4v13.5h-6.5A2.5 2.5 0 0011 20"/>'),
+  star: ic('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
   camera: ic('<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/>'),
   facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.4V2.2L14.3 2C11 2 10.3 4.4 10.3 6v2.5H8V12h2.3v10H14V12h3.1l.4-3.5H14z"/></svg>',
   instagram: ic('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'),
@@ -56,8 +57,39 @@ export const CITIES = [
   { href: '/creation-site-internet-elbeuf.html', label: 'Elbeuf' },
   { href: '/creation-site-internet-sotteville-les-rouen.html', label: 'Sotteville-lès-Rouen' },
   { href: '/creation-site-internet-mont-saint-aignan.html', label: 'Mont-Saint-Aignan' },
+  { href: '/creation-site-internet-bois-guillaume.html', label: 'Bois-Guillaume' },
+  { href: '/creation-site-internet-le-grand-quevilly.html', label: 'Le Grand-Quevilly' },
+  { href: '/creation-site-internet-darnetal.html', label: 'Darnétal' },
   { href: '/creation-site-internet-le-havre.html', label: 'Le Havre' },
 ];
+export const METIERS = [
+  { href: '/creation-boutique-en-ligne-createur-artisan.html', label: 'Créateurs & artisans d’art', kw: 'boutique en ligne pour créateur et artisan', icon: 'gift', text: 'Vendre vos créations en ligne, partout en France, sans ressembler à toutes les boutiques.' },
+  { href: '/site-internet-artisan-commercant-rouen.html', label: 'Artisans & commerçants', kw: 'site internet pour artisan à Rouen', icon: 'store', text: 'Boulangers, fleuristes, garagistes, boutiques : être trouvé dans le quartier et faire venir en magasin.' },
+  { href: '/site-internet-entreprise-batiment-rouen.html', label: 'Bâtiment & BTP', kw: 'site internet pour entreprise du bâtiment', icon: 'shield', text: 'Plombiers, électriciens, menuisiers, enseignistes : des chantiers en photo et des demandes de devis.' },
+  { href: '/site-internet-restaurant-rouen.html', label: 'Restaurants', kw: 'site internet de restaurant à Rouen', icon: 'book', text: 'Une carte lisible sur téléphone, la réservation en un geste et une fiche Google à jour.' },
+  { href: '/site-internet-coiffeur-institut-beaute-rouen.html', label: 'Coiffeurs & instituts', kw: 'site internet pour coiffeur à Rouen', icon: 'camera', text: 'Prestations, tarifs, prise de rendez-vous et photos qui donnent envie de pousser la porte.' },
+  { href: '/site-internet-therapeute-praticien-rouen.html', label: 'Thérapeutes & praticiens', kw: 'site internet pour thérapeute à Rouen', icon: 'user', text: 'Ostéopathes, naturopathes, coachs, psychologues : inspirer confiance et remplir l’agenda.' },
+];
+// carte de lien vers un métier ou une ville (même style que « À voir aussi »)
+export const metierLink = (href) => { const m = METIERS.find((x) => x.href === href); return [m.href, m.kw.charAt(0).toUpperCase() + m.kw.slice(1), 'Par métier']; };
+export const cityLink = (href) => { const c = CITIES.find((x) => x.href === href); return [c.href, `Création de site internet à ${c.label}`, 'Ville']; };
+
+// étapes de méthode propres à chaque page
+export function stepsBlock(items, title = 'Comment se déroule le <em>projet</em>') {
+  return `<section class="tight"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Méthode</span><h2>${title}</h2></div>
+  <ol class="steps">${items.map(([t, d]) => `<li class="reveal"><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+</div></section>`;
+}
+
+// avis clients : n'apparaît que lorsque de vrais avis sont renseignés dans site.mjs
+export function reviewsBlock() {
+  if (!SITE.reviews || !SITE.reviews.length) return '<!-- TODO — Avis clients : renseigner 3 vrais avis dans _src/site.mjs (reviews). Le bloc s’affiche automatiquement. -->';
+  return `<section class="alt"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Avis clients</span><h2>Ce qu'en disent mes <em>clients</em></h2></div>
+  <div class="grid g3">${SITE.reviews.map((r) => `<figure class="card reveal" style="margin:0"><blockquote style="margin:0">« ${esc(r.text)} »</blockquote><figcaption style="margin-top:16px"><b>${esc(r.name)}</b>, ${esc(r.company)}<br><span class="small">${esc(r.job)}${r.url ? ` · <a href="${r.url}" target="_blank" rel="noopener">voir le site</a>` : ''}</span></figcaption></figure>`).join('')}</div>
+</div></section>`;
+}
 
 // ------------------------------------------------------------------ images
 // <picture> WebP à partir de img/w/<nom>-<largeur>.webp
@@ -211,6 +243,8 @@ function header(current) {
           <button class="nav-sub-btn" type="button" aria-expanded="false" aria-controls="sub-services">Services ${ICON.chevron}</button>
           <ul class="sub" id="sub-services">
             ${SERVICES.map((s) => `<li><a href="${s.href}"${cur(s.href)}>${s.label}<small>${s.short}</small></a></li>`).join('\n            ')}
+            <li><a href="/site-internet-par-metier.html"${cur('/site-internet-par-metier.html')}>Par métier<small>Restaurant, artisan, bâtiment, beauté…</small></a></li>
+            <li><a href="/zones-intervention.html"${cur('/zones-intervention.html')}>Zones d'intervention<small>Rouen et alentours</small></a></li>
           </ul>
         </li>
         <li><a href="/realisations.html"${cur('/realisations.html')}>Réalisations</a></li>
@@ -242,10 +276,9 @@ function footer() {
         </div>
       </div>
       <div><p class="foot-h">Services</p><ul>${SERVICES.map((s) => `<li><a href="${s.href}">${s.label}</a></li>`).join('')}<li><a href="/formateur-creation-site-web-rouen.html">Formation</a></li></ul></div>
-      <div><p class="foot-h">Villes</p><ul>${CITIES.map((c) => `<li><a href="${c.href}">Site internet ${c.label}</a></li>`).join('')}</ul></div>
-      <div><p class="foot-h">Réalisations</p><ul><li><a href="/realisations/les-lupalines.html">Les Lupalines</a></li><li><a href="/realisations.html">Tous les projets</a></li></ul>
-        <p class="foot-h" style="margin-top:28px">Ressources</p><ul><li><a href="/actualites.html">Blog</a></li><li><a href="/article-prix-site-web-rouen.html">Prix d'un site à Rouen</a></li></ul></div>
-      <div><p class="foot-h">Loyb</p><ul><li><a href="/a-propos.html">À propos</a></li><li><a href="/contact.html">Contact & devis</a></li><li><a href="/mentions-legales.html">Mentions légales</a></li><li><a href="/politique-confidentialite.html">Confidentialité</a></li></ul></div>
+      <div><p class="foot-h">Métiers</p><ul>${METIERS.map((m) => `<li><a href="${m.href}">${m.label}</a></li>`).join('')}<li><a href="/site-internet-par-metier.html">Tous les métiers</a></li></ul></div>
+      <div><p class="foot-h">Villes</p><ul>${CITIES.map((c) => `<li><a href="${c.href}">Site internet ${c.label}</a></li>`).join('')}<li><a href="/zones-intervention.html">Zones d'intervention</a></li></ul></div>
+      <div><p class="foot-h">Loyb</p><ul><li><a href="/realisations.html">Réalisations</a></li><li><a href="/actualites.html">Blog</a></li><li><a href="/article-prix-site-web-rouen.html">Prix d'un site vitrine</a></li><li><a href="/a-propos.html">À propos</a></li><li><a href="/contact.html">Contact & devis</a></li>${SITE.googleReviewUrl ? `<li><a href="${SITE.googleReviewUrl}" target="_blank" rel="noopener">Laisser un avis Google</a></li>` : '<!-- TODO — lien « Laisser un avis Google » : renseigner googleReviewUrl dans _src/site.mjs -->'}<li><a href="/mentions-legales.html">Mentions légales</a></li><li><a href="/politique-confidentialite.html">Confidentialité</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Loyb — ${SITE.owner}, ${a.city} (Normandie)</span><span>Site conçu et référencé par Loyb</span></div>
   </div>
@@ -270,7 +303,7 @@ export function pageHero({ crumbs, eyebrow, h1, lede, ctas = true, meta = '', ct
       ${eyebrow ? `<span class="eyebrow">${eyebrow}</span>` : ''}
       <h1>${h1}</h1>
       ${lede ? `<p class="lede">${lede}</p>` : ''}
-      ${ctas ? `<div class="row"><a class="btn btn-primary" href="/contact.html">${ctaLabel} ${ICON.arrow}</a>${secondary ? `<a class="btn btn-ghost" href="${secondary[0]}">${secondary[1]}</a>` : ''}</div>` : ''}
+      ${ctas ? `<div class="row"><a class="btn btn-primary" href="/contact.html">${ctaLabel} ${ICON.arrow}</a>${secondary ? `<a class="btn btn-ghost" href="${secondary[0]}">${secondary[1]}</a>` : ''}<a class="hero-tel" href="tel:${SITE.phoneIntl}">${ICON.phone} ${SITE.phone}</a></div>` : ''}
       ${meta ? `<div class="hero-meta">${meta}</div>` : ''}
       ${extra}
     </div>
@@ -291,7 +324,7 @@ export function renderPage(pg) {
   if (pg.description.length > 155) console.warn(`⚠ description > 155 (${pg.description.length}) : ${pg.path}`);
 
   const hero = pg.heroHtml || (pg.hero === false ? '' : pageHero({ crumbs, ...pg.hero }));
-  const body = [hero, pg.body || '', pg.related ? relatedProject(pg.related) : '', faqBlock(pg.faq, pg.faqTitle), seeAlso(pg.seeAlso), pg.cta === false ? '' : ctaBand(pg.cta || {})].join('\n');
+  const body = [hero, pg.body || '', pg.steps ? stepsBlock(pg.steps, pg.stepsTitle) : '', pg.related ? relatedProject(pg.related) : '', pg.reviews ? reviewsBlock() : '', faqBlock(pg.faq, pg.faqTitle), seeAlso(pg.seeAlso), pg.cta === false ? '' : ctaBand(pg.cta || {})].join('\n');
 
   return `<!DOCTYPE html>
 <html lang="fr">

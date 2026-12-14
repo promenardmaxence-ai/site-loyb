@@ -152,12 +152,12 @@ export default [
     <h2>4. Une base pour durer</h2>
     ${todo('Résultats Les Lupalines', 'À compléter avec l’accord de la cliente : positions Google obtenues (par exemple sur « boucles d’oreilles en cuir » ou « bijoux cuir Rouen »), évolution des visites et des ventes, et si possible un mot de la créatrice. Aucun chiffre n’est affiché tant qu’il n’est pas validé.')}
     <p>Chaque catégorie, chaque fiche produit et chaque article répond à une recherche précise, avec ses propres titre, description et contenu. C'est la base d'un référencement qui progresse dans la durée.</p>
-    <p>Vous voulez la même approche pour votre boutique ? La page <a href="/creation-site-e-commerce-rouen.html">création de site e-commerce</a> détaille la méthode, et le <a href="/referencement-naturel-rouen.html">référencement naturel</a> prend le relais après la mise en ligne.</p>
+    <p>Vous êtes créateur ou artisan d'art ? La page <a href="/creation-boutique-en-ligne-createur-artisan.html">création de boutique en ligne pour créateur et artisan</a> reprend cette approche pour votre activité. La page <a href="/creation-site-e-commerce-rouen.html">création de site e-commerce à Rouen</a> détaille la méthode, et le <a href="/referencement-naturel-rouen.html">référencement naturel</a> prend le relais après la mise en ligne.</p>
   </div>
 </section>`,
   seeAlso: [
+    ['/creation-boutique-en-ligne-createur-artisan.html', 'Création de boutique en ligne pour créateur et artisan', 'Par métier'],
     ['/creation-site-e-commerce-rouen.html', 'Création de site e-commerce à Rouen', 'Service'],
-    ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
     ['/site-vitrine-ou-boutique-en-ligne-rouen.html', 'Site vitrine ou boutique en ligne ?', 'Article'],
   ],
   cta: { title: 'Vous avez un projet de boutique en ligne ? <em>Parlons-en</em>', text: 'Racontez-moi ce que vous vendez et à qui. Je vous réponds sous 24 h avec une première approche et un devis gratuit.', btn: 'Parlons-en' },

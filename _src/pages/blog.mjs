@@ -78,13 +78,32 @@ export default [
 // =====================================================================  article existant : prix
 article({
   path: '/article-prix-site-web-rouen.html', draft: false,
-  title: 'Prix d’un site web à Rouen en 2026 : combien prévoir ?',
-  description: `Prix d'un site web professionnel à Rouen en 2026 : site vitrine, e-commerce, landing page. Les tarifs du marché et ce qui les fait varier.`,
-  cat: 'Création de site', h1: 'Combien coûte un site web professionnel à <em>Rouen</em> en 2026 ?',
+  title: 'Prix site vitrine Rouen : ce qui est inclus dès 800 € | Loyb',
+  description: `Prix d'un site vitrine à Rouen : ce qui est inclus dès ${VITRINE}, les tarifs du marché, le vrai coût d'un site pas cher. Devis gratuit sous 24 h.`,
+  cat: 'Création de site', h1: 'Prix d’un site vitrine à <em>Rouen</em> : combien prévoir en 2026 ?',
   lede: 'Un site vitrine peut coûter 300 € chez un freelance débutant ou 8 000 € dans une grande agence. Entre les deux, voici les prix du marché, ce qui justifie l’écart, et comment ne pas payer trop cher pour un résultat décevant.',
   date: '2026-04-15', dateLabel: '15 avril 2026', modified: '2026-12-14', read: '5 min',
-  tocItems: [['types', 'Les types de sites et leurs prix'], ['variations', 'Pourquoi les prix varient autant'], ['prestataires', 'Freelance, agence ou studio'], ['retenir', 'À retenir avant de choisir']],
+  tocItems: [['inclus', 'Ce qui est inclus dès 800 €'], ['types', 'Les types de sites et leurs prix'], ['variations', 'Pourquoi les prix varient autant'], ['pas-cher', 'Un site pas cher, bonne idée ?'], ['prestataires', 'Freelance, agence ou studio'], ['retenir', 'À retenir avant de choisir']],
   body: `
+<p>C'est souvent la première question, et elle mérite une réponse claire. Chez moi, un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>. Voici exactement ce que ce prix comprend, puis les repères du marché rouennais pour comparer.</p>
+<h2 id="inclus">Ce qui est inclus dans un site vitrine à partir de ${VITRINE}</h2>
+<table class="inclus">
+  <thead><tr><th>Élément</th><th>Ce que vous recevez</th><th>Inclus</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Pages</strong></td><td>3 à 6 pages : accueil, prestations, réalisations ou équipe, contact, mentions légales</td><td>Oui</td></tr>
+    <tr><td><strong>Design sur mesure</strong></td><td>Une maquette dessinée pour votre activité, validée avant le développement</td><td>Oui</td></tr>
+    <tr><td><strong>Version mobile</strong></td><td>Vérifiée page par page sur téléphone</td><td>Oui</td></tr>
+    <tr><td><strong>Bases du référencement</strong></td><td>Titres, descriptions, structure, vitesse, données structurées, plan du site déclaré à Google</td><td>Oui</td></tr>
+    <tr><td><strong>Formulaire de contact</strong></td><td>Les demandes arrivent directement dans votre boîte mail</td><td>Oui</td></tr>
+    <tr><td><strong>Mise en ligne</strong></td><td>Branchement du nom de domaine, hébergement, certificat de sécurité</td><td>Oui</td></tr>
+    <tr><td><strong>Mesure des visites</strong></td><td>Savoir d'où viennent vos visiteurs</td><td>Oui</td></tr>
+    <tr><td><strong>Prise en main</strong></td><td>Une session pour modifier vos textes et photos vous-même</td><td>Oui</td></tr>
+    <tr><td><strong>Garantie</strong></td><td>30 jours après la mise en ligne</td><td>Oui</td></tr>
+    <tr><td><strong>Hébergement et nom de domaine</strong></td><td>Frais annuels, présentés clairement dans le devis</td><td>En plus</td></tr>
+  </tbody>
+</table>
+<!-- TODO — Formules supérieures : préciser le contenu et le prix de départ d'une formule « site vitrine étendu » (plus de pages, rédaction complète) et d'une formule avec prise de rendez-vous ou plusieurs langues. Ne rien afficher tant que ce n'est pas fixé. -->
+<p>Le prix final dépend du nombre de pages, des textes à rédiger et des fonctionnalités particulières (prise de rendez-vous, espace client, plusieurs langues). Pour connaître le prix de votre projet, <a href="/contact.html">demandez un devis gratuit</a> : je vous réponds sous 24 h.</p>
 <h2 id="types">Les différents types de sites et leurs prix</h2>
 <table>
   <thead><tr><th>Type de site</th><th>Prix du marché</th><th>Chez Loyb</th></tr></thead>
@@ -114,6 +133,9 @@ article({
   <li>Un site mal adapté au mobile, alors que la majorité des visites se font sur téléphone.</li>
 </ul>
 <blockquote>Un site à 300 € qui n'apparaît pas sur Google et fait fuir les visiteurs sur mobile coûte en réalité bien plus cher qu'un site un peu plus cher qui ramène des clients.</blockquote>
+<h2 id="pas-cher">Un site internet pas cher à Rouen : bonne ou mauvaise idée ?</h2>
+<p>Chercher un site internet pas cher à Rouen est légitime, surtout au lancement d'une activité. Le tout est de savoir ce qu'on économise. Un site à petit prix peut suffire pour exister en ligne ; il devient coûteux s'il faut le refaire au bout d'un an parce qu'il n'apparaît pas sur Google ou qu'il s'affiche mal sur téléphone.</p>
+<p>Pour garder un budget serré sans mauvaise surprise : limitez le nombre de pages au départ, préparez vos textes et vos photos, et vérifiez que le référencement de base est bien compris dans le prix. Un site bien construit pourra s'agrandir plus tard, sans tout recommencer.</p>
 <h2 id="prestataires">Freelance, agence ou studio : quelles différences ?</h2>
 <p><strong>La grande agence</strong> apporte une équipe pluridisciplinaire et un processus structuré, mais avec un budget souvent élevé, plusieurs interlocuteurs et des délais de plusieurs mois.</p>
 <p><strong>Le freelance débutant</strong> propose des prix bas, avec une qualité et un suivi plus aléatoires, et rarement un vrai travail de référencement.</p>
@@ -125,9 +147,9 @@ article({
   <li><strong>Méfiez-vous des prix anormalement bas</strong> : un site bâclé coûte plus cher à refaire.</li>
   <li><strong>Un prestataire local</strong> connaît votre marché et vos concurrents, et vous pouvez le rencontrer.</li>
 </ul>
-<p>Pour voir à quoi ressemble un projet concret, lisez <a href="/realisations/les-lupalines.html">l'étude de cas Les Lupalines</a>.</p>`,
+<p>Pour voir à quoi ressemble un projet concret, parcourez <a href="/realisations.html">mes réalisations</a> ou découvrez la <a href="/creation-site-internet-rouen.html">création de site vitrine à Rouen</a> en détail.</p>`,
   seeAlso: [
-    ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
+    ['/creation-site-internet-rouen.html', 'Création de site vitrine à Rouen', 'Service'],
     ['/creation-site-e-commerce-rouen.html', 'Création de site e-commerce', 'Service'],
     ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
   ],

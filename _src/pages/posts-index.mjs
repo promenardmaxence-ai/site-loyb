@@ -38,7 +38,7 @@ export const POSTS = [
   },
   {
     href: '/article-prix-site-web-rouen.html',
-    title: 'Combien coûte un site web professionnel à Rouen en 2026 ?',
+    title: 'Prix d’un site vitrine à Rouen : combien prévoir en 2026 ?',
     excerpt: "Site vitrine, e-commerce, landing page : les prix du marché, ce qui les fait varier, et comment ne pas payer trop cher pour un résultat décevant.",
     date: '2026-04-15', dateLabel: '15 avril 2026', read: '5 min', cat: 'Création de site',
   },

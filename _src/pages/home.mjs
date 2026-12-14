@@ -1,5 +1,5 @@
 import { SITE } from '../site.mjs';
-import { ICON, SERVICES, CITIES, mockup, featureLupalines, workCard, pic, todo, businessSchema, VITRINE, SEO, PROJECTS } from '../layout.mjs';
+import { ICON, SERVICES, CITIES, METIERS, reviewsBlock, mockup, featureLupalines, workCard, pic, todo, businessSchema, VITRINE, SEO, PROJECTS } from '../layout.mjs';
 import { POSTS } from './posts-index.mjs';
 
 const svcText = {
@@ -13,8 +13,8 @@ const svcText = {
 
 export default [{
   path: '/index.html',
-  title: 'Loyb — Agence web à Rouen : sites internet & référencement',
-  description: `Loyb crée des sites internet sur mesure et les fait remonter sur Google, à Rouen et en Normandie. Site vitrine dès ${VITRINE}, devis gratuit sous 24 h.`,
+  title: 'Freelance création site internet Rouen dès 800 € | Loyb',
+  description: `Freelance en création de site internet à Rouen : site vitrine sur mesure dès ${VITRINE}, référencement inclus, un seul interlocuteur. Devis gratuit sous 24 h.`,
   ogTitle: 'Loyb — Création de site internet & référencement à Rouen',
   schema: [businessSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Loyb', url: SITE.url + '/', inLanguage: 'fr-FR' }],
   preload: `<link rel="preload" as="image" href="/img/w/portrait-530.webp" imagesrcset="/img/w/portrait-400.webp 400w, /img/w/portrait-530.webp 530w" imagesizes="(min-width: 960px) 440px, 80vw" fetchpriority="high">`,
@@ -22,12 +22,12 @@ export default [{
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Agence web à Rouen — création de site & référencement</span>
-        <h1>Votre site internet, votre meilleur <em>commercial.</em></h1>
-        <p class="lede">Des sites sur mesure qui inspirent confiance, se trouvent sur Google et transforment les visites en demandes de devis, pour les entreprises de Rouen et de Normandie.</p>
+        <h1><span class="h1-kw">Freelance création de site internet à Rouen</span>Votre site internet, votre meilleur <em>commercial.</em></h1>
+        <p class="lede">Je conçois des sites sur mesure qui inspirent confiance, se trouvent sur Google et transforment les visites en demandes de devis, pour les petites entreprises de Rouen et de Normandie.</p>
         <div class="row">
           <a class="btn btn-primary" href="/contact.html">Demander un devis gratuit ${ICON.arrow}</a>
           <a class="btn btn-ghost" href="/realisations.html">Voir mes réalisations</a>
+          <a class="hero-tel" href="tel:${SITE.phoneIntl}">${ICON.phone} ${SITE.phone}</a>
         </div>
       </div>
       <figure class="portrait">
@@ -65,6 +65,22 @@ export default [{
   </div>
 </section>
 
+<section class="white">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Freelance ou agence ?</span>
+      <h2>Pourquoi un indépendant plutôt qu'une <em>agence</em> ?</h2>
+      <p class="lede">Développeur web freelance et webdesigner à Rouen, je fais moi-même ce qu'une agence répartit entre plusieurs personnes.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><span class="ico">${ICON.user}</span><h3>Un seul interlocuteur</h3><p>Celui qui vous répond est celui qui dessine, code et référence votre site. Rien ne se perd entre deux services.</p></div>
+      <div class="card reveal"><span class="ico">${ICON.card}</span><h3>Un prix juste</h3><p>Pas de locaux ni d'équipe commerciale à financer : un site vitrine sur mesure dès ${VITRINE}, détaillé dans le devis.</p></div>
+      <div class="card reveal"><span class="ico">${ICON.speed}</span><h3>De la réactivité</h3><p>Devis sous 24 h, site vitrine livré en 2 à 4 semaines, et une réponse rapide quand vous avez besoin d'une modification.</p></div>
+      <div class="card reveal"><span class="ico">${ICON.pin}</span><h3>De la proximité</h3><p>Basé à Rouen, je viens vous rencontrer pour lancer le projet. Je connais vos quartiers, vos clients et vos concurrents.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="alt">
   <div class="wrap">
     <div class="sec-head">
@@ -88,13 +104,17 @@ export default [{
         <h2>À Rouen, et partout où sont vos <em>clients</em></h2>
         <p class="lede">Basé ${SITE.address.street} à Rouen, je me déplace dans toute la métropole et en Seine-Maritime pour lancer les projets, puis nous avançons à distance.</p>
       </div>
-      <ul class="grid g2" style="list-style:none">
-        ${CITIES.map((c) => `<li><a class="card reveal" href="${c.href}" style="padding:24px 26px"><span class="ico">${ICON.pin}</span><h3>Site internet à ${c.label}</h3></a></li>`).join('\n        ')}
-        <li><a class="card reveal" href="/referencement-naturel-rouen.html" style="padding:24px 26px"><span class="ico">${ICON.search}</span><h3>Référencement local en Normandie</h3></a></li>
-      </ul>
+      <div>
+        <h3 class="foot-h" style="margin-bottom:14px">Villes</h3>
+        <ul class="chips">${CITIES.map((c) => `<li><a class="tag" href="${c.href}">Site internet ${c.label}</a></li>`).join('')}<li><a class="tag" href="/zones-intervention.html">Toutes les zones →</a></li></ul>
+        <h3 class="foot-h" style="margin:30px 0 14px">Par métier</h3>
+        <ul class="chips">${METIERS.map((m) => `<li><a class="tag" href="${m.href}">${m.label}</a></li>`).join('')}<li><a class="tag" href="/site-internet-par-metier.html">Tous les métiers →</a></li></ul>
+      </div>
     </div>
   </div>
 </section>
+
+${reviewsBlock()}
 
 <section>
   <div class="wrap">
