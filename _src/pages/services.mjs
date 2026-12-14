@@ -64,18 +64,6 @@ export default [
   </div>
 </section>
 
-<section class="white">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Pourquoi un professionnel</span><h2>Et pourquoi pas un site fait <em>soi-même</em> ?</h2>
-      <p class="lede">Les outils grand public permettent de tester une idée. Mais dès que le site doit ramener des clients, leurs limites arrivent vite.</p></div>
-    <div class="grid g3">
-      ${card('speed', 'Rapide et bien construit', 'Les sites assemblés avec des outils grand public sont souvent lourds. Un site léger se charge vite sur téléphone, et Google le classe mieux.')}
-      ${card('search', 'Pensé pour Google', 'Chaque page vise une recherche précise, avec un titre, une description et une structure adaptés. Le référencement ne s’ajoute pas à la fin.')}
-      ${card('user', 'Un vrai interlocuteur', 'Vous savez à qui écrire en cas de besoin. Pas de ticket, pas de centre d’appels : la personne qui a construit votre site.')}
-    </div>
-  </div>
-</section>
-
 <section>
   <div class="wrap prose">
     <h2>Et après la mise en ligne ?</h2>

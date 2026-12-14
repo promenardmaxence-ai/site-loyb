@@ -130,7 +130,7 @@ export function workCard(key, { lvl = 'h3' } = {}) {
   const link = p.caseStudy
     ? `<a class="link" href="${p.caseStudy}">Lire l'étude de cas</a>`
     : p.url ? `<a class="link" href="${p.url}" target="_blank" rel="noopener">${p.linkLabel || 'Voir le projet'}<span class="sr-only"> ${esc(p.name)} (nouvel onglet)</span></a>`
-    : `<p class="na">${esc(p.todo)}</p>`;
+    : '';
   return `<article class="work reveal">
   ${visual}
   <div class="work-body">
@@ -151,12 +151,6 @@ export function featureLupalines({ heading = 'h3', eager = false } = {}) {
     <span class="badge">Projet phare</span>
     <${heading} class="display">Les Lupalines</${heading}>
     <p>${esc(p.text)}</p>
-    <dl class="facts">
-      <div><dt>Client</dt><dd>Les Lupalines</dd></div>
-      <div><dt>Secteur</dt><dd>${esc(p.sector)}</dd></div>
-      <div><dt>Type</dt><dd>${esc(p.type)}</dd></div>
-      <div><dt>En ligne</dt><dd><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--blue-l)">${p.display}<span class="sr-only"> (nouvel onglet)</span></a></dd></div>
-    </dl>
     <div class="row"><a class="btn btn-primary" href="${p.caseStudy}">Lire l'étude de cas ${ICON.arrow}</a><a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener">Voir le projet<span class="sr-only"> (nouvel onglet)</span></a></div>
   </div>
 </article>`;
@@ -195,7 +189,7 @@ export function seeAlso(items, title = 'À voir aussi') {
 </div></section>`;
 }
 
-export function ctaBand({ title = 'Parlons de votre <em>projet</em>', text = "Un premier échange de vingt minutes, gratuit et sans engagement, suffit pour savoir ce dont vous avez besoin, ce que ça coûte et combien de temps il faut. Réponse sous 24 h.", btn = 'Demander un devis gratuit' } = {}) {
+export function ctaBand({ title = 'Parlons de votre <em>projet</em>', text = "Premier échange gratuit et sans engagement. Réponse sous 24 h.", btn = 'Demander un devis gratuit' } = {}) {
   return `<section><div class="wrap"><div class="cta-band reveal">
   <span class="eyebrow">Devis gratuit</span>
   <h2>${title}</h2>
@@ -205,7 +199,7 @@ export function ctaBand({ title = 'Parlons de votre <em>projet</em>', text = "Un
 }
 
 export function todo(title, text) {
-  return `<div class="todo" role="note"><b>TODO — ${title}</b><span>${text}</span></div>`;
+  return `<!-- TODO — ${title} : ${String(text).replace(/--/g, '—')} -->`;
 }
 
 // ------------------------------------------------------------------ en-tête / pied

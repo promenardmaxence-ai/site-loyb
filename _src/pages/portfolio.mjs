@@ -34,12 +34,6 @@ export default [
       ${workCard('eclatsocial', { lvl: 'h2' })}
     </div>
   </div>
-</section>
-<section class="alt">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Avis clients</span><h2>Ce que disent mes <em>clients</em></h2></div>
-    ${todo('Avis clients', 'Emplacement réservé à de vrais avis : prénom, entreprise, texte et lien vers l’avis Google.')}
-  </div>
 </section>`,
   seeAlso: [
     ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
@@ -155,9 +149,9 @@ export default [
 
 <section>
   <div class="wrap prose">
-    <h2>4. Les résultats</h2>
+    <h2>4. Une base pour durer</h2>
     ${todo('Résultats Les Lupalines', 'À compléter avec l’accord de la cliente : positions Google obtenues (par exemple sur « boucles d’oreilles en cuir » ou « bijoux cuir Rouen »), évolution des visites et des ventes, et si possible un mot de la créatrice. Aucun chiffre n’est affiché tant qu’il n’est pas validé.')}
-    <p>Ce que l'on peut déjà constater, c'est la structure du site : chaque catégorie, chaque fiche produit et chaque article répond à une recherche précise, avec ses propres titre, description et contenu. C'est la base d'un référencement qui progresse dans la durée.</p>
+    <p>Chaque catégorie, chaque fiche produit et chaque article répond à une recherche précise, avec ses propres titre, description et contenu. C'est la base d'un référencement qui progresse dans la durée.</p>
     <p>Vous voulez la même approche pour votre boutique ? La page <a href="/creation-site-e-commerce-rouen.html">création de site e-commerce</a> détaille la méthode, et le <a href="/referencement-naturel-rouen.html">référencement naturel</a> prend le relais après la mise en ligne.</p>
   </div>
 </section>`,

@@ -13,7 +13,7 @@ const svcText = {
 
 export default [{
   path: '/index.html',
-  title: 'Création de site internet & référencement à Rouen | Loyb',
+  title: 'Loyb — Agence web à Rouen : sites internet & référencement',
   description: `Loyb crée des sites internet sur mesure et les fait remonter sur Google, à Rouen et en Normandie. Site vitrine dès ${VITRINE}, devis gratuit sous 24 h.`,
   ogTitle: 'Loyb — Création de site internet & référencement à Rouen',
   schema: [businessSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Loyb', url: SITE.url + '/', inLanguage: 'fr-FR' }],
@@ -22,8 +22,8 @@ export default [{
   <div class="wrap">
     <div class="split wide-left">
       <div class="hero-copy">
-        <span class="eyebrow">Création de site internet & référencement — Rouen</span>
-        <h1>Votre site, votre meilleur <em>commercial.</em></h1>
+        <span class="eyebrow">Agence web — création de site & référencement</span>
+        <h1>Votre site internet à Rouen, votre meilleur <em>commercial.</em></h1>
         <p class="lede">Je conçois des sites sur mesure qui inspirent confiance, se trouvent sur Google et transforment les visites en demandes de devis, pour les entreprises de Rouen et de Normandie.</p>
         <div class="row">
           <a class="btn btn-primary" href="/contact.html">Demander un devis gratuit ${ICON.arrow}</a>
@@ -52,12 +52,11 @@ export default [{
     <div class="sec-head">
       <span class="eyebrow">Services</span>
       <h2>Tout ce qu'il faut pour <em>réussir</em> en ligne</h2>
-      <p class="lede">Le design et le référencement se construisent ensemble, dès la première maquette. Un beau site que personne ne trouve ne sert à rien ; un site trouvé qui n'inspire pas confiance ne convertit pas.</p>
+      <p class="lede">Design et référencement construits ensemble, dès la première maquette.</p>
     </div>
     <div class="svc reveal">
       ${SERVICES.map((s, i) => `<a href="${s.href}"><span class="n">0${i + 1}</span><h3>${s.label}</h3><p>${svcText[s.href]}</p><span class="go">En savoir plus <i>${'→'}</i></span></a>`).join('\n      ')}
     </div>
-    <p class="mt-l">Vous voulez apprendre à le faire vous-même ? <a class="link" href="/formateur-creation-site-web-rouen.html">Formation à la création de site web</a></p>
   </div>
 </section>
 
@@ -77,24 +76,6 @@ export default [{
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="split wide-right" style="align-items:start">
-      <div class="sec-head" style="margin:0">
-        <span class="eyebrow">La méthode</span>
-        <h2>Du premier appel à la <em>mise en ligne</em></h2>
-        <p class="lede">Quatre étapes, des livrables à chacune, aucune surprise sur la facture.</p>
-      </div>
-      <ol class="steps">
-        <li class="reveal"><h3>Découverte</h3><p>Un appel de vingt minutes, gratuit : vos objectifs, votre clientèle, vos concurrents. Vous recevez un devis précis sous 24 h.</p></li>
-        <li class="reveal"><h3>Conception</h3><p>Arborescence et maquettes validées avant toute ligne de code. C'est l'étape où les corrections ne coûtent rien.</p></li>
-        <li class="reveal"><h3>Développement</h3><p>Intégration, vitesse, version mobile et référencement menés ensemble : structure des pages, balises, données structurées.</p></li>
-        <li class="reveal"><h3>Lancement</h3><p>Mise en ligne, déclaration à Google, prise en main. Trente jours de garantie, puis un suivi si vous le souhaitez.</p></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
 <section class="white">
   <div class="wrap">
     <div class="split">
@@ -105,17 +86,9 @@ export default [{
         <span class="eyebrow">Le studio</span>
         <h2>Un interlocuteur, pas un <em>service client</em></h2>
         <p class="lede">Loyb, c'est Maxence Ménard. Vous parlez à celui qui conçoit, qui code et qui référence votre site : pas de chef de projet intermédiaire, pas de sous-traitance.</p>
-        <p class="lede">Je travaille avec des artisans, des commerçants, des indépendants et des PME de la métropole rouennaise, et j'interviens aussi comme formateur auprès d'écoles et d'entreprises.</p>
         <div><a class="link" href="/a-propos.html">Mon parcours et ma méthode</a></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Avis clients</span><h2>Ce qu'en disent mes <em>clients</em></h2></div>
-    ${todo('Avis clients', 'Emplacement réservé à 3 vrais avis : prénom, entreprise, texte de l’avis et lien vers l’avis Google. Rien n’est affiché ici tant qu’ils ne sont pas fournis.')}
   </div>
 </section>
 

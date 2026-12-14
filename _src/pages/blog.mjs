@@ -3,7 +3,7 @@ import { ICON, VITRINE, SEO, pic, articleSchema, todo, esc } from '../layout.mjs
 import { POSTS } from './posts-index.mjs';
 
 // Passer DRAFT à false une fois les 4 nouveaux articles relus : ils seront indexés et ajoutés au sitemap.
-const DRAFT = true;
+const DRAFT = false;
 
 const toc = (items) => `<nav class="toc" aria-label="Sommaire"><h2>Sommaire</h2><ol>${items.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>`;
 const draftNote = DRAFT ? `<p class="draft" role="note"><b>Premier jet — en cours de relecture.</b> Cet article n’est pas encore définitif.</p>` : '';
@@ -67,7 +67,6 @@ export default [
       <a class="social-post reveal" href="${SITE.social.instagram}" target="_blank" rel="noopener">${pic('stat-81', 'Visuel Loyb : la plupart des clients cherchent une entreprise en ligne avant de la contacter', { sizes: '(min-width:760px) 33vw, 92vw' })}<div><span class="small">À la une · Juillet 2026</span><h3>Vos clients vous cherchent en ligne avant d’appeler</h3><p>Un site professionnel, rapide et bien référencé fait la différence avant même le premier contact.</p><span class="link">Voir sur Instagram</span></div></a>
       <a class="social-post reveal" href="${SITE.social.instagram}" target="_blank" rel="noopener">${pic('seo-vs-pub', 'Visuel Loyb : référencement naturel ou publicité payante', { sizes: '(min-width:760px) 33vw, 92vw' })}<div><span class="small">Conseil · Avril 2026</span><h3>Référencement naturel ou publicité ?</h3><p>La publicité, c’est louer une vitrine. Le référencement, c’est en être propriétaire.</p><span class="link">Voir sur Instagram</span></div></a>
     </div>
-    <div style="margin-top:24px">${todo('Vidéo Jean-Manuel Millin', 'Les fichiers img/millin-patrimoine.mp4 et .png référencés par l’ancienne page sont absents du projet : à fournir pour afficher un aperçu.')}</div>
   </div>
 </section>`,
   seeAlso: [
