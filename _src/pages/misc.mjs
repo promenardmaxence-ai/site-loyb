@@ -65,7 +65,9 @@ export default [
       </div>
       <p class="small" style="margin-top:24px">J’interviens à Rouen, Elbeuf, Sotteville-lès-Rouen, Mont-Saint-Aignan, Le Havre, et à distance partout en France.</p>
     </div>
-    <form class="form reveal" action="mailto:${SITE.email}" method="post" enctype="text/plain">
+    <form class="form reveal" id="devis" action="/contact.php" method="post">
+      <p class="form-error" hidden>L’envoi n’a pas abouti. Réessayez ou appelez-moi au <a href="tel:${SITE.phoneIntl}">${SITE.phone}</a>.</p>
+      <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
       <h2 style="font-size:clamp(30px,3vw,40px)">Demander un devis gratuit</h2>
       <div class="two">
         <div class="field"><label for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="name" required></div>
@@ -79,8 +81,9 @@ export default [
         <select id="sujet" name="sujet">${SERVICES.map((s) => `<option>${s.label}</option>`).join('')}<option>Formation</option><option>Autre</option></select></div>
       <div class="field"><label for="message">Votre projet</label><textarea id="message" name="message" required placeholder="Votre activité, ce que vous cherchez à obtenir, votre échéance…"></textarea></div>
       <button class="btn btn-primary" type="submit" style="justify-self:start">Envoyer la demande ${ICON.arrow}</button>
-      <p class="small">Le formulaire ouvre votre messagerie avec votre demande pré-remplie. Vos données servent uniquement à vous répondre : voir la <a href="/politique-confidentialite.html" style="color:var(--blue)">politique de confidentialité</a>.</p>
+      <p class="small">Réponse sous 24 heures ouvrées. Vos données servent uniquement à vous répondre : voir la <a href="/politique-confidentialite.html" style="color:var(--blue)">politique de confidentialité</a>.</p>
     </form>
+    <script>if(/[?&]erreur=1/.test(location.search))document.querySelector('.form-error').hidden=false</script>
   </div>
 </section>`,
   faq: [
@@ -90,6 +93,17 @@ export default [
     ['Intervenez-vous uniquement à Rouen ?', `Je suis basé au ${a.street} à Rouen et j’interviens dans toute la Seine-Maritime et la Normandie, et à distance au-delà.`],
   ],
   faqTitle: 'Ce qu’on me demande le plus <em>souvent</em>',
+  cta: false,
+},
+// =====================================================================
+{
+  path: '/merci.html',
+  title: 'Demande envoyée | Loyb',
+  description: 'Votre demande de devis a bien été envoyée à Loyb. Je vous réponds sous 24 heures ouvrées.',
+  noindex: true,
+  crumbs: [['Demande envoyée']],
+  hero: { eyebrow: 'Merci', h1: 'Votre demande est bien <em>partie</em>', lede: `Je vous réponds sous 24 heures ouvrées. Si c’est urgent, appelez-moi au ${SITE.phone}.`, ctas: false },
+  body: `<section><div class="wrap"><div class="row"><a class="btn btn-primary" href="/">Retour à l’accueil ${ICON.arrow}</a><a class="btn btn-ghost" href="/realisations.html">Voir les réalisations</a></div></div></section>`,
   cta: false,
 },
 // =====================================================================

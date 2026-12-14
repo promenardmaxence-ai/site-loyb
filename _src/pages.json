@@ -126,6 +126,12 @@
   "h1": "Parlons de votre <em>projet</em>"
  },
  {
+  "path": "/merci.html",
+  "title": "Demande envoyée | Loyb",
+  "kicker": "Merci",
+  "h1": "Votre demande est bien <em>partie</em>"
+ },
+ {
   "path": "/mentions-legales.html",
   "title": "Mentions légales | Loyb",
   "kicker": "Loyb",

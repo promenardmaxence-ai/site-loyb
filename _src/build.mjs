@@ -109,3 +109,7 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 `);
 console.log('redirections + .htaccess écrits');
+
+// contact.php : envoi du formulaire de devis (mail() Hostinger) vers SITE.email
+fs.writeFileSync(path.join(ROOT, 'contact.php'), fs.readFileSync(path.join(ROOT, '_src/contact.php.tpl'), 'utf8').replace('__EMAIL__', SITE.email));
+console.log('contact.php écrit');

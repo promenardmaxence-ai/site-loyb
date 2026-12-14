@@ -468,3 +468,6 @@ table.inclus td:last-child{white-space:nowrap}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
 .chips .tag{padding:9px 16px;font-size:14px;text-decoration:none;transition:border-color .2s,color .2s}
 .chips .tag:hover{border-color:var(--gold);color:var(--gold)}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-error{padding:12px 16px;border-radius:10px;background:#fdecec;color:#9b1c1c;font-size:15px}
+.form-error a{color:inherit;font-weight:600}
