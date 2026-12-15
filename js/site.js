@@ -78,6 +78,17 @@
     if (/[?&]erreur=1/.test(location.search)) { quiz.querySelector('.form-error').hidden = false; }
   }
 
+  /* avis : « Lire la suite » déplie le texte (la bande reste en pause tant qu'un avis est ouvert) */
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.rv-more');
+    if (!b) return;
+    var card = b.closest('.rv-card'), open = card.classList.toggle('open');
+    b.textContent = open ? 'Réduire' : 'Lire la suite';
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var track = b.closest('.rv-track');
+    if (track) track.style.animationPlayState = track.querySelector('.rv-card.open') ? 'paused' : '';
+  });
+
   /* apparitions au défilement */
   var els = d.querySelectorAll('.reveal');
   if (!els.length) return;

@@ -95,11 +95,13 @@ export function reviewsBlock() {
     : 'Avis Google';
   const s = SITE.reviewsSummary;
   const score = s ? `<div class="rv-score reveal"><span class="rv-score-num">${Number(s.rating).toFixed(1).replace('.', ',')}</span><span class="rv-score-meta">${stars(Math.round(s.rating))}<span><b>${s.count} avis</b> sur Google</span></span></div>` : '';
+  // bande qui défile en continu : la liste est écrite deux fois (la 2e copie est masquée aux lecteurs d'écran)
+  const card = (r, i, dup) => `<figure class="card rv-card"${dup ? ' aria-hidden="true"' : ''}>${r.rating ? stars(r.rating) : ''}<blockquote>${text(r.text)}</blockquote>${r.text.length > 170 ? `<button type="button" class="rv-more" aria-expanded="false"${dup ? ' tabindex="-1"' : ''}>Lire la suite</button>` : ''}<figcaption><span class="rv-ava t${i % 3}" aria-hidden="true">${initials(r.name)}</span><span class="rv-who"><b>${esc(r.name)}</b><span>${dup ? sub(r).replace('<a ', '<a tabindex="-1" ') : sub(r)}</span></span></figcaption></figure>`;
   return `<section class="alt rv"><div class="wrap">
   <div class="rv-head"><div class="sec-head"><span class="eyebrow">Avis clients</span><h2>Ce qu'en disent mes <em>clients</em></h2></div>${score}</div>
-  <div class="rv-list">${list.map((r, i) => `<figure class="card reveal rv-card">${r.rating ? stars(r.rating) : ''}<blockquote>${text(r.text)}</blockquote><figcaption><span class="rv-ava t${i % 3}" aria-hidden="true">${initials(r.name)}</span><span class="rv-who"><b>${esc(r.name)}</b><span>${sub(r)}</span></span></figcaption></figure>`).join('')}</div>
-  <p class="rv-foot">${SITE.googleReviewsPageUrl ? `<a class="link" href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google ${ICON.arrow}</a>` : ''}</p>
-</div></section>`;
+</div>
+<div class="rv-marquee reveal"><div class="rv-track"><div class="rv-group">${list.map((r, i) => card(r, i)).join('')}</div><div class="rv-group" aria-hidden="true">${list.map((r, i) => card(r, i, true)).join('')}</div></div></div>
+<div class="wrap"><p class="rv-foot">${SITE.googleReviewsPageUrl ? `<a class="link" href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google ${ICON.arrow}</a>` : ''}</p></div></section>`;
 }
 
 // ------------------------------------------------------------------ images
