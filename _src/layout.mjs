@@ -83,19 +83,22 @@ export function stepsBlock(items, title = 'Comment se déroule le <em>projet</em
 </div></section>`;
 }
 
-// avis clients.
-// - SITE.reviews : avis écrits dans le HTML (lus par Google pour le SEO, et affichés si l'API ne répond pas).
-// - SITE.googleReviewsLive : js/site.js remplace ce contenu par les avis Google en direct (via /avis.php).
-// Sans l'un ni l'autre, rien ne s'affiche.
-const gridCls = (n) => (n === 2 || n === 4 ? 'g2' : 'g3');
+// avis clients : SITE.reviews (avis Google recopiés) + SITE.reviewsSummary (note globale).
 export function reviewsBlock() {
   const list = SITE.reviews || [];
-  if (!list.length && !SITE.googleReviewsLive) return '<!-- TODO — Avis clients : renseigner des avis dans _src/site.mjs (reviews) ou activer googleReviewsLive. -->';
+  if (!list.length) return '<!-- TODO — Avis clients : renseigner des avis dans _src/site.mjs (reviews). -->';
   const stars = (n) => `<span class="rv-stars" aria-label="${n} sur 5">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>`;
-  return `<section class="alt rv"${SITE.googleReviewsLive ? ' data-google-reviews' : ''}${list.length ? '' : ' hidden'}><div class="wrap">
-  <div class="sec-head"><span class="eyebrow">Avis clients</span><h2>Ce qu'en disent mes <em>clients</em></h2></div>
-  <div class="grid ${gridCls(list.length)} rv-list">${list.map((r) => `<figure class="card reveal rv-card">${r.rating ? stars(r.rating) : ''}<blockquote>«&nbsp;${esc(r.text).replace(/\n\n+/g, "<br><br>").replace(/\n/g, "<br>")}&nbsp;»</blockquote><figcaption><b>${esc(r.name)}</b>${r.company ? `, ${esc(r.company)}` : ''}${r.job || r.url ? `<br><span class="small">${esc(r.job || '')}${r.job && r.url ? ' · ' : ''}${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">voir le site</a>` : ''}</span>` : ''}</figcaption></figure>`).join('')}</div>
-  <p class="rv-foot"${SITE.googleReviewsPageUrl ? ` data-url="${SITE.googleReviewsPageUrl}"` : ''}>${SITE.reviewsSummary ? `<span class="rv-score"><span class="rv-stars" aria-hidden="true">★★★★★</span> ${String(SITE.reviewsSummary.rating).replace('.', ',')}/5 · ${SITE.reviewsSummary.count} avis Google</span>` : ''}${SITE.googleReviewsPageUrl ? `<a class="link" href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google ${ICON.arrow}</a>` : ''}</p>
+  const initials = (name) => name.split(/[.\s]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const text = (t) => esc(t).replace(/\n\n+/g, '<br><br>').replace(/\n/g, '<br>');
+  const sub = (r) => r.company
+    ? `${esc(r.company)}${r.url ? ` · <a href="${r.url}" target="_blank" rel="noopener">voir le site</a>` : ''}`
+    : 'Avis Google';
+  const s = SITE.reviewsSummary;
+  const score = s ? `<div class="rv-score reveal"><span class="rv-score-num">${Number(s.rating).toFixed(1).replace('.', ',')}</span><span class="rv-score-meta">${stars(Math.round(s.rating))}<span><b>${s.count} avis</b> sur Google</span></span></div>` : '';
+  return `<section class="alt rv"><div class="wrap">
+  <div class="rv-head"><div class="sec-head"><span class="eyebrow">Avis clients</span><h2>Ce qu'en disent mes <em>clients</em></h2></div>${score}</div>
+  <div class="rv-list">${list.map((r, i) => `<figure class="card reveal rv-card">${r.rating ? stars(r.rating) : ''}<blockquote>${text(r.text)}</blockquote><figcaption><span class="rv-ava t${i % 3}" aria-hidden="true">${initials(r.name)}</span><span class="rv-who"><b>${esc(r.name)}</b><span>${sub(r)}</span></span></figcaption></figure>`).join('')}</div>
+  <p class="rv-foot">${SITE.googleReviewsPageUrl ? `<a class="link" href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google ${ICON.arrow}</a>` : ''}</p>
 </div></section>`;
 }
 

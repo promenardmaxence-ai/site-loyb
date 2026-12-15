@@ -494,16 +494,29 @@ table.inclus td:last-child{white-space:nowrap}
 .quiz .btn{justify-self:start}
 .quiz-step[hidden]{display:none}
 .choice{display:grid}.choice span{height:100%;box-sizing:border-box}
-/* avis clients (écrits ou Google en direct) */
+/* ---------- avis clients ---------- */
 .rv[hidden]{display:none}
-.rv-card{margin:0}
-.rv-card blockquote{margin:0;flex:1}
-.rv-stars{color:var(--gold);letter-spacing:2px;font-size:18px;line-height:1}
-.rv-foot{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
-.rv-foot:empty{display:none}
-.rv-score{font-weight:600;color:var(--ink)}
-/* avis : colonnes « mosaïque », chaque carte garde sa hauteur */
-.rv-list{display:block;columns:1;column-gap:clamp(18px,2.4vw,28px)}
-.rv-list .rv-card{break-inside:avoid;margin:0 0 clamp(18px,2.4vw,28px)}
+.rv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px;margin-bottom:clamp(40px,5vw,64px)}
+.rv-head .sec-head{margin-bottom:0}
+.rv-score{display:flex;align-items:center;gap:18px;padding:18px 26px;border-radius:var(--r);background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow)}
+.rv-score-num{font-family:var(--serif);font-size:64px;line-height:.85;color:var(--ink)}
+.rv-score-meta{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.rv-score-meta b{color:var(--ink);font-weight:600}
+.rv-stars{color:var(--gold);letter-spacing:3px;font-size:17px;line-height:1}
+.rv-list{columns:1;column-gap:clamp(18px,2.4vw,28px)}
 @media(min-width:680px){.rv-list{columns:2}}
-@media(min-width:1000px){.rv-list.g3{columns:3}}
+@media(min-width:1000px){.rv-list{columns:3}}
+.rv-card{position:relative;break-inside:avoid;margin:0 0 clamp(18px,2.4vw,28px);gap:18px;overflow:hidden}
+.rv-card::before{content:"\201C";position:absolute;top:6px;right:22px;font-family:var(--serif);font-size:120px;line-height:1;color:var(--blue-tint);pointer-events:none}
+.rv-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-up)}
+.rv-card blockquote{position:relative;margin:0;font-size:16.5px;line-height:1.65;color:var(--text)}
+.rv-card figcaption{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--line)}
+.rv-ava{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--blue-d);background:var(--blue-tint)}
+.rv-ava.t1{color:#8A6A33;background:#F4ECDD}
+.rv-ava.t2{color:var(--on-ink);background:var(--ink)}
+.rv-who{display:grid;gap:2px;line-height:1.35}
+.rv-who b{color:var(--ink)}
+.rv-who span{font-size:13.5px;color:var(--muted)}
+.rv-who a{color:inherit}
+.rv-foot{margin-top:8px}
+.rv-foot:empty{display:none}
