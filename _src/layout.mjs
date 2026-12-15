@@ -6,7 +6,7 @@ import { POSTS } from './pages/posts-index.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..');
 const SIZES = JSON.parse(fs.readFileSync(path.join(ROOT, '_src/image-sizes.json'), 'utf8'));
-export const TODAY = '2026-12-14';
+export const TODAY = '2026-12-15';
 export const VERSION = Date.now().toString(36);
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -89,6 +89,7 @@ export function reviewsBlock() {
   return `<section class="alt"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">Avis clients</span><h2>Ce qu'en disent mes <em>clients</em></h2></div>
   <div class="grid g3">${SITE.reviews.map((r) => `<figure class="card reveal" style="margin:0"><blockquote style="margin:0">« ${esc(r.text)} »</blockquote><figcaption style="margin-top:16px"><b>${esc(r.name)}</b>, ${esc(r.company)}<br><span class="small">${esc(r.job)}${r.url ? ` · <a href="${r.url}" target="_blank" rel="noopener">voir le site</a>` : ''}</span></figcaption></figure>`).join('')}</div>
+  ${SITE.googleReviewsPageUrl ? `<p style="margin-top:24px"><a class="link" href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google ${ICON.arrow}</a></p>` : '<!-- TODO — lien « Voir mes avis Google » : renseigner googleReviewsPageUrl dans _src/site.mjs -->'}
 </div></section>`;
 }
 
@@ -120,7 +121,7 @@ export const PROJECTS = {
     sector: 'Bijoux en cuir recyclé faits main, près de Rouen', type: 'Site e-commerce sur mesure + référencement naturel',
     desk: 'lupalines-desktop', phone: 'lupalines-mobile',
     alt: "Page d'accueil du site e-commerce Les Lupalines, bijoux en cuir recyclé faits main près de Rouen",
-    text: "Une boutique en ligne sur mesure pour une créatrice de bijoux en cuir recyclé : catalogue par catégories, paiement sécurisé, journal et pages cadeaux, le tout construit pour être trouvé sur Google.",
+    text: "Site e-commerce sur mesure pour une créatrice de bijoux en cuir recyclé près de Rouen : boutique, pages catégories, journal, paiement sécurisé et référencement naturel.",
     caseStudy: '/realisations/les-lupalines.html',
   },
   leclatdesoi: {
@@ -182,9 +183,9 @@ export function featureLupalines({ heading = 'h3', eager = false } = {}) {
   <div class="feature-visual">${mockup({ desk: p.desk, phone: p.phone, alt: p.alt, eager, sizes: '(min-width: 960px) 600px, 88vw' })}</div>
   <div class="feature-copy">
     <span class="badge">Projet phare</span>
-    <${heading} class="display">Les Lupalines</${heading}>
+    <${heading} class="display">Les Lupalines · Boutique en ligne</${heading}>
     <p>${esc(p.text)}</p>
-    <div class="row"><a class="btn btn-primary" href="${p.caseStudy}">Lire l'étude de cas ${ICON.arrow}</a><a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener">Voir le projet<span class="sr-only"> (nouvel onglet)</span></a></div>
+    <div class="row"><a class="btn btn-primary" href="${p.caseStudy}">Voir l'étude de cas ${ICON.arrow}</a><a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener">Voir leslupalines.fr<span class="sr-only"> (nouvel onglet)</span></a></div>
   </div>
 </article>`;
 }
@@ -313,7 +314,7 @@ function footer() {
       <div><p class="foot-h">Services</p><ul>${SERVICES.map((s) => `<li><a href="${s.href}">${s.label}</a></li>`).join('')}<li><a href="/formateur-creation-site-web-rouen.html">Formation</a></li></ul></div>
       <div><p class="foot-h">Métiers</p><ul>${METIERS.map((m) => `<li><a href="${m.href}">${m.label}</a></li>`).join('')}<li><a href="/site-internet-par-metier.html">Tous les métiers</a></li></ul></div>
       <div><p class="foot-h">Villes</p><ul>${CITIES.map((c) => `<li><a href="${c.href}">Site internet ${c.label}</a></li>`).join('')}<li><a href="/zones-intervention.html">Zones d'intervention</a></li></ul></div>
-      <div><p class="foot-h">Loyb</p><ul><li><a href="/realisations.html">Réalisations</a></li><li><a href="/actualites.html">Blog</a></li><li><a href="/article-prix-site-web-rouen.html">Prix d'un site vitrine</a></li><li><a href="/a-propos.html">À propos</a></li><li><a href="/contact.html">Contact & devis</a></li>${SITE.googleReviewUrl ? `<li><a href="${SITE.googleReviewUrl}" target="_blank" rel="noopener">Laisser un avis Google</a></li>` : '<!-- TODO — lien « Laisser un avis Google » : renseigner googleReviewUrl dans _src/site.mjs -->'}<li><a href="/mentions-legales.html">Mentions légales</a></li><li><a href="/politique-confidentialite.html">Confidentialité</a></li></ul></div>
+      <div><p class="foot-h">Loyb</p><ul><li><a href="/realisations.html">Réalisations</a></li><li><a href="/realisations/les-lupalines.html">Étude de cas Les Lupalines</a></li>${SITE.googleReviewsPageUrl ? `<li><a href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google</a></li>` : ''}<li><a href="/actualites.html">Blog</a></li><li><a href="/article-prix-site-web-rouen.html">Prix d'un site vitrine</a></li><li><a href="/a-propos.html">À propos</a></li><li><a href="/contact.html">Contact & devis</a></li>${SITE.googleReviewUrl ? `<li><a href="${SITE.googleReviewUrl}" target="_blank" rel="noopener">Laisser un avis Google</a></li>` : '<!-- TODO — lien « Laisser un avis Google » : renseigner googleReviewUrl dans _src/site.mjs -->'}<li><a href="/mentions-legales.html">Mentions légales</a></li><li><a href="/politique-confidentialite.html">Confidentialité</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Loyb — ${SITE.owner}, ${a.city} (Normandie)</span><span>Site conçu et référencé par Loyb</span></div>
   </div>

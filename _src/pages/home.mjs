@@ -13,8 +13,8 @@ const svcText = {
 
 export default [{
   path: '/index.html',
-  title: 'Freelance création site internet Rouen dès 800 € | Loyb',
-  description: `Freelance en création de site internet à Rouen : site vitrine sur mesure dès ${VITRINE}, référencement inclus, un seul interlocuteur. Devis gratuit sous 24 h.`,
+  title: 'Freelance création site internet à Rouen dès 800 € | Loyb',
+  description: `Création de site internet et référencement naturel à Rouen par un indépendant. Site vitrine dès ${VITRINE}, devis gratuit sous 24 h.`,
   ogTitle: 'Loyb — Création de site internet & référencement à Rouen',
   schema: [businessSchema(), { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Loyb', url: SITE.url + '/', inLanguage: 'fr-FR' }],
   preload: `<link rel="preload" as="image" href="/img/w/portrait-530.webp" imagesrcset="/img/w/portrait-400.webp 400w, /img/w/portrait-530.webp 530w" imagesizes="(min-width: 960px) 440px, 80vw" fetchpriority="high">`,
