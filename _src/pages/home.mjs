@@ -116,7 +116,7 @@ export default [{
 
 ${reviewsBlock()}
 
-<section>
+<section class="blue-band">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Blog</span><h2>Conseils pour être <em>trouvé</em> et choisi</h2></div>
     <div class="posts">
