@@ -94,7 +94,7 @@ export function reviewsBlock() {
   const stars = (n) => `<span class="rv-stars" aria-label="${n} sur 5">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>`;
   return `<section class="alt rv"${SITE.googleReviewsLive ? ' data-google-reviews' : ''}${list.length ? '' : ' hidden'}><div class="wrap">
   <div class="sec-head"><span class="eyebrow">Avis clients</span><h2>Ce qu'en disent mes <em>clients</em></h2></div>
-  <div class="grid ${gridCls(list.length)} rv-list">${list.map((r) => `<figure class="card reveal rv-card">${r.rating ? stars(r.rating) : ''}<blockquote>« ${esc(r.text)} »</blockquote><figcaption><b>${esc(r.name)}</b>${r.company ? `, ${esc(r.company)}` : ''}${r.job || r.url ? `<br><span class="small">${esc(r.job || '')}${r.job && r.url ? ' · ' : ''}${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">voir le site</a>` : ''}</span>` : ''}</figcaption></figure>`).join('')}</div>
+  <div class="grid ${gridCls(list.length)} rv-list">${list.map((r) => `<figure class="card reveal rv-card">${r.rating ? stars(r.rating) : ''}<blockquote>«&nbsp;${esc(r.text)}&nbsp;»</blockquote><figcaption><b>${esc(r.name)}</b>${r.company ? `, ${esc(r.company)}` : ''}${r.job || r.url ? `<br><span class="small">${esc(r.job || '')}${r.job && r.url ? ' · ' : ''}${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">voir le site</a>` : ''}</span>` : ''}</figcaption></figure>`).join('')}</div>
   <p class="rv-foot"${SITE.googleReviewsPageUrl ? ` data-url="${SITE.googleReviewsPageUrl}"` : ''}>${SITE.googleReviewsPageUrl ? `<a class="link" href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google ${ICON.arrow}</a>` : ''}</p>
 </div></section>`;
 }

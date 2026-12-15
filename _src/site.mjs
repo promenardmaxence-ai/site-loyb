@@ -50,11 +50,18 @@ export const SITE = {
 
   // Avis Google en direct : js/site.js interroge /avis.php, qui lit la clé Google dans
   // loyb-avis-config.php (hors du site, sur Hostinger). Voir avis.php.
-  googleReviewsLive: true,
+  // Désactivé : on affiche les avis ci-dessous, noms au format « Prénom.Initiale ».
+  googleReviewsLive: false,
 
   // Avis écrits dans le HTML : vus par Google (SEO) et affichés si les avis en direct ne chargent pas.
   // Format : { name: 'Prénom', company: 'Entreprise', job: 'Métier', url: 'https://site-du-client.fr', rating: 5, text: 'Texte exact de l’avis' }
-  reviews: [],
+  // Avis Google recopiés mot pour mot (fiche Google Loyb).
+  reviews: [
+    { name: 'Ilona.B', job: 'Avis Google', rating: 5, text: 'Un site web au top et des vidéos de qualité !! Je recommande LOYB et Maxence pour sa créativité et son professionnalisme !' },
+    { name: 'Celena.C', job: 'Avis Google', rating: 5, text: 'Je recommande fortement Loyb et Maxence pour son professionnalisme. De la création web jusqu’au SEO c’est top top.' },
+    { name: 'Sarah.M', job: 'Avis Google', rating: 5, text: 'Bonjour je vous recommande ce patron il est à l’écoute de ces clients on peut lui demander tous ce qu il propose creation de site n\'hésiter pas à lui faire confiance' },
+    { name: 'Karine.M', job: 'Avis Google', rating: 5, text: 'Je recommande LOYB pour sa rapidité d’exécution et la qualité de son référencement, qui est parfait !' },
+  ],
 };
 
 export const fmtPrice = (n) => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' €';
