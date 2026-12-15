@@ -213,7 +213,7 @@ export function relatedProject(key = 'greginstall') {
 // FAQ (HTML + JSON-LD)
 export function faqBlock(faq, title = 'Questions fréquentes') {
   if (!faq || !faq.length) return '';
-  return `<section><div class="wrap"><div class="split wide-right" style="align-items:start">
+  return `<section class="dark faq-blue"><div class="wrap"><div class="split wide-right" style="align-items:start">
   <div class="sec-head" style="margin:0"><span class="eyebrow">FAQ</span><h2>${title}</h2></div>
   <div class="faq">${faq.map(([q, a]) => `<details class="reveal"><summary>${q}</summary><div class="a">${a}</div></details>`).join('')}</div>
 </div></div></section>`;
