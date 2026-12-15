@@ -78,6 +78,52 @@
     if (/[?&]erreur=1/.test(location.search)) { quiz.querySelector('.form-error').hidden = false; }
   }
 
+  /* avis Google en direct : chargés depuis /avis.php quand le bloc approche de l'écran */
+  var rv = d.querySelector('[data-google-reviews]');
+  if (rv) {
+    var el = function (tag, cls, txt) { var n = d.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+    var loadReviews = function () {
+      fetch('/avis.php', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (g) {
+          if (!g || !g.reviews || !g.reviews.length) return; // on garde les avis écrits dans la page
+          var list = rv.querySelector('.rv-list');
+          list.textContent = '';
+          list.className = 'grid rv-list ' + (g.reviews.length === 2 || g.reviews.length === 4 ? 'g2' : 'g3');
+          g.reviews.forEach(function (r) {
+            var fig = el('figure', 'card rv-card');
+            var s = el('span', 'rv-stars', '★★★★★'.slice(0, r.rating) + '☆☆☆☆☆'.slice(0, 5 - r.rating));
+            s.setAttribute('aria-label', r.rating + ' sur 5');
+            fig.appendChild(s);
+            fig.appendChild(el('blockquote', null, '« ' + r.text + ' »'));
+            var cap = el('figcaption');
+            var who = el(r.authorUrl ? 'a' : 'b', null, r.author);
+            if (r.authorUrl) { who.href = r.authorUrl; who.target = '_blank'; who.rel = 'noopener nofollow'; }
+            cap.appendChild(who);
+            cap.appendChild(d.createElement('br'));
+            cap.appendChild(el('span', 'small', 'Avis Google' + (r.when ? ' · ' + r.when : '')));
+            fig.appendChild(cap);
+            list.appendChild(fig);
+          });
+          var foot = rv.querySelector('.rv-foot');
+          foot.textContent = '';
+          if (g.rating && g.count) foot.appendChild(el('span', 'rv-score', String(g.rating).replace('.', ',') + '/5 · ' + g.count + ' avis Google'));
+          var url = (foot.dataset.url) || g.url;
+          if (url) {
+            var a = el('a', 'link', 'Voir mes avis Google');
+            a.href = url; a.target = '_blank'; a.rel = 'noopener';
+            foot.appendChild(a);
+          }
+          rv.hidden = false;
+        })
+        .catch(function () {});
+    };
+    if ('IntersectionObserver' in window && !rv.hidden) {
+      var rio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { rio.disconnect(); loadReviews(); } }, { rootMargin: '600px 0px' });
+      rio.observe(rv);
+    } else { loadReviews(); }
+  }
+
   /* apparitions au défilement */
   var els = d.querySelectorAll('.reveal');
   if (!els.length) return;

@@ -48,8 +48,12 @@ export const SITE = {
   // TODO : lien vers la fiche Google qui affiche vos avis (« Voir mes avis Google »).
   googleReviewsPageUrl: null,
 
-  // TODO : 3 vrais avis clients. Le bloc « Avis clients » s'affiche dès qu'il y en a au moins un.
-  // Format : { name: 'Prénom', company: 'Entreprise', job: 'Métier', url: 'https://site-du-client.fr', text: 'Texte exact de l’avis' }
+  // Avis Google en direct : js/site.js interroge /avis.php, qui lit la clé Google dans
+  // loyb-avis-config.php (hors du site, sur Hostinger). Voir avis.php.
+  googleReviewsLive: true,
+
+  // Avis écrits dans le HTML : vus par Google (SEO) et affichés si les avis en direct ne chargent pas.
+  // Format : { name: 'Prénom', company: 'Entreprise', job: 'Métier', url: 'https://site-du-client.fr', rating: 5, text: 'Texte exact de l’avis' }
   reviews: [],
 };
 

@@ -83,13 +83,19 @@ export function stepsBlock(items, title = 'Comment se déroule le <em>projet</em
 </div></section>`;
 }
 
-// avis clients : n'apparaît que lorsque de vrais avis sont renseignés dans site.mjs
+// avis clients.
+// - SITE.reviews : avis écrits dans le HTML (lus par Google pour le SEO, et affichés si l'API ne répond pas).
+// - SITE.googleReviewsLive : js/site.js remplace ce contenu par les avis Google en direct (via /avis.php).
+// Sans l'un ni l'autre, rien ne s'affiche.
+const gridCls = (n) => (n === 2 || n === 4 ? 'g2' : 'g3');
 export function reviewsBlock() {
-  if (!SITE.reviews || !SITE.reviews.length) return '<!-- TODO — Avis clients : renseigner 3 vrais avis dans _src/site.mjs (reviews). Le bloc s’affiche automatiquement. -->';
-  return `<section class="alt"><div class="wrap">
+  const list = SITE.reviews || [];
+  if (!list.length && !SITE.googleReviewsLive) return '<!-- TODO — Avis clients : renseigner des avis dans _src/site.mjs (reviews) ou activer googleReviewsLive. -->';
+  const stars = (n) => `<span class="rv-stars" aria-label="${n} sur 5">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>`;
+  return `<section class="alt rv"${SITE.googleReviewsLive ? ' data-google-reviews' : ''}${list.length ? '' : ' hidden'}><div class="wrap">
   <div class="sec-head"><span class="eyebrow">Avis clients</span><h2>Ce qu'en disent mes <em>clients</em></h2></div>
-  <div class="grid g3">${SITE.reviews.map((r) => `<figure class="card reveal" style="margin:0"><blockquote style="margin:0">« ${esc(r.text)} »</blockquote><figcaption style="margin-top:16px"><b>${esc(r.name)}</b>, ${esc(r.company)}<br><span class="small">${esc(r.job)}${r.url ? ` · <a href="${r.url}" target="_blank" rel="noopener">voir le site</a>` : ''}</span></figcaption></figure>`).join('')}</div>
-  ${SITE.googleReviewsPageUrl ? `<p style="margin-top:24px"><a class="link" href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google ${ICON.arrow}</a></p>` : '<!-- TODO — lien « Voir mes avis Google » : renseigner googleReviewsPageUrl dans _src/site.mjs -->'}
+  <div class="grid ${gridCls(list.length)} rv-list">${list.map((r) => `<figure class="card reveal rv-card">${r.rating ? stars(r.rating) : ''}<blockquote>« ${esc(r.text)} »</blockquote><figcaption><b>${esc(r.name)}</b>${r.company ? `, ${esc(r.company)}` : ''}${r.job || r.url ? `<br><span class="small">${esc(r.job || '')}${r.job && r.url ? ' · ' : ''}${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">voir le site</a>` : ''}</span>` : ''}</figcaption></figure>`).join('')}</div>
+  <p class="rv-foot"${SITE.googleReviewsPageUrl ? ` data-url="${SITE.googleReviewsPageUrl}"` : ''}>${SITE.googleReviewsPageUrl ? `<a class="link" href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google ${ICON.arrow}</a>` : ''}</p>
 </div></section>`;
 }
 

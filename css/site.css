@@ -494,3 +494,11 @@ table.inclus td:last-child{white-space:nowrap}
 .quiz .btn{justify-self:start}
 .quiz-step[hidden]{display:none}
 .choice{display:grid}.choice span{height:100%;box-sizing:border-box}
+/* avis clients (écrits ou Google en direct) */
+.rv[hidden]{display:none}
+.rv-card{margin:0}
+.rv-card blockquote{margin:0;flex:1}
+.rv-stars{color:var(--gold);letter-spacing:2px;font-size:18px;line-height:1}
+.rv-foot{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.rv-foot:empty{display:none}
+.rv-score{font-weight:600;color:var(--ink)}
