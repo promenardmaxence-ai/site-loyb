@@ -502,3 +502,8 @@ table.inclus td:last-child{white-space:nowrap}
 .rv-foot{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
 .rv-foot:empty{display:none}
 .rv-score{font-weight:600;color:var(--ink)}
+/* avis : colonnes « mosaïque », chaque carte garde sa hauteur */
+.rv-list{display:block;columns:1;column-gap:clamp(18px,2.4vw,28px)}
+.rv-list .rv-card{break-inside:avoid;margin:0 0 clamp(18px,2.4vw,28px)}
+@media(min-width:680px){.rv-list{columns:2}}
+@media(min-width:1000px){.rv-list.g3{columns:3}}

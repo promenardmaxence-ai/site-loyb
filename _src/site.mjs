@@ -55,12 +55,16 @@ export const SITE = {
 
   // Avis écrits dans le HTML : vus par Google (SEO) et affichés si les avis en direct ne chargent pas.
   // Format : { name: 'Prénom', company: 'Entreprise', job: 'Métier', url: 'https://site-du-client.fr', rating: 5, text: 'Texte exact de l’avis' }
+  // Note globale affichée sous les avis (tous les avis Google, y compris ceux sans texte).
+  reviewsSummary: { rating: 5, count: 9 },
   // Avis Google recopiés mot pour mot (fiche Google Loyb).
   reviews: [
     { name: 'Ilona.B', job: 'Avis Google', rating: 5, text: 'Un site web au top et des vidéos de qualité !! Je recommande LOYB et Maxence pour sa créativité et son professionnalisme !' },
     { name: 'Celena.C', job: 'Avis Google', rating: 5, text: 'Je recommande fortement Loyb et Maxence pour son professionnalisme. De la création web jusqu’au SEO c’est top top.' },
     { name: 'Sarah.M', job: 'Avis Google', rating: 5, text: 'Bonjour je vous recommande ce patron il est à l’écoute de ces clients on peut lui demander tous ce qu il propose creation de site n\'hésiter pas à lui faire confiance' },
     { name: 'Karine.M', job: 'Avis Google', rating: 5, text: 'Je recommande LOYB pour sa rapidité d’exécution et la qualité de son référencement, qui est parfait !' },
+    { name: 'Annie.L', company: 'L’éclat de soi', job: 'Avis Google · institut à Montville', url: 'https://www.leclatdesoi.fr/', rating: 5, text: 'Merci encore pour vos prestations qui sont toujours de qualité.\nGrace à votre professionnalisme, grâce a vos vidéos de qualités, et du site internet, mon institut l’ éclat de soi à Montville fonctionne à merveille 🙏\nJe recommande fortement 🌸' },
+    { name: 'Clara.C', job: 'Avis Google', rating: 5, text: 'Nous sommes ravis d\'avoir fait appel à Loyb pour nous accompagner dans la création de notre entreprise !\n\nIl a réalisé notre site internet, créé notre identité visuelle et conçu différents supports de communication. Un travail de qualité, soigné et professionnel, avec une vraie capacité à comprendre nos attentes et à les retranscrire visuellement.\n\nNous avons particulièrement apprécié son écoute, sa créativité, sa disponibilité et son accompagnement tout au long du projet.\n\nNous recommandons vivement Loyb à tous ceux qui recherchent un professionnel sérieux, créatif et investi dans leurs projets !' },
   ],
 };
 
