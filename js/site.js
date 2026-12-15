@@ -53,6 +53,31 @@
   });
   d.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
 
+  /* formulaire de devis en étapes */
+  var quiz = d.querySelector('[data-quiz]');
+  if (quiz) {
+    var steps = quiz.querySelectorAll('.quiz-step'), bar = quiz.querySelector('.quiz-bar span'), cur = 0;
+    var show = function (i, focus) {
+      cur = i;
+      steps.forEach(function (st, k) { st.hidden = k !== i; });
+      if (bar) bar.style.width = ((i + 1) / steps.length * 100) + '%';
+      if (focus) { var f = steps[i].querySelector('input:checked, input:not([type=hidden])'); if (f) f.focus({ preventScroll: true }); }
+    };
+    quiz.classList.add('is-js');
+    show(0);
+    quiz.addEventListener('change', function (e) {
+      if (e.target.type !== 'radio' || cur >= steps.length - 1) return;
+      setTimeout(function () { show(cur + 1, true); }, 220);
+    });
+    quiz.querySelectorAll('.quiz-back').forEach(function (b) { b.addEventListener('click', function () { show(Math.max(0, cur - 1), true); }); });
+    var c = quiz.querySelector('#contact');
+    if (c) c.addEventListener('input', function () {
+      var v = c.value.trim(), ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || v.replace(/\D/g, '').length >= 9;
+      c.setCustomValidity(ok || !v ? '' : 'Indiquez un e-mail ou un numéro de téléphone valide.');
+    });
+    if (/[?&]erreur=1/.test(location.search)) { quiz.querySelector('.form-error').hidden = false; }
+  }
+
   /* apparitions au défilement */
   var els = d.querySelectorAll('.reveal');
   if (!els.length) return;

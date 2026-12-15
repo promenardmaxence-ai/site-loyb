@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=mxnoe6cc">
+<link rel="stylesheet" href="/css/site.css?v=mxojl5u4">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -89,25 +89,37 @@
       </div>
       <p class="small" style="margin-top:24px">J’interviens à Rouen, Elbeuf, Sotteville-lès-Rouen, Mont-Saint-Aignan, Le Havre, et à distance partout en France.</p>
     </div>
-    <form class="form reveal" id="devis" action="/contact.php" method="post">
+    <form class="form quiz reveal" id="devis" action="/contact.php" method="post" data-quiz>
       <p class="form-error" hidden>L’envoi n’a pas abouti. Réessayez ou appelez-moi au <a href="tel:+33603418915">06 03 41 89 15</a>.</p>
       <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
-      <h2 style="font-size:clamp(30px,3vw,40px)">Demander un devis gratuit</h2>
-      <div class="two">
-        <div class="field"><label for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="name" required></div>
-        <div class="field"><label for="entreprise">Entreprise</label><input type="text" id="entreprise" name="entreprise" autocomplete="organization"></div>
-      </div>
-      <div class="two">
-        <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required></div>
-        <div class="field"><label for="tel">Téléphone</label><input type="tel" id="tel" name="tel" autocomplete="tel"></div>
-      </div>
-      <div class="field"><label for="sujet">Votre besoin</label>
-        <select id="sujet" name="sujet"><option>Création de site internet</option><option>Boutique en ligne</option><option>Refonte de site</option><option>Artisans & commerçants</option><option>Référencement naturel</option><option>Community manager</option><option>Formation</option><option>Autre</option></select></div>
-      <div class="field"><label for="message">Votre projet</label><textarea id="message" name="message" required placeholder="Votre activité, ce que vous cherchez à obtenir, votre échéance…"></textarea></div>
-      <button class="btn btn-primary" type="submit" style="justify-self:start">Envoyer la demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <p class="small">Réponse sous 24 heures ouvrées. Vos données servent uniquement à vous répondre : voir la <a href="/politique-confidentialite.html" style="color:var(--blue)">politique de confidentialité</a>.</p>
+      <div class="quiz-top"><h2>Votre devis gratuit en 1 minute</h2><div class="quiz-bar" aria-hidden="true"><span></span></div></div>
+      <fieldset class="quiz-step"><p class="quiz-count">Étape 1 sur 5</p><legend>De quoi avez-vous besoin ?</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="besoin" value="Un site vitrine" required><span>Un site vitrine</span></label><label class="choice"><input type="radio" name="besoin" value="Une boutique en ligne"><span>Une boutique en ligne</span></label><label class="choice"><input type="radio" name="besoin" value="Refaire mon site actuel"><span>Refaire mon site actuel</span></label><label class="choice"><input type="radio" name="besoin" value="Être mieux trouvé sur Google"><span>Être mieux trouvé sur Google</span></label><label class="choice"><input type="radio" name="besoin" value="Gérer mes réseaux sociaux"><span>Gérer mes réseaux sociaux</span></label><label class="choice"><input type="radio" name="besoin" value="Une formation"><span>Une formation</span></label><label class="choice"><input type="radio" name="besoin" value="Autre chose"><span>Autre chose</span></label></div>
+        
+      </fieldset>
+      <fieldset class="quiz-step"><p class="quiz-count">Étape 2 sur 5</p><legend>Quelle est votre activité ?</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="activite" value="Artisan ou commerçant" required><span>Artisan ou commerçant</span></label><label class="choice"><input type="radio" name="activite" value="Bâtiment (BTP)"><span>Bâtiment (BTP)</span></label><label class="choice"><input type="radio" name="activite" value="Restaurant, bar"><span>Restaurant, bar</span></label><label class="choice"><input type="radio" name="activite" value="Coiffure, beauté"><span>Coiffure, beauté</span></label><label class="choice"><input type="radio" name="activite" value="Thérapeute, bien-être"><span>Thérapeute, bien-être</span></label><label class="choice"><input type="radio" name="activite" value="Créateur, artisan d’art"><span>Créateur, artisan d’art</span></label><label class="choice"><input type="radio" name="activite" value="Profession libérale, services"><span>Profession libérale, services</span></label><label class="choice"><input type="radio" name="activite" value="Autre"><span>Autre</span></label></div>
+        <button type="button" class="quiz-back">← Retour</button>
+      </fieldset>
+      <fieldset class="quiz-step"><p class="quiz-count">Étape 3 sur 5</p><legend>Quand aimeriez-vous démarrer ?</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="delai" value="Dès que possible" required><span>Dès que possible</span></label><label class="choice"><input type="radio" name="delai" value="Dans 1 à 3 mois"><span>Dans 1 à 3 mois</span></label><label class="choice"><input type="radio" name="delai" value="Dans plus de 3 mois"><span>Dans plus de 3 mois</span></label><label class="choice"><input type="radio" name="delai" value="Je me renseigne"><span>Je me renseigne</span></label></div>
+        <button type="button" class="quiz-back">← Retour</button>
+      </fieldset>
+      <fieldset class="quiz-step"><p class="quiz-count">Étape 4 sur 5</p><legend>Quel budget envisagez-vous ?</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="budget" value="Moins de 800 €" required><span>Moins de 800 €</span></label><label class="choice"><input type="radio" name="budget" value="800 à 1 500 €"><span>800 à 1 500 €</span></label><label class="choice"><input type="radio" name="budget" value="1 500 à 3 000 €"><span>1 500 à 3 000 €</span></label><label class="choice"><input type="radio" name="budget" value="Plus de 3 000 €"><span>Plus de 3 000 €</span></label><label class="choice"><input type="radio" name="budget" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label></div>
+        <button type="button" class="quiz-back">← Retour</button>
+      </fieldset>
+      <fieldset class="quiz-step"><p class="quiz-count">Étape 5 sur 5</p><legend>Où puis-je vous répondre ?</legend>
+        <div class="two">
+          <div class="field"><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" required></div>
+          <div class="field"><label for="contact">E-mail ou téléphone</label><input type="text" id="contact" name="contact" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="message">Un mot sur votre projet <span class="small">(facultatif)</span></label><textarea id="message" name="message" rows="3"></textarea></div>
+        <button class="btn btn-primary" type="submit">Recevoir mon devis gratuit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="quiz-back">← Retour</button>
+        <p class="small">Réponse sous 24 heures ouvrées. Vos données servent uniquement à vous répondre : voir la <a href="/politique-confidentialite.html" style="color:var(--blue)">politique de confidentialité</a>.</p>
+      </fieldset>
     </form>
-    <script>if(/[?&]erreur=1/.test(location.search))document.querySelector('.form-error').hidden=false</script>
   </div>
 </section>
 
@@ -148,6 +160,6 @@
   <a class="btn call" href="tel:+33603418915"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg> Appeler</a>
   <a class="btn btn-primary" href="/contact.html">Devis gratuit</a>
 </div>
-<script src="/js/site.js?v=mxnoe6cc" defer></script>
+<script src="/js/site.js?v=mxojl5u4" defer></script>
 </body>
 </html>

@@ -2,6 +2,34 @@ import { SITE } from '../site.mjs';
 import { ICON, VITRINE, SEO, pic, SERVICES, todo } from '../layout.mjs';
 
 const a = SITE.address;
+// Formulaire en étapes : questions à choix, contact demandé à la fin
+const QUIZ = [
+  ['besoin', 'De quoi avez-vous besoin ?', ['Un site vitrine', 'Une boutique en ligne', 'Refaire mon site actuel', 'Être mieux trouvé sur Google', 'Gérer mes réseaux sociaux', 'Une formation', 'Autre chose']],
+  ['activite', 'Quelle est votre activité ?', ['Artisan ou commerçant', 'Bâtiment (BTP)', 'Restaurant, bar', 'Coiffure, beauté', 'Thérapeute, bien-être', 'Créateur, artisan d’art', 'Profession libérale, services', 'Autre']],
+  ['delai', 'Quand aimeriez-vous démarrer ?', ['Dès que possible', 'Dans 1 à 3 mois', 'Dans plus de 3 mois', 'Je me renseigne']],
+  ['budget', 'Quel budget envisagez-vous ?', ['Moins de 800 €', '800 à 1 500 €', '1 500 à 3 000 €', 'Plus de 3 000 €', 'Je ne sais pas encore']],
+];
+const TOTAL = QUIZ.length + 1;
+const stepHead = (i) => `<p class="quiz-count">Étape ${i} sur ${TOTAL}</p>`;
+const quizForm = () => `<form class="form quiz reveal" id="devis" action="/contact.php" method="post" data-quiz>
+      <p class="form-error" hidden>L’envoi n’a pas abouti. Réessayez ou appelez-moi au <a href="tel:${SITE.phoneIntl}">${SITE.phone}</a>.</p>
+      <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+      <div class="quiz-top"><h2>Votre devis gratuit en 1 minute</h2><div class="quiz-bar" aria-hidden="true"><span></span></div></div>
+${QUIZ.map(([name, q, opts], i) => `      <fieldset class="quiz-step">${stepHead(i + 1)}<legend>${q}</legend>
+        <div class="choices">${opts.map((o, j) => `<label class="choice"><input type="radio" name="${name}" value="${o}"${j === 0 ? ' required' : ''}><span>${o}</span></label>`).join('')}</div>
+        ${i ? '<button type="button" class="quiz-back">← Retour</button>' : ''}
+      </fieldset>`).join('\n')}
+      <fieldset class="quiz-step">${stepHead(TOTAL)}<legend>Où puis-je vous répondre ?</legend>
+        <div class="two">
+          <div class="field"><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" required></div>
+          <div class="field"><label for="contact">E-mail ou téléphone</label><input type="text" id="contact" name="contact" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="message">Un mot sur votre projet <span class="small">(facultatif)</span></label><textarea id="message" name="message" rows="3"></textarea></div>
+        <button class="btn btn-primary" type="submit">Recevoir mon devis gratuit ${ICON.arrow}</button>
+        <button type="button" class="quiz-back">← Retour</button>
+        <p class="small">Réponse sous 24 heures ouvrées. Vos données servent uniquement à vous répondre : voir la <a href="/politique-confidentialite.html" style="color:var(--blue)">politique de confidentialité</a>.</p>
+      </fieldset>
+    </form>`;
 const mail = `<a href="mailto:${SITE.email}">${SITE.email}</a>`;
 
 export default [
@@ -65,25 +93,7 @@ export default [
       </div>
       <p class="small" style="margin-top:24px">J’interviens à Rouen, Elbeuf, Sotteville-lès-Rouen, Mont-Saint-Aignan, Le Havre, et à distance partout en France.</p>
     </div>
-    <form class="form reveal" id="devis" action="/contact.php" method="post">
-      <p class="form-error" hidden>L’envoi n’a pas abouti. Réessayez ou appelez-moi au <a href="tel:${SITE.phoneIntl}">${SITE.phone}</a>.</p>
-      <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
-      <h2 style="font-size:clamp(30px,3vw,40px)">Demander un devis gratuit</h2>
-      <div class="two">
-        <div class="field"><label for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="name" required></div>
-        <div class="field"><label for="entreprise">Entreprise</label><input type="text" id="entreprise" name="entreprise" autocomplete="organization"></div>
-      </div>
-      <div class="two">
-        <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required></div>
-        <div class="field"><label for="tel">Téléphone</label><input type="tel" id="tel" name="tel" autocomplete="tel"></div>
-      </div>
-      <div class="field"><label for="sujet">Votre besoin</label>
-        <select id="sujet" name="sujet">${SERVICES.map((s) => `<option>${s.label}</option>`).join('')}<option>Formation</option><option>Autre</option></select></div>
-      <div class="field"><label for="message">Votre projet</label><textarea id="message" name="message" required placeholder="Votre activité, ce que vous cherchez à obtenir, votre échéance…"></textarea></div>
-      <button class="btn btn-primary" type="submit" style="justify-self:start">Envoyer la demande ${ICON.arrow}</button>
-      <p class="small">Réponse sous 24 heures ouvrées. Vos données servent uniquement à vous répondre : voir la <a href="/politique-confidentialite.html" style="color:var(--blue)">politique de confidentialité</a>.</p>
-    </form>
-    <script>if(/[?&]erreur=1/.test(location.search))document.querySelector('.form-error').hidden=false</script>
+    ${quizForm()}
   </div>
 </section>`,
   faq: [

@@ -471,3 +471,26 @@ table.inclus td:last-child{white-space:nowrap}
 .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-error{padding:12px 16px;border-radius:10px;background:#fdecec;color:#9b1c1c;font-size:15px}
 .form-error a{color:inherit;font-weight:600}
+/* formulaire de devis en étapes */
+.quiz fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:16px}
+.quiz legend{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.15;padding:0;margin-bottom:4px}
+.quiz-top h2{font-size:clamp(28px,3vw,38px)}
+.quiz-bar{display:none;height:4px;border-radius:4px;background:var(--blue-tint);margin-top:14px;overflow:hidden}
+.quiz-bar span{display:block;height:100%;width:0;background:var(--blue);transition:width .35s var(--ease)}
+.quiz.is-js .quiz-bar{display:block}
+.quiz-count{display:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.quiz.is-js .quiz-count{display:block}
+.choices{display:grid;gap:10px}
+@media(min-width:560px){.choices{grid-template-columns:1fr 1fr}}
+.choice{position:relative;cursor:pointer}
+.choice input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.choice span{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--white);font-weight:500;transition:border-color .2s,background .2s,transform .2s}
+.choice:hover span{border-color:var(--blue);transform:translateY(-1px)}
+.choice input:checked+span{border-color:var(--blue);background:var(--blue-tint);color:var(--blue-d)}
+.choice input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.quiz-back{justify-self:start;background:none;border:0;padding:4px 0;font:inherit;font-size:15px;color:var(--muted,#5b6275);cursor:pointer}
+.quiz-back:hover{color:var(--blue)}
+.quiz:not(.is-js) .quiz-back{display:none}
+.quiz .btn{justify-self:start}
+.quiz-step[hidden]{display:none}
+.choice{display:grid}.choice span{height:100%;box-sizing:border-box}
