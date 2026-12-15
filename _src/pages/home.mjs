@@ -102,7 +102,7 @@ export default [{
       <div class="sec-head" style="margin:0">
         <span class="eyebrow">Zones d'intervention</span>
         <h2>À Rouen, et partout où sont vos <em>clients</em></h2>
-        <p class="lede">Basé ${SITE.address.street} à Rouen, je me déplace dans toute la métropole et en Seine-Maritime pour lancer les projets, puis nous avançons à distance.</p>
+        <p class="lede">Basé à Rouen, je me déplace dans toute la métropole et en Seine-Maritime pour lancer les projets, puis nous avançons à distance.</p>
       </div>
       <div>
         <h3 class="foot-h" style="margin-bottom:14px">Villes</h3>

@@ -266,7 +266,7 @@ function footer() {
         <a href="/" aria-label="Loyb — accueil"><img src="/img/logo-loyb.png" alt="Loyb" width="99" height="28" loading="lazy"></a>
         <p>Création de sites internet, référencement naturel, community management et formation, à Rouen et en Normandie.</p>
         <address>
-          ${a.street}<br>${a.postalCode} ${a.city}<br>
+          ${a.city}, Normandie<br>
           <a href="tel:${SITE.phoneIntl}">${SITE.phone}</a><br>
           <a href="mailto:${SITE.email}">${SITE.email}</a>
         </address>
@@ -388,7 +388,7 @@ export function businessSchema() {
     telephone: SITE.phoneIntl,
     email: SITE.email,
     founder: { '@type': 'Person', name: SITE.owner },
-    address: { '@type': 'PostalAddress', streetAddress: a.street, postalCode: a.postalCode, addressLocality: a.city, addressRegion: a.region, addressCountry: a.country },
+    address: { '@type': 'PostalAddress', postalCode: a.postalCode, addressLocality: a.city, addressRegion: a.region, addressCountry: a.country },
     geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
     areaServed: SITE.areaServed.map((c) => ({ '@type': 'City', name: c })),
     priceRange: `À partir de ${SITE.prices.vitrine} €`,
@@ -401,7 +401,7 @@ export function businessSchema() {
 }
 
 export function serviceSchema(name, path, description, extra = {}) {
-  return { '@context': 'https://schema.org', '@type': 'Service', name, serviceType: name, description, url: SITE.url + path, provider: { '@type': 'ProfessionalService', '@id': SITE.url + '/#loyb', name: 'Loyb', telephone: SITE.phoneIntl, address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, postalCode: SITE.address.postalCode, addressLocality: SITE.address.city, addressCountry: 'FR' } }, ...extra };
+  return { '@context': 'https://schema.org', '@type': 'Service', name, serviceType: name, description, url: SITE.url + path, provider: { '@type': 'ProfessionalService', '@id': SITE.url + '/#loyb', name: 'Loyb', telephone: SITE.phoneIntl, address: { '@type': 'PostalAddress', postalCode: SITE.address.postalCode, addressLocality: SITE.address.city, addressCountry: 'FR' } }, ...extra };
 }
 
 export function articleSchema(pg, { published, modified, image }) {

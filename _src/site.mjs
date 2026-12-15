@@ -17,6 +17,7 @@ export const SITE = {
   phoneIntl: '+33603418915',
 
   address: {
+    // adresse précise : affichée UNIQUEMENT dans les mentions légales (obligation légale)
     street: '17 passage Luciline',
     postalCode: '76000',
     city: 'Rouen',

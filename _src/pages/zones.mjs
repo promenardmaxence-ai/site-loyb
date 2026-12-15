@@ -41,7 +41,7 @@ function zoneMap() {
 }
 
 const CITY_INFO = [
-  ['Rouen', '/creation-site-internet-rouen.html', 'Bureau au 17 passage Luciline, rendez-vous dans tout le centre et sur les deux rives.'],
+  ['Rouen', '/creation-site-internet-rouen.html', 'Basé à Rouen, rendez-vous dans tout le centre et sur les deux rives.'],
   ['Mont-Saint-Aignan', '/creation-site-internet-mont-saint-aignan.html', 'Juste au nord de Rouen : professions libérales, cabinets, campus.'],
   ['Bois-Guillaume', '/creation-site-internet-bois-guillaume.html', 'Sur le plateau nord, à environ 10 à 15 minutes : commerces et praticiens.'],
   ['Darnétal', '/creation-site-internet-darnetal.html', 'À l’est, dans la vallée du Robec : artisans et commerces de centre-ville.'],
@@ -223,7 +223,7 @@ export default [
   hero: {
     eyebrow: 'Zones d’intervention',
     h1: 'Création de site internet à Rouen et <em>alentours</em>',
-    lede: 'Basé au 17 passage Luciline à Rouen, je me déplace dans toute la métropole pour le premier rendez-vous, puis nous avançons à distance. Plus loin, au Havre ou à Caen, le projet se mène en visio avec un rendez-vous sur place.',
+    lede: 'Basé à Rouen, je me déplace dans toute la métropole pour le premier rendez-vous, puis nous avançons à distance. Plus loin, au Havre ou à Caen, le projet se mène en visio avec un rendez-vous sur place.',
   },
   schema: [serviceSchema('Création de site internet à Rouen et alentours', '/zones-intervention.html', 'Création de sites internet et référencement local à Rouen, dans la métropole et en Normandie.', { areaServed: SITE.areaServed.map((name) => ({ '@type': 'City', name })), offers: offer })],
   body: `

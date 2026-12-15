@@ -76,7 +76,7 @@ export default [
   description: `Contactez Loyb à Rouen pour votre site internet ou votre référencement : ${SITE.phone}, devis gratuit sous 24 h, premier échange sans engagement.`,
   crumbs: [['Contact']],
   hero: { eyebrow: 'Contact', h1: 'Parlons de votre <em>projet</em>', lede: 'Un échange de vingt minutes suffit pour savoir si le projet tient debout, ce qu’il coûte et combien de temps il demande. C’est gratuit et sans engagement.', ctas: false },
-  schema: [{ '@context': 'https://schema.org', '@type': 'ContactPage', url: SITE.url + '/contact.html', mainEntity: { '@type': 'ProfessionalService', '@id': SITE.url + '/#loyb', name: 'Loyb', telephone: SITE.phoneIntl, email: SITE.email, address: { '@type': 'PostalAddress', streetAddress: a.street, postalCode: a.postalCode, addressLocality: a.city, addressCountry: 'FR' } } }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'ContactPage', url: SITE.url + '/contact.html', mainEntity: { '@type': 'ProfessionalService', '@id': SITE.url + '/#loyb', name: 'Loyb', telephone: SITE.phoneIntl, email: SITE.email, address: { '@type': 'PostalAddress', postalCode: a.postalCode, addressLocality: a.city, addressCountry: 'FR' } } }],
   body: `
 <section>
   <div class="wrap contact-grid">
@@ -84,7 +84,7 @@ export default [
       <div class="contact-list">
         <a href="tel:${SITE.phoneIntl}"><small>Téléphone</small><b>${SITE.phone}</b><span class="small">Du lundi au vendredi</span></a>
         <a href="mailto:${SITE.email}"><small>E-mail</small><b style="font-size:clamp(20px,2.4vw,28px);word-break:break-all">${SITE.email}</b><span class="small">Réponse sous 24 heures ouvrées</span></a>
-        <div><small>Adresse</small><b>${a.street}</b><span class="small">${a.postalCode} ${a.city}, Seine-Maritime</span></div>
+        <div><small>Basé à</small><b>${a.city}</b><span class="small">Seine-Maritime, Normandie</span></div>
       </div>
       <p class="small" style="margin-top:24px">J’interviens à Rouen, Elbeuf, Sotteville-lès-Rouen, Mont-Saint-Aignan, Le Havre, et à distance partout en France.</p>
     </div>
@@ -95,7 +95,7 @@ export default [
     ['Quel est votre délai de réalisation ?', 'Un site vitrine est livré en 2 à 4 semaines à partir du moment où les textes et les photos sont disponibles. Une boutique en ligne demande en général 6 à 10 semaines.'],
     ['Quels sont vos tarifs ?', `Un site vitrine démarre à ${VITRINE}, design sur mesure et fondations du référencement comprises. Le référencement naturel démarre à ${SEO}/mois avec un engagement de 3 mois. Le devis détaillé est gratuit.`],
     ['Proposez-vous un suivi après la mise en ligne ?', 'Oui. Chaque projet inclut 30 jours de garantie, puis une maintenance ou un suivi SEO si vous le souhaitez, sans obligation.'],
-    ['Intervenez-vous uniquement à Rouen ?', `Je suis basé au ${a.street} à Rouen et j’interviens dans toute la Seine-Maritime et la Normandie, et à distance au-delà.`],
+    ['Intervenez-vous uniquement à Rouen ?', `Je suis basé à Rouen et j’interviens dans toute la Seine-Maritime et la Normandie, et à distance au-delà.`],
   ],
   faqTitle: 'Ce qu’on me demande le plus <em>souvent</em>',
   cta: false,
@@ -154,7 +154,7 @@ export default [
 <p>Chez Loyb, nous attachons une grande importance à la protection de vos données personnelles. Cette politique vous informe, en toute transparence, sur la manière dont vos informations sont collectées, utilisées et protégées lors de votre visite sur loyb.fr.</p>
 <h2>1. Responsable du traitement</h2>
 <p>Le responsable du traitement est ${SITE.owner}, éditeur et directeur de la publication du site loyb.fr.</p>
-<ul><li>Adresse : ${a.street}, ${a.postalCode} ${a.city}, France</li><li>Contact : ${mail}</li><li>Téléphone : ${SITE.phone}</li></ul>
+<ul><li>Ville : ${a.city}, France</li><li>Contact : ${mail}</li><li>Téléphone : ${SITE.phone}</li></ul>
 <p>L’entreprise est gérée par Céléna Chevet (SIREN 983 900 788).</p>
 <h2>2. Données collectées</h2>
 <ul><li>Via le formulaire de contact : nom, entreprise, e-mail, téléphone, message.</li><li>Via la navigation : adresse IP, type de navigateur, pages consultées, durée de la visite (mesure d’audience via Google Analytics).</li></ul>
