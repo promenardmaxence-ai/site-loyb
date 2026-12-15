@@ -40,7 +40,7 @@ export default [
     lede: 'Loyb, c’est une seule personne : Maxence Ménard. Vous parlez à celui qui conçoit, qui code et qui référence votre site.',
     meta: '<span><b>5 ans</b> d’expérience</span><span><b>+40</b> projets livrés</span><span><b>2022</b> création du studio</span><span><b>Rouen</b>, Seine-Maritime</span>',
   },
-  schema: [{ '@context': 'https://schema.org', '@type': 'AboutPage', url: SITE.url + '/a-propos.html', mainEntity: { '@type': 'Person', name: SITE.owner, jobTitle: 'Créateur de sites internet et référenceur', worksFor: { '@type': 'Organization', '@id': SITE.url + '/#loyb', name: 'Loyb' }, image: SITE.url + '/img/w/maxence-900.webp', address: { '@type': 'PostalAddress', addressLocality: a.city, addressCountry: 'FR' } } }],
+  schema: [{ '@context': 'https://schema.org', '@type': 'AboutPage', url: SITE.url + '/a-propos.html', mainEntity: { '@type': 'Person', '@id': SITE.url + '/#maxence', name: SITE.owner, jobTitle: 'Créateur de sites internet et référenceur', worksFor: { '@type': 'Organization', '@id': SITE.url + '/#loyb', name: 'Loyb' }, image: SITE.url + '/img/w/maxence-900.webp', address: { '@type': 'PostalAddress', addressLocality: a.city, addressCountry: 'FR' } } }],
   body: `
 <section>
   <div class="wrap split">

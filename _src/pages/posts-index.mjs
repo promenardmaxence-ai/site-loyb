@@ -1,6 +1,24 @@
 // Liste des articles du blog (utilisée par l'accueil, le blog et le sitemap)
 export const POSTS = [
   {
+    href: '/prix-referencement-naturel-rouen.html',
+    title: 'Prix du référencement naturel à Rouen : ce que vous payez vraiment',
+    excerpt: "Audit, prestation à la tâche ou accompagnement mensuel : ce que doit contenir un prix honnête, pourquoi 3 mois minimum, et les offres à fuir.",
+    date: '2026-12-15', dateLabel: '15 décembre 2026', read: '7 min', cat: 'Référencement',
+  },
+  {
+    href: '/creer-site-internet-entreprise-etapes.html',
+    title: 'Créer le site internet de son entreprise : les 7 étapes',
+    excerpt: "Objectif, nom de domaine, pages, textes et photos, maquette, mise en ligne, Google : la méthode dans l'ordre, et ce que vous devez préparer.",
+    date: '2026-12-15', dateLabel: '15 décembre 2026', read: '7 min', cat: 'Création de site',
+  },
+  {
+    href: '/site-internet-ou-page-facebook.html',
+    title: 'Site internet ou page Facebook : que choisir ?',
+    excerpt: "Une page Facebook ou Instagram suffit-elle pour trouver de nouveaux clients ? Ce que les réseaux font bien, leurs limites, et comment les combiner avec un site.",
+    date: '2026-12-15', dateLabel: '15 décembre 2026', read: '6 min', cat: 'Création de site',
+  },
+  {
     href: '/agence-web-ou-freelance-rouen.html',
     title: 'Agence web ou freelance à Rouen : comment choisir ?',
     excerpt: "Agences, indépendants, plateformes : les critères qui comptent vraiment, les questions à poser avant de signer et les signaux d'alerte.",

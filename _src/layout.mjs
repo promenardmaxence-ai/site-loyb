@@ -2,6 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { SITE, fmtPrice } from './site.mjs';
+import { POSTS } from './pages/posts-index.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..');
 const SIZES = JSON.parse(fs.readFileSync(path.join(ROOT, '_src/image-sizes.json'), 'utf8'));
@@ -208,6 +209,40 @@ export function faqBlock(faq, title = 'Questions fréquentes') {
 const faqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
 
 // liens vers d'autres pages
+// ------------------------------------------------------------------ articles conseillés (maillage vers le blog)
+const READS = {
+  '/creation-site-internet-rouen.html': ['/creer-site-internet-entreprise-etapes.html', '/article-prix-site-web-rouen.html', '/agence-web-ou-freelance-rouen.html'],
+  '/creation-site-e-commerce-rouen.html': ['/site-vitrine-ou-boutique-en-ligne-rouen.html', '/creer-site-internet-entreprise-etapes.html', '/site-internet-ou-page-facebook.html'],
+  '/referencement-naturel-rouen.html': ['/prix-referencement-naturel-rouen.html', '/referencement-intelligence-artificielle-chatgpt.html', '/erreurs-petit-site-introuvable-google.html'],
+  '/refonte-site-internet-rouen.html': ['/erreurs-petit-site-introuvable-google.html', '/delai-apparaitre-google-nouveau-site.html', '/prix-referencement-naturel-rouen.html'],
+  '/site-internet-artisan-commercant-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/site-internet-ou-page-facebook.html', '/site-vitrine-ou-boutique-en-ligne-rouen.html'],
+  '/community-manager-rouen.html': ['/site-internet-ou-page-facebook.html', '/fiche-google-business-profile-commercants-rouen.html', '/referencement-intelligence-artificielle-chatgpt.html'],
+  '/formateur-creation-site-web-rouen.html': ['/creer-site-internet-entreprise-etapes.html', '/erreurs-petit-site-introuvable-google.html', '/referencement-intelligence-artificielle-chatgpt.html'],
+  '/creation-boutique-en-ligne-createur-artisan.html': ['/site-vitrine-ou-boutique-en-ligne-rouen.html', '/site-internet-ou-page-facebook.html', '/referencement-intelligence-artificielle-chatgpt.html'],
+  '/site-internet-entreprise-batiment-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/article-prix-site-web-rouen.html', '/prix-referencement-naturel-rouen.html'],
+  '/site-internet-restaurant-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/site-internet-ou-page-facebook.html', '/article-prix-site-web-rouen.html'],
+  '/site-internet-coiffeur-institut-beaute-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/site-internet-ou-page-facebook.html', '/creer-site-internet-entreprise-etapes.html'],
+  '/site-internet-therapeute-praticien-rouen.html': ['/delai-apparaitre-google-nouveau-site.html', '/creer-site-internet-entreprise-etapes.html', '/erreurs-petit-site-introuvable-google.html'],
+  '/site-internet-par-metier.html': ['/creer-site-internet-entreprise-etapes.html', '/site-internet-ou-page-facebook.html', '/article-prix-site-web-rouen.html'],
+  '/zones-intervention.html': ['/agence-web-ou-freelance-rouen.html', '/article-prix-site-web-rouen.html', '/fiche-google-business-profile-commercants-rouen.html'],
+};
+const CITY_READS = ['/agence-web-ou-freelance-rouen.html', '/article-prix-site-web-rouen.html', '/creer-site-internet-entreprise-etapes.html'];
+export function readsBlock(path) {
+  const list = READS[path] || (/^\/creation-site-internet-(?!rouen)/.test(path) ? CITY_READS : null);
+  if (!list) return '';
+  const posts = list.map((h) => POSTS.find((p) => p.href === h)).filter(Boolean);
+  return `<section class="tight"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Le blog</span><h2>À lire avant de vous <em>lancer</em></h2></div>
+  <div class="related">${posts.map((p) => `<a href="${p.href}" class="reveal"><small>${p.cat} · ${p.read}</small><b>${p.title}</b><span>Lire l’article →</span></a>`).join('')}</div>
+</div></section>`;
+}
+
+// ------------------------------------------------------------------ l'auteur (E-E-A-T)
+export const PERSON_ID = SITE.url + '/#maxence';
+export function personSchema() {
+  return { '@type': 'Person', '@id': PERSON_ID, name: SITE.owner, jobTitle: 'Créateur de sites internet et référenceur', url: SITE.url + '/a-propos.html', image: SITE.url + '/img/w/maxence-900.webp', worksFor: { '@id': SITE.url + '/#loyb' }, knowsAbout: ['Création de sites internet', 'Référencement naturel', 'SEO local', 'Community management', 'E-commerce'], address: { '@type': 'PostalAddress', addressLocality: SITE.address.city, addressRegion: SITE.address.region, addressCountry: 'FR' } };
+}
+
 export function seeAlso(items, title = 'À voir aussi') {
   if (!items || !items.length) return '';
   return `<section class="tight"><div class="wrap">
@@ -324,7 +359,7 @@ export function renderPage(pg) {
   if (pg.description.length > 155) console.warn(`⚠ description > 155 (${pg.description.length}) : ${pg.path}`);
 
   const hero = pg.heroHtml || (pg.hero === false ? '' : pageHero({ crumbs, ...pg.hero }));
-  const body = [hero, pg.body || '', pg.steps ? stepsBlock(pg.steps, pg.stepsTitle) : '', pg.related ? relatedProject(pg.related) : '', pg.reviews ? reviewsBlock() : '', faqBlock(pg.faq, pg.faqTitle), seeAlso(pg.seeAlso), pg.cta === false ? '' : ctaBand(pg.cta || {})].join('\n');
+  const body = [hero, pg.body || '', pg.steps ? stepsBlock(pg.steps, pg.stepsTitle) : '', pg.related ? relatedProject(pg.related) : '', pg.reviews ? reviewsBlock() : '', faqBlock(pg.faq, pg.faqTitle), readsBlock(pg.path), seeAlso(pg.seeAlso), pg.cta === false ? '' : ctaBand(pg.cta || {})].join('\n');
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -387,7 +422,9 @@ export function businessSchema() {
     image: SITE.url + '/img/og/index.jpg',
     telephone: SITE.phoneIntl,
     email: SITE.email,
-    founder: { '@type': 'Person', name: SITE.owner },
+    founder: personSchema(),
+    knowsAbout: ['Création de site internet', 'Site vitrine', 'Boutique en ligne', 'Refonte de site internet', 'Référencement naturel', 'Référencement local', 'Community management', 'Formation au web'],
+    contactPoint: { '@type': 'ContactPoint', telephone: SITE.phoneIntl, email: SITE.email, contactType: 'customer service', areaServed: 'FR', availableLanguage: 'French' },
     address: { '@type': 'PostalAddress', postalCode: a.postalCode, addressLocality: a.city, addressRegion: a.region, addressCountry: a.country },
     geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
     areaServed: SITE.areaServed.map((c) => ({ '@type': 'City', name: c })),
@@ -405,5 +442,5 @@ export function serviceSchema(name, path, description, extra = {}) {
 }
 
 export function articleSchema(pg, { published, modified, image }) {
-  return { '@context': 'https://schema.org', '@type': 'Article', headline: strip(pg.hero.h1), description: pg.description, datePublished: published, dateModified: modified || published, inLanguage: 'fr-FR', mainEntityOfPage: SITE.url + pg.path, image: image || `${SITE.url}/img/og/${pg.path.replace(/^\//, '').replace(/\.html$/, '')}.jpg`, author: { '@type': 'Person', name: SITE.owner, url: SITE.url + '/a-propos.html' }, publisher: { '@type': 'Organization', name: 'Loyb', logo: { '@type': 'ImageObject', url: SITE.url + '/img/logo-loyb.png' } } };
+  return { '@context': 'https://schema.org', '@type': 'Article', headline: strip(pg.hero.h1), description: pg.description, datePublished: published, dateModified: modified || published, inLanguage: 'fr-FR', mainEntityOfPage: SITE.url + pg.path, image: image || `${SITE.url}/img/og/${pg.path.replace(/^\//, '').replace(/\.html$/, '')}.jpg`, author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.owner, url: SITE.url + '/a-propos.html' }, publisher: { '@type': 'Organization', '@id': SITE.url + '/#loyb', name: 'Loyb', logo: { '@type': 'ImageObject', url: SITE.url + '/img/logo-loyb.png' } } };
 }

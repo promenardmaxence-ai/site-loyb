@@ -471,4 +471,172 @@ article({
     ['/fiche-google-business-profile-commercants-rouen.html', 'Guide de la fiche Google Business Profile', 'Article'],
   ],
 }),
+// =====================================================================  prix du référencement
+article({
+  path: '/prix-referencement-naturel-rouen.html',
+  title: 'Prix du référencement naturel à Rouen | Loyb',
+  description: 'Prix du référencement naturel à Rouen : ce que comprend un accompagnement dès 300 €/mois, pourquoi 3 mois minimum, et les offres à fuir.',
+  cat: 'Référencement', h1: 'Prix du référencement naturel à Rouen : ce que vous <em>payez</em> vraiment',
+  lede: 'Le référencement naturel a la réputation d’être flou : on paie chaque mois sans toujours savoir pour quoi. Voici comment se construit un prix honnête, ce qu’il doit contenir, et comment repérer les offres qui ne vous rapporteront rien.',
+  date: '2026-12-15', dateLabel: '15 décembre 2026', read: '7 min',
+  tocItems: [['formules', 'Les trois façons de payer le SEO'], ['contenu', 'Ce que comprend un accompagnement'], ['duree', 'Pourquoi un engagement de 3 mois'], ['fuir', 'Les offres à fuir'], ['pub', 'Référencement ou publicité Google ?'], ['rentable', 'Comment savoir si c’est rentable']],
+  body: `
+<p>Quand un chef d'entreprise me demande combien coûte le référencement, il veut surtout savoir une chose : est-ce que l'argent dépensé reviendra sous forme de clients ? Pour y répondre, il faut d'abord comprendre ce que l'on achète. Le référencement naturel (on dit aussi SEO) regroupe tout le travail qui permet à votre site de monter dans les résultats gratuits de Google, ceux qui ne sont pas marqués « Sponsorisé ».</p>
+
+<h2 id="formules">Les trois façons de payer le SEO</h2>
+<h3>L'audit ponctuel</h3>
+<p>Un état des lieux de votre site : ce qui bloque, ce qui manque, ce que font les concurrents mieux placés. Utile pour savoir où vous en êtes, mais un audit seul ne fait rien bouger : il faut ensuite appliquer les corrections. Chez Loyb, l'audit initial est offert, parce qu'il sert à construire le plan de travail.</p>
+<h3>La prestation à la tâche</h3>
+<p>Une intervention précise : corriger les titres des pages, créer une page pour un service, optimiser la fiche Google. C'est adapté quand le besoin est clair et limité, par exemple au moment d'une <a href="/refonte-site-internet-rouen.html">refonte</a>.</p>
+<h3>L'accompagnement mensuel</h3>
+<p>C'est la formule la plus courante, et la plus efficace pour une entreprise qui veut des résultats durables. Chaque mois, une partie du travail est faite, mesurée, puis ajustée. Chez Loyb, cet accompagnement démarre à <strong>${SEO} par mois</strong>, avec un engagement de 3 mois.</p>
+
+<h2 id="contenu">Ce que comprend un accompagnement</h2>
+<p>Un bon accompagnement ne se résume pas à « on s'occupe de votre Google ». Vous devez savoir précisément ce qui est fait. Voici ce que je travaille dans un accompagnement à Rouen :</p>
+<table class="inclus">
+  <thead><tr><th>Ce qui est fait</th><th>Pourquoi c'est utile</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Audit de départ</strong></td><td>Repérer ce qui empêche votre site de monter, classé par ordre d'importance</td></tr>
+    <tr><td><strong>Choix des recherches à viser</strong></td><td>Se concentrer sur ce que tapent vos futurs clients, pas sur des mots qui ne rapportent rien</td></tr>
+    <tr><td><strong>Corrections du site</strong></td><td>Titres, structure, vitesse, version mobile, liens entre les pages</td></tr>
+    <tr><td><strong>Fiche Google Business Profile</strong></td><td>Apparaître sur la carte quand on cherche votre métier « à Rouen »</td></tr>
+    <tr><td><strong>Contenus</strong></td><td>Pages de services, de villes ou articles qui répondent aux questions de vos clients</td></tr>
+    <tr><td><strong>Rapport mensuel</strong></td><td>Vos positions et vos visites, expliquées sans jargon</td></tr>
+  </tbody>
+</table>
+<p>La part de chaque tâche varie selon votre point de départ. Un site neuf demande surtout des contenus et une fiche Google solide. Un site ancien demande souvent d'abord des corrections techniques.</p>
+
+<h2 id="duree">Pourquoi un engagement de 3 mois</h2>
+<p>Google ne réagit pas du jour au lendemain. Le premier mois sert à l'audit et aux corrections. Les premiers mouvements apparaissent en général après 6 à 10 semaines, sur les recherches les plus précises. Il faut compter 3 à 6 mois pour des positions solides sur les recherches principales. J'explique ces étapes en détail dans l'article <a href="/delai-apparaitre-google-nouveau-site.html">combien de temps pour apparaître sur Google</a>.</p>
+<p>Un engagement plus court ne permettrait pas de mesurer quoi que ce soit. Un engagement beaucoup plus long, en revanche, n'est pas nécessaire : au bout de 3 mois, vous voyez les premiers résultats et vous décidez de continuer ou non.</p>
+
+<h2 id="fuir">Les offres à fuir</h2>
+<ul>
+  <li><strong>« Première page garantie »</strong> : personne ne contrôle Google. Une garantie de position est soit un mensonge, soit une position sur une recherche que personne ne fait.</li>
+  <li><strong>Des centaines de liens pour quelques euros</strong> : les liens achetés en masse peuvent faire chuter votre site au lieu de le faire monter.</li>
+  <li><strong>Aucun compte rendu</strong> : si vous ne savez pas ce qui a été fait ce mois-ci, c'est peut-être que rien n'a été fait.</li>
+  <li><strong>Un engagement de 12 ou 24 mois dès le départ</strong>, sans possibilité d'arrêter si rien ne bouge.</li>
+  <li><strong>Des pages générées automatiquement</strong> par dizaines, sans valeur pour vos clients.</li>
+</ul>
+
+<h2 id="pub">Référencement ou publicité Google ?</h2>
+<p>La publicité Google (Google Ads) vous place en haut des résultats dès le premier jour, mais seulement tant que vous payez chaque clic. Le jour où vous arrêtez, vous disparaissez. Le référencement naturel est plus lent à démarrer, mais les positions gagnées restent et continuent d'amener des visites sans coût par clic.</p>
+<p>Les deux ne s'opposent pas : la publicité peut servir à tester des recherches ou à démarrer vite, pendant que le référencement construit une visibilité durable. Pour une entreprise locale avec un budget limité, je conseille en général de commencer par le référencement et la fiche Google.</p>
+
+<h2 id="rentable">Comment savoir si c'est rentable</h2>
+<p>Faites un calcul simple : combien vous rapporte un nouveau client en moyenne ? Si un seul client par mois venu de Google couvre le coût de l'accompagnement, l'investissement est rentable. Pour un artisan, un thérapeute ou une entreprise du bâtiment, c'est souvent le cas dès quelques demandes par mois.</p>
+<p>Si vous voulez savoir où en est votre site, l'audit est offert : <a href="/contact.html">demandez-le ici</a>. Vous pouvez aussi découvrir le détail de l'<a href="/referencement-naturel-rouen.html">accompagnement en référencement naturel à Rouen</a>.</p>`,
+  seeAlso: [
+    ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
+    ['/delai-apparaitre-google-nouveau-site.html', 'Combien de temps pour apparaître sur Google ?', 'Article'],
+    ['/fiche-google-business-profile-commercants-rouen.html', 'Guide de la fiche Google Business Profile', 'Article'],
+  ],
+}),
+// =====================================================================  étapes création
+article({
+  path: '/creer-site-internet-entreprise-etapes.html',
+  title: 'Créer le site de son entreprise : les 7 étapes | Loyb',
+  description: 'Créer le site internet de votre entreprise, étape par étape : objectif, nom de domaine, textes, photos, maquette, mise en ligne et Google.',
+  cat: 'Création de site', h1: 'Créer le site internet de son entreprise : les 7 <em>étapes</em>',
+  lede: 'Un site qui ramène des clients ne commence pas par le choix des couleurs. Voici les sept étapes, dans l’ordre, pour qu’un site d’entreprise soit utile dès sa mise en ligne, et ce que vous devez préparer de votre côté.',
+  date: '2026-12-15', dateLabel: '15 décembre 2026', read: '7 min',
+  tocItems: [['objectif', '1. Fixer l’objectif'], ['domaine', '2. Choisir le nom de domaine'], ['pages', '3. Lister les pages'], ['contenus', '4. Préparer textes et photos'], ['maquette', '5. Valider la maquette'], ['mise-en-ligne', '6. Mettre en ligne'], ['google', '7. Se faire connaître de Google'], ['delais', 'Combien de temps au total ?']],
+  body: `
+<p>Beaucoup de sites d'entreprise sont beaux mais ne servent à rien : personne ne les trouve, ou les visiteurs repartent sans appeler. La plupart du temps, ce n'est pas un problème de design. C'est un problème d'ordre : on a choisi l'apparence avant de savoir à quoi le site devait servir. Voici la méthode que j'applique pour chaque projet à Rouen et ailleurs.</p>
+
+<h2 id="objectif">1. Fixer l'objectif du site</h2>
+<p>Que doit faire un visiteur en arrivant sur votre site ? Vous appeler, demander un devis, réserver, acheter, venir en boutique ? Un site d'entreprise a presque toujours un objectif principal. Tout le reste en découle : la page d'accueil, l'emplacement des boutons, les informations mises en avant.</p>
+<p>Posez-vous aussi la question de vos clients : qui sont-ils, que cherchent-ils sur Google, qu'est-ce qui les fait hésiter ? Un bon site répond à ces hésitations avant même qu'ils ne vous appellent.</p>
+
+<h2 id="domaine">2. Choisir le nom de domaine</h2>
+<p>Le nom de domaine, c'est l'adresse de votre site (par exemple <em>votre-entreprise.fr</em>). Choisissez-le court, facile à dire au téléphone, sans tirets inutiles. Le « .fr » inspire confiance pour une clientèle française.</p>
+<p>Point important : le nom de domaine doit être enregistré <strong>à votre nom</strong>, pas à celui de votre prestataire. C'est ce qui vous permettra de changer de prestataire un jour sans perdre votre adresse ni vos positions sur Google.</p>
+
+<h2 id="pages">3. Lister les pages</h2>
+<p>Pour une petite entreprise, une structure simple suffit souvent :</p>
+<ul>
+  <li>une page d'accueil qui dit clairement ce que vous faites, pour qui et où ;</li>
+  <li>une page par service important, pour être trouvé sur chaque recherche ;</li>
+  <li>une page de réalisations ou d'exemples ;</li>
+  <li>une page « À propos » qui montre qui est derrière l'entreprise ;</li>
+  <li>une page de contact avec votre téléphone, votre zone d'intervention et un formulaire simple.</li>
+</ul>
+<p>Une page par service compte beaucoup pour Google : une page qui parle de tout ne ressort sur rien.</p>
+
+<h2 id="contenus">4. Préparer les textes et les photos</h2>
+<p>C'est l'étape qui fait le plus souvent glisser les délais. Personne ne connaît votre métier mieux que vous : vos clients, vos questions fréquentes, ce qui vous différencie. Je vous accompagne pour transformer ces informations en textes clairs, mais la matière vient de vous.</p>
+<p>Pour les photos, de vraies images de votre travail, de votre équipe et de vos locaux valent toujours mieux que des photos de banque d'images. Un téléphone récent et une belle lumière suffisent souvent pour commencer.</p>
+
+<h2 id="maquette">5. Valider la maquette</h2>
+<p>Avant de construire le site, vous devez voir à quoi il ressemblera. Une maquette permet de valider la structure, les couleurs et l'ordre des informations. C'est le moment de tout ajuster : une modification à ce stade ne coûte presque rien, alors qu'elle peut coûter cher une fois le site construit.</p>
+
+<h2 id="mise-en-ligne">6. Mettre en ligne</h2>
+<p>Une fois le site construit, il faut le tester sur téléphone, tablette et ordinateur, vérifier que le formulaire arrive bien, que les pages s'affichent vite, puis brancher le nom de domaine et le certificat de sécurité (le petit cadenas dans le navigateur). Prévoyez aussi une prise en main, pour savoir modifier vous-même un texte ou une photo.</p>
+
+<h2 id="google">7. Se faire connaître de Google</h2>
+<p>Un site en ligne n'est pas encore un site trouvé. Il faut déclarer le site à Google, créer ou mettre à jour votre <a href="/fiche-google-business-profile-commercants-rouen.html">fiche Google Business Profile</a>, et vérifier que vos coordonnées sont les mêmes partout. Les premiers résultats prennent ensuite quelques semaines : l'article <a href="/delai-apparaitre-google-nouveau-site.html">combien de temps pour apparaître sur Google</a> explique pourquoi.</p>
+
+<h2 id="delais">Combien de temps au total ?</h2>
+<p>Pour un site vitrine, comptez 2 à 4 semaines de réalisation à partir du moment où les textes et les photos sont prêts. Une boutique en ligne demande en général 6 à 10 semaines. Côté budget, un site vitrine chez Loyb démarre à ${VITRINE} : l'article <a href="/article-prix-site-web-rouen.html">prix d'un site vitrine à Rouen</a> détaille ce qui est inclus.</p>
+<p>Vous avez un projet ? Je m'occupe de ces sept étapes avec vous, du premier échange au suivi après la mise en ligne. Découvrez la <a href="/creation-site-internet-rouen.html">création de site vitrine à Rouen</a> ou <a href="/contact.html">demandez un devis gratuit</a>.</p>`,
+  seeAlso: [
+    ['/creation-site-internet-rouen.html', 'Création de site vitrine à Rouen', 'Service'],
+    ['/article-prix-site-web-rouen.html', 'Prix d’un site vitrine à Rouen', 'Article'],
+    ['/agence-web-ou-freelance-rouen.html', 'Agence web ou freelance : comment choisir ?', 'Article'],
+  ],
+}),
+// =====================================================================  site ou facebook
+article({
+  path: '/site-internet-ou-page-facebook.html',
+  title: 'Site internet ou page Facebook : que choisir ? | Loyb',
+  description: 'Une page Facebook ou Instagram suffit-elle pour une petite entreprise ? Ce que les réseaux sociaux ne font pas, et pourquoi un site reste utile.',
+  cat: 'Création de site', h1: 'Site internet ou page Facebook : une entreprise a-t-elle encore besoin d’un <em>site</em> ?',
+  lede: 'Beaucoup de commerçants et d’artisans se contentent d’une page Facebook ou d’un compte Instagram. C’est gratuit et rapide. Mais est-ce suffisant pour être trouvé par de nouveaux clients ? Voici une comparaison honnête.',
+  date: '2026-12-15', dateLabel: '15 décembre 2026', read: '6 min',
+  tocItems: [['reseaux', 'Ce que les réseaux sociaux font bien'], ['limites', 'Leurs limites'], ['site', 'Ce qu’un site fait en plus'], ['ensemble', 'Les faire travailler ensemble'], ['choisir', 'Que choisir selon votre situation']],
+  body: `
+<p>« Mes clients me trouvent sur Facebook, je n'ai pas besoin de site. » J'entends souvent cette phrase, et elle n'est pas fausse : pour certaines entreprises, les réseaux sociaux apportent de vrais clients. La question est plutôt : qui ne vous trouve pas aujourd'hui ?</p>
+
+<h2 id="reseaux">Ce que les réseaux sociaux font bien</h2>
+<ul>
+  <li><strong>Garder le contact</strong> avec des clients qui vous connaissent déjà et vous suivent.</li>
+  <li><strong>Montrer votre quotidien</strong> : nouveautés, coulisses, réalisations récentes.</li>
+  <li><strong>Démarrer gratuitement</strong> et publier en quelques minutes depuis votre téléphone.</li>
+  <li><strong>Créer de la proximité</strong> grâce aux commentaires et aux messages.</li>
+</ul>
+
+<h2 id="limites">Leurs limites</h2>
+<h3>On ne vous y cherche pas</h3>
+<p>Quand une personne a besoin d'un plombier, d'un restaurant ou d'un thérapeute à Rouen, elle tape sa recherche sur Google, pas sur Facebook. Les réseaux sociaux servent surtout à suivre des entreprises qu'on connaît déjà. Pour être trouvé par quelqu'un qui ne vous connaît pas encore, il faut être présent sur Google.</p>
+<h3>Vous n'êtes pas chez vous</h3>
+<p>Votre page appartient à la plateforme. Elle peut changer ses règles, réduire le nombre de personnes qui voient vos publications, ou suspendre un compte. Tout le travail accumulé dépend d'une entreprise sur laquelle vous n'avez aucune prise.</p>
+<h3>L'information se perd</h3>
+<p>Vos tarifs, vos services, vos horaires ou votre zone d'intervention sont noyés dans le fil des publications. Un client pressé ne fera pas défiler six mois de posts pour savoir si vous intervenez à Elbeuf.</p>
+
+<h2 id="site">Ce qu'un site fait en plus</h2>
+<ul>
+  <li><strong>Il vous rend trouvable sur Google</strong>, sur les recherches qui comptent pour vous : votre métier, votre ville, vos services.</li>
+  <li><strong>Il rassure</strong> : un client qui hésite entre deux entreprises choisit souvent celle qui a un site clair et professionnel.</li>
+  <li><strong>Il donne les bonnes informations au bon endroit</strong> : une page par service, vos prix, vos réalisations, votre téléphone en un clic.</li>
+  <li><strong>Il vous appartient</strong>, avec votre propre nom de domaine.</li>
+  <li><strong>Il travaille pour vous en continu</strong>, même quand vous ne publiez rien.</li>
+</ul>
+
+<h2 id="ensemble">Les faire travailler ensemble</h2>
+<p>Le plus efficace n'est pas de choisir l'un ou l'autre, mais de donner un rôle à chacun. Le site est la base : c'est là que les nouveaux clients arrivent depuis Google et trouvent toutes les informations. Les réseaux sociaux entretiennent la relation et renvoient vers le site pour demander un devis ou réserver. Votre <a href="/fiche-google-business-profile-commercants-rouen.html">fiche Google Business Profile</a> fait le lien entre les deux, sur la carte.</p>
+<p>Si vous n'avez pas le temps d'animer vos réseaux, c'est un travail que je peux prendre en charge : voyez le <a href="/community-manager-rouen.html">community management à Rouen</a>.</p>
+
+<h2 id="choisir">Que choisir selon votre situation</h2>
+<ul>
+  <li><strong>Vous démarrez avec un petit budget</strong> : une fiche Google bien remplie et un compte sur un réseau social, puis un site vitrine dès que possible.</li>
+  <li><strong>Vous voulez de nouveaux clients</strong> qui ne vous connaissent pas : le site devient prioritaire, avec un vrai travail sur Google.</li>
+  <li><strong>Vous vendez des produits</strong> : une <a href="/creation-site-e-commerce-rouen.html">boutique en ligne</a> vous évite de gérer chaque commande par message.</li>
+</ul>
+<p>Un site vitrine chez Loyb démarre à ${VITRINE}, avec les bases du référencement incluses. Découvrez la <a href="/creation-site-internet-rouen.html">création de site vitrine à Rouen</a> ou <a href="/contact.html">demandez un devis gratuit</a>.</p>`,
+  seeAlso: [
+    ['/creation-site-internet-rouen.html', 'Création de site vitrine à Rouen', 'Service'],
+    ['/community-manager-rouen.html', 'Community manager à Rouen', 'Service'],
+    ['/fiche-google-business-profile-commercants-rouen.html', 'Guide de la fiche Google Business Profile', 'Article'],
+  ],
+}),
 ];

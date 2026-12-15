@@ -202,7 +202,7 @@ export default [
     <div class="prose">
       <h2>Combien de temps, et à quel prix ?</h2>
       <p>Personne ne peut vous mettre en première page en quinze jours. Le premier mois sert à l'audit et aux corrections techniques. Les premiers mouvements apparaissent en général après 6 à 10 semaines, sur les recherches les plus précises. Il faut compter 3 à 6 mois pour des positions solides sur les recherches principales. J'ai détaillé ces étapes dans l'article <a href="/delai-apparaitre-google-nouveau-site.html">combien de temps pour apparaître sur Google</a>.</p>
-      <p>L'accompagnement démarre à <strong>${SEO} par mois</strong>, avec un engagement de 3 mois, le temps nécessaire pour obtenir des résultats mesurables. L'audit initial est offert. Si votre site est trop lent ou mal construit pour être optimisé, je vous le dis : une <a href="/refonte-site-internet-rouen.html">refonte</a> coûte parfois moins cher que des mois d'efforts sur des fondations fragiles.</p>
+      <p>L'accompagnement démarre à <strong>${SEO} par mois</strong>, avec un engagement de 3 mois, le temps nécessaire pour obtenir des résultats mesurables. L'audit initial est offert. Tout est détaillé dans l'article <a href="/prix-referencement-naturel-rouen.html">prix du référencement naturel à Rouen</a>. Si votre site est trop lent ou mal construit pour être optimisé, je vous le dis : une <a href="/refonte-site-internet-rouen.html">refonte</a> coûte parfois moins cher que des mois d'efforts sur des fondations fragiles.</p>
     </div>
     <aside>
       <div class="aside-card">
