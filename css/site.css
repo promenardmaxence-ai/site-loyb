@@ -533,3 +533,5 @@ table.inclus td:last-child{white-space:nowrap}
 /* ---------- blog de l'accueil sur fond bleu nuit (comme Zones d'intervention) ---------- */
 .blog-band .post{color:var(--text);border-color:transparent;box-shadow:none}
 .blog-band .post .link{color:var(--blue)}
+.rv-score .rv-btn{margin-left:10px;padding:12px 20px;font-size:14px;white-space:nowrap}
+@media(max-width:560px){.rv-score{flex-wrap:wrap}.rv-score .rv-btn{margin-left:0;width:100%;justify-content:center}}
