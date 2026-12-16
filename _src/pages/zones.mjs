@@ -15,6 +15,8 @@ const PTS = [
   ['Darnétal', 49.4447, 1.1508, '/creation-site-internet-darnetal.html', 'b'],
   ['Sotteville-lès-Rouen', 49.4100, 1.0900, '/creation-site-internet-sotteville-les-rouen.html', 'r'],
   ['Le Grand-Quevilly', 49.4097, 1.0403, '/creation-site-internet-le-grand-quevilly.html', 'b'],
+  ['Le Petit-Quevilly', 49.4236, 1.0603, '/creation-site-internet-le-petit-quevilly.html', 'l'],
+  ['Saint-Étienne-du-Rouvray', 49.3786, 1.1050, '/creation-site-internet-saint-etienne-du-rouvray.html', 'r'],
   ['Elbeuf', 49.2866, 1.0078, '/creation-site-internet-elbeuf.html', 'r'],
 ];
 function zoneMap() {
@@ -32,7 +34,7 @@ function zoneMap() {
   }).join('');
   return `<svg class="map-zones" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="map-t map-d" xmlns="http://www.w3.org/2000/svg">
   <title id="map-t">Carte des zones d’intervention de Loyb autour de Rouen</title>
-  <desc id="map-d">Rouen au centre, entourée de Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Grand-Quevilly et Elbeuf, avec des cercles à 5, 10 et 20 km. Le Havre et Caen sont accompagnés à distance.</desc>
+  <desc id="map-d">Rouen au centre, entourée de Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Petit-Quevilly, Le Grand-Quevilly, Saint-Étienne-du-Rouvray et Elbeuf, avec des cercles à 5, 10 et 20 km. Le Havre et Caen sont accompagnés à distance.</desc>
   <rect width="${W}" height="${H}" fill="#0B1020"/>
   ${rings}${dots}
   <text x="30" y="${H - 58}" fill="rgba(247,245,240,.7)" font-size="15" font-family="Inter,Arial,sans-serif">← Le Havre (environ 1 h) · Caen (environ 1 h 30)</text>
@@ -47,6 +49,8 @@ const CITY_INFO = [
   ['Darnétal', '/creation-site-internet-darnetal.html', 'À l’est, dans la vallée du Robec : artisans et commerces de centre-ville.'],
   ['Sotteville-lès-Rouen', '/creation-site-internet-sotteville-les-rouen.html', 'Rive gauche, à quelques minutes : commerces de proximité et artisans.'],
   ['Le Grand-Quevilly', '/creation-site-internet-le-grand-quevilly.html', 'Rive gauche, côté Seine : entreprises de services, bâtiment, commerces.'],
+  ['Le Petit-Quevilly', '/creation-site-internet-le-petit-quevilly.html', 'Rive gauche, collée à Rouen : commerces de quartier, praticiens, artisans.'],
+  ['Saint-Étienne-du-Rouvray', '/creation-site-internet-saint-etienne-du-rouvray.html', 'Au sud, du centre-ville au Technopôle du Madrillet : artisans, commerces, entreprises.'],
   ['Elbeuf', '/creation-site-internet-elbeuf.html', 'À environ 20 km : un bassin de vie à part, avec ses propres recherches Google.'],
   ['Le Havre', '/creation-site-internet-le-havre.html', 'À environ 1 h : premier rendez-vous sur place, puis suivi en visio.'],
 ];
@@ -142,7 +146,7 @@ export default [
     <h2>Être trouvé au Grand-Quevilly et dans les communes voisines</h2>
     <p>Beaucoup d'entreprises de la rive gauche interviennent bien au-delà de leur commune. Votre site doit donc dire clairement où vous êtes, et jusqu'où vous allez :</p>
     <ul>
-      <li><strong>une zone d'intervention explicite</strong> : Grand-Quevilly, Petit-Quevilly, Sotteville, Saint-Étienne-du-Rouvray, Petit-Couronne… ;</li>
+      <li><strong>une zone d'intervention explicite</strong> : Grand-Quevilly, <a href="/creation-site-internet-le-petit-quevilly.html">Petit-Quevilly</a>, Sotteville, <a href="/creation-site-internet-saint-etienne-du-rouvray.html">Saint-Étienne-du-Rouvray</a>, Petit-Couronne… ;</li>
       <li><strong>une page par prestation</strong>, plutôt qu'une longue liste sur une seule page ;</li>
       <li><strong>des réalisations locales</strong>, avec le type de travaux et la commune quand le client est d'accord ;</li>
       <li><strong>une fiche Google cohérente</strong> avec le site, à la bonne adresse et dans la bonne catégorie.</li>
@@ -213,6 +217,112 @@ export default [
     ['Pouvez-vous faire les photos de mon atelier ?', 'Pour des photos simples du lieu et du travail en cours, oui, lors du rendez-vous. Pour un shooting produit poussé, je vous oriente vers un photographe.'],
   ],
   seeAlso: [metierLink('/creation-boutique-en-ligne-createur-artisan.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-entreprise-batiment-rouen.html')],
+},
+// =====================================================================  Saint-Étienne-du-Rouvray
+{
+  path: '/creation-site-internet-saint-etienne-du-rouvray.html',
+  title: 'Création site internet Saint-Étienne-du-Rouvray | Loyb',
+  description: `Création de site internet à Saint-Étienne-du-Rouvray : site vitrine sur mesure pour artisans, commerces et entreprises du Madrillet. Dès ${VITRINE}, devis 24 h.`,
+  crumbs: crumbs('Saint-Étienne-du-Rouvray'),
+  hero: {
+    eyebrow: 'Saint-Étienne-du-Rouvray & sud de la métropole',
+    h1: 'Création de site internet à <em>Saint-Étienne-du-Rouvray</em>',
+    lede: 'Pour les artisans, les commerces et les entreprises de Saint-Étienne-du-Rouvray, du Madrillet au centre-ville : un site sur mesure, rapide sur mobile, qui vous fait trouver par les clients du sud de la métropole.',
+    meta: `<span><b>Dès ${VITRINE}</b></span><span><b>Environ 15 min</b> de Rouen</span><span><b>Rendez-vous</b> sur place</span>`,
+  },
+  schema: [city('Saint-Étienne-du-Rouvray', '/creation-site-internet-saint-etienne-du-rouvray.html')],
+  related: 'greginstall',
+  body: `
+<section>
+  <div class="wrap prose">
+    <h2>Une grande commune de la rive gauche, entre <em>forêt</em> et technopôle</h2>
+    <p>Au sud de Rouen, sur la rive gauche, Saint-Étienne-du-Rouvray est l'une des communes les plus peuplées de la métropole. Elle a plusieurs visages : un centre-ville avec ses commerces, des quartiers résidentiels, la forêt du Rouvray, et le Technopôle du Madrillet, qui réunit des écoles d'ingénieurs comme l'INSA Rouen Normandie et l'ESIGELEC, des laboratoires et des entreprises innovantes. Le métro la relie directement au centre de Rouen.</p>
+    <p>Cette diversité se retrouve dans les recherches Google : on y cherche aussi bien un plombier ou un coiffeur « à Saint-Étienne-du-Rouvray » qu'un prestataire sérieux pour une entreprise du parc d'activités. Votre site doit parler à la bonne clientèle, sans se perdre dans les résultats de Rouen.</p>
+    <h2>Les entreprises que j'accompagne à Saint-Étienne-du-Rouvray</h2>
+  </div>
+  <div class="wrap mt-l">
+    <div class="grid g3">
+      ${card('shield', 'Artisans et dépannage', 'Plombiers, électriciens, chauffagistes, menuisiers : une page par prestation, vos chantiers en photo et un numéro qui se compose en un geste sur mobile.')}
+      ${card('store', 'Commerces de proximité', 'Boulangeries, salons, restaurants, boutiques : horaires, accès et services toujours à jour, sur le site comme sur Google Maps.')}
+      ${card('user', 'Entreprises et startups du Madrillet', 'Bureaux d’études, sociétés de services, jeunes entreprises : un site clair et crédible qui présente vos compétences à vos clients et à vos futurs collaborateurs.')}
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap prose">
+    <h2>Être trouvé dans le sud de la métropole</h2>
+    <p>Une entreprise stéphanaise travaille souvent avec les communes voisines : Sotteville-lès-Rouen, Oissel, Petit-Couronne, Le Madrillet, et parfois toute l'agglomération. Pour que Google vous propose aux bonnes personnes :</p>
+    <ul>
+      <li><strong>dites où vous êtes et jusqu'où vous allez</strong>, naturellement, dans les textes et les titres de pages ;</li>
+      <li><strong>reliez votre site à une fiche Google Business Profile</strong> complète, à la bonne adresse et dans la bonne catégorie ;</li>
+      <li><strong>montrez des réalisations locales</strong> : un chantier, une vitrine, un client du quartier, avec son accord ;</li>
+      <li><strong>soignez la version mobile</strong> : la majorité des recherches « près de chez moi » se font sur téléphone.</li>
+    </ul>
+    <p>Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a> détaille ces étapes, et la page <a href="/referencement-naturel-rouen.html">référencement naturel</a> présente l'accompagnement dans la durée.</p>
+    <h2>Prix, délais et déroulé</h2>
+    <p>Je viens vous rencontrer pour le premier rendez-vous, dans vos locaux, votre boutique ou sur un chantier. La suite avance à distance, avec des points réguliers par téléphone ou en visio. Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, bases du référencement local comprises, et se réalise en 2 à 4 semaines. Tout le détail est sur la page <a href="/creation-site-internet-rouen.html">création de site vitrine à Rouen</a>. Vous êtes juste à côté ? Voyez aussi <a href="/creation-site-internet-sotteville-les-rouen.html">Sotteville-lès-Rouen</a>.</p>
+  </div>
+</section>`,
+  faq: [
+    ['Vous déplacez-vous à Saint-Étienne-du-Rouvray ?', 'Oui. Le premier rendez-vous se fait chez vous, au centre-ville comme au Technopôle du Madrillet. La suite du projet avance par téléphone et visio.'],
+    ['Mon entreprise est au Madrillet et travaille surtout avec d’autres entreprises : un site est-il utile ?', 'Oui. Avant de vous contacter, un client ou un partenaire vérifie presque toujours votre site. Il doit présenter clairement vos savoir-faire, vos références et la manière de vous joindre.'],
+    ['Combien coûte un site internet à Saint-Étienne-du-Rouvray ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
+  ],
+  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-restaurant-rouen.html')],
+},
+// =====================================================================  Le Petit-Quevilly
+{
+  path: '/creation-site-internet-le-petit-quevilly.html',
+  title: 'Création site internet Petit-Quevilly dès 800 € | Loyb',
+  description: `Création de site internet au Petit-Quevilly : site vitrine sur mesure pour commerces, praticiens et artisans, aux portes de Rouen. Dès ${VITRINE}, devis 24 h.`,
+  crumbs: crumbs('Le Petit-Quevilly'),
+  hero: {
+    eyebrow: 'Le Petit-Quevilly & rive gauche',
+    h1: 'Création de site internet au <em>Petit-Quevilly</em>',
+    lede: 'Pour les commerces, les praticiens et les artisans du Petit-Quevilly : un site sur mesure qui vous rend visible auprès des habitants du quartier, sans vous noyer parmi les entreprises du centre de Rouen.',
+    meta: `<span><b>Dès ${VITRINE}</b></span><span><b>Environ 10 min</b> de Rouen</span><span><b>Rendez-vous</b> sur place</span>`,
+  },
+  schema: [city('Le Petit-Quevilly', '/creation-site-internet-le-petit-quevilly.html')],
+  related: 'leclatdesoi',
+  body: `
+<section>
+  <div class="wrap prose">
+    <h2>Aux portes de Rouen, une ville de <em>quartier</em></h2>
+    <p>Le Petit-Quevilly touche directement Rouen, sur la rive gauche, entre la Seine et Le Grand-Quevilly. C'est une ville dense, desservie par le métro, où l'on fait volontiers ses courses, son coiffeur ou sa séance de kiné à pied. Elle garde aussi un patrimoine discret, comme la chapelle Saint-Julien et ses peintures médiévales.</p>
+    <p>Pour une entreprise du Petit-Quevilly, la proximité de Rouen est à double tranchant : beaucoup de clients potentiels, mais aussi beaucoup de concurrents dans les résultats Google. L'enjeu est d'être le premier choix des habitants du secteur, ceux qui cherchent « près de chez moi ».</p>
+    <h2>Les activités que j'accompagne au Petit-Quevilly</h2>
+  </div>
+  <div class="wrap mt-l">
+    <div class="grid g3">
+      ${card('store', 'Commerces et restaurants', 'Une carte lisible sur mobile, des horaires exacts, l’itinéraire en un geste : ce qu’il faut pour transformer une recherche en visite.')}
+      ${card('user', 'Praticiens et instituts', 'Kinés, ostéopathes, coiffeurs, esthéticiennes : présenter vos soins, rassurer et proposer la prise de rendez-vous en ligne.')}
+      ${card('shield', 'Artisans du bâtiment', 'Une page par prestation, vos réalisations en photo et une demande de devis simple, pour toute la rive gauche.')}
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap prose">
+    <h2>Sortir du lot face aux entreprises rouennaises</h2>
+    <p>Quand on est à deux stations de métro du centre de Rouen, il faut donner à Google des raisons claires de vous montrer aux habitants du Petit-Quevilly :</p>
+    <ul>
+      <li><strong>nommer votre commune et votre quartier</strong> dans les titres et les textes, sans liste artificielle de villes ;</li>
+      <li><strong>une fiche Google Business Profile soignée</strong>, avec des photos récentes et des réponses aux avis ;</li>
+      <li><strong>des pages précises</strong> pour vos services principaux, plutôt qu'une page fourre-tout ;</li>
+      <li><strong>un site rapide</strong>, car Google favorise les pages qui s'affichent vite sur téléphone.</li>
+    </ul>
+    <p>Pour les praticiens et instituts, la page <a href="/site-internet-coiffeur-institut-beaute-rouen.html">site internet pour coiffeur et institut de beauté</a> donne des exemples concrets ; pour les commerces, voyez le <a href="/site-internet-artisan-commercant-rouen.html">site internet pour artisan et commerçant</a>.</p>
+    <h2>Prix, délais et déroulé</h2>
+    <p>Le Petit-Quevilly est à une dizaine de minutes de mon bureau rouennais : je viens vous voir pour le premier rendez-vous, puis le projet avance à distance. Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong> et se réalise en 2 à 4 semaines, référencement local de base compris. Votre entreprise est de l'autre côté du boulevard ? Voyez aussi <a href="/creation-site-internet-le-grand-quevilly.html">Le Grand-Quevilly</a>.</p>
+  </div>
+</section>`,
+  faq: [
+    ['Vous déplacez-vous au Petit-Quevilly ?', 'Oui, pour le premier rendez-vous dans votre commerce, votre cabinet ou vos locaux. La suite se fait par téléphone et visio.'],
+    ['Je suis tout près de Rouen : dois-je viser « Rouen » sur Google ?', 'Commencez par votre commune et votre quartier, où la concurrence est plus faible et les clients plus proches. On élargit ensuite si vous servez réellement toute la métropole.'],
+    ['Combien coûte un site internet au Petit-Quevilly ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
+  ],
+  seeAlso: [metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-therapeute-praticien-rouen.html')],
 },
 // =====================================================================  page des zones
 {

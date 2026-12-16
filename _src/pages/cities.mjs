@@ -1,4 +1,4 @@
-import { ICON, VITRINE, serviceSchema, metierLink } from '../layout.mjs';
+import { ICON, VITRINE, serviceSchema, metierLink, cityLink } from '../layout.mjs';
 
 const card = (icon, title, text) => `<div class="card reveal"><span class="ico">${ICON[icon]}</span><h3>${title}</h3><p>${text}</p></div>`;
 const city = (name, path) => serviceSchema(`Création de site internet à ${name}`, path, `Création de sites internet et référencement local pour les entreprises de ${name}.`, { areaServed: { '@type': 'City', name } });
@@ -105,11 +105,11 @@ export default [
   </div>
 </section>`,
   faq: [
-    ['Intervenez-vous aussi à Saint-Étienne-du-Rouvray et au Petit-Quevilly ?', 'Oui, dans toutes les communes de la rive gauche et plus largement dans la métropole rouennaise.'],
+    ['Intervenez-vous aussi à Saint-Étienne-du-Rouvray et au Petit-Quevilly ?', 'Oui, dans toutes les communes de la rive gauche et plus largement dans la métropole rouennaise. Chacune a sa page : création de site à Saint-Étienne-du-Rouvray et au Petit-Quevilly.'],
     ['Comment me démarquer des entreprises de Rouen sur Google ?', 'En misant sur votre secteur réel : fiche Google soignée à la bonne adresse, pages qui mentionnent naturellement votre quartier et vos communes voisines, et avis clients réguliers.'],
     ['Pouvez-vous faire les photos de mon commerce ?', 'Pour des photos simples du lieu et de l’équipe, oui, lors du rendez-vous sur place. Pour un shooting produit plus poussé, je vous oriente vers un photographe.'],
   ],
-  seeAlso: [metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), metierLink('/site-internet-restaurant-rouen.html')],
+  seeAlso: [cityLink('/creation-site-internet-saint-etienne-du-rouvray.html'), cityLink('/creation-site-internet-le-petit-quevilly.html'), metierLink('/site-internet-artisan-commercant-rouen.html')],
 },
 // =====================================================================
 {

@@ -12,6 +12,14 @@ RewriteRule ^(.*)$ https://loyb.fr/$1 [R=301,L]
 
 # outils internes non publics
 RewriteRule ^(_src|node_modules)(/|$) - [F,L]
+
+# une seule adresse par page : /index.html -> /, adresse sans .html -> .html
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://loyb.fr/ [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ https://loyb.fr/$1.html [R=301,L]
 RewriteRule (^|/)(CLAUDE\.md|package(-lock)?\.json|\.deploy-webhook)$ - [F,L]
 </IfModule>
 

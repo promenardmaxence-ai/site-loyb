@@ -61,6 +61,8 @@ export const CITIES = [
   { href: '/creation-site-internet-bois-guillaume.html', label: 'Bois-Guillaume' },
   { href: '/creation-site-internet-le-grand-quevilly.html', label: 'Le Grand-Quevilly' },
   { href: '/creation-site-internet-darnetal.html', label: 'Darnétal' },
+  { href: '/creation-site-internet-le-petit-quevilly.html', label: 'Le Petit-Quevilly' },
+  { href: '/creation-site-internet-saint-etienne-du-rouvray.html', label: 'Saint-Étienne-du-Rouvray' },
   { href: '/creation-site-internet-le-havre.html', label: 'Le Havre' },
 ];
 export const METIERS = [
