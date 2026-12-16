@@ -1,14 +1,14 @@
 /* =============================================================
    LOYB — design « Encre & papier »
    1 couleur principale (bleu Loyb), 1 accent (champagne), des neutres.
-   Titres : Instrument Serif — Texte : Inter (polices locales)
+   Titres : Fraunces — Texte : Inter (polices locales)
    ============================================================= */
 
-@font-face{font-family:"Instrument Serif";src:url("../fonts/instrument-serif.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url("../fonts/instrument-serif-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("../fonts/fraunces.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("../fonts/fraunces-italic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter";src:url("../fonts/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* polices de secours aux mêmes proportions : pas de décalage quand les polices arrivent */
-@font-face{font-family:"IS Fallback";src:local("Georgia");size-adjust:75.8%}
+@font-face{font-family:"Fraunces Fallback";src:local("Georgia");size-adjust:98%}
 @font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:106.4%}
 
 :root{
@@ -35,7 +35,7 @@
   /* accent, avec retenue */
   --gold:#C9A66B;
 
-  --serif:"Instrument Serif","IS Fallback",Georgia,serif;
+  --serif:"Fraunces","Fraunces Fallback",Georgia,serif;
   --sans:"Inter","Inter Fallback",Arial,sans-serif;
 
   --r:18px; --r-s:12px; --r-l:28px;
@@ -64,9 +64,9 @@ ul,ol{margin:0;padding:0}
 
 /* ---------- typographie ---------- */
 h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
-h1,h2,.display{font-family:var(--serif);letter-spacing:-.01em;line-height:1.02}
-h1{font-size:clamp(44px,7.2vw,96px)}
-h2{font-size:clamp(36px,4.8vw,64px)}
+h1,h2,.display{font-family:var(--serif);font-weight:500;letter-spacing:-.022em;line-height:1.06}
+h1{font-size:clamp(38px,6.2vw,82px)}
+h2{font-size:clamp(31px,4.1vw,54px)}
 h1 em,h2 em{font-style:italic;color:var(--gold)}
 .light h1 em,.light h2 em,section:not(.dark) h2 em{color:var(--blue)}
 h3{font-family:var(--sans);font-weight:600;font-size:20px;letter-spacing:-.015em;line-height:1.3}
@@ -176,7 +176,7 @@ section.tight{padding-block:calc(var(--band)*.6)}
 .hero-home .split{align-items:end}
 .hero-home h1{max-width:11ch}
 .hero-home .hero-copy{padding-bottom:clamp(56px,8vw,120px)}
-.page-hero h1{max-width:20ch;font-size:clamp(42px,6.2vw,84px)}
+.page-hero h1{max-width:20ch;font-size:clamp(36px,5.3vw,72px)}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line-d);font-size:14.5px;color:var(--on-ink-muted)}
 .hero-meta b{color:var(--on-ink);font-weight:600}
 
@@ -265,7 +265,7 @@ a.card:hover,.card.hover:hover{transform:translateY(-4px);box-shadow:var(--shado
 .stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line-d)}
 @media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stats div{padding:30px 22px 6px 0}
-.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--on-ink)}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,54px);line-height:1;color:var(--on-ink)}
 .stats span{display:block;margin-top:10px;font-size:14.5px;color:var(--on-ink-muted)}
 
 /* ---------- étapes ---------- */
@@ -279,7 +279,7 @@ a.card:hover,.card.hover:hover{transform:translateY(-4px);box-shadow:var(--shado
 /* ---------- texte long ---------- */
 .prose{max-width:78ch;font-size:18px;line-height:1.75}
 .prose>*+*{margin-top:1.1em}
-.prose h2{font-size:clamp(32px,3.6vw,46px);margin-top:1.6em}
+.prose h2{font-size:clamp(28px,3.1vw,40px);margin-top:1.6em}
 .prose h3{margin-top:1.6em;font-size:21px}
 .prose ul,.prose ol{padding-left:1.25em}
 .prose li+li{margin-top:.45em}
@@ -446,7 +446,7 @@ figcaption.small{color:inherit;opacity:.75}
 .hero-home{padding-bottom:clamp(40px,5vw,64px)}
 .hero-grid{display:grid;gap:clamp(40px,6vw,88px);align-items:center}
 @media(min-width:960px){.hero-grid{grid-template-columns:1.15fr .85fr}}
-.hero-home h1{max-width:14ch;font-size:clamp(44px,5.6vw,82px)}
+.hero-home h1{max-width:14ch;font-size:clamp(38px,4.9vw,72px)}
 .hero-home .hero-copy{padding-bottom:0}
 .portrait{position:relative;margin:0 auto;width:min(100%,440px)}
 .portrait::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(201,166,107,.55);border-radius:220px 220px 22px 22px;pointer-events:none}

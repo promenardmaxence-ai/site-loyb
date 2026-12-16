@@ -21,8 +21,8 @@ const html = (pg) => {
   const title = (pg.h1 || pg.title.replace(/\s*\|\s*Loyb$/, '')).replace(/<(?!\/?em>)[^>]+>/g, '');
   const vis = visualFor(pg.path);
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:IS;src:url("${url('fonts/instrument-serif.woff2')}")}
-@font-face{font-family:IS;font-style:italic;src:url("${url('fonts/instrument-serif-italic.woff2')}")}
+@font-face{font-family:IS;src:url("${url('fonts/fraunces.woff2')}")}
+@font-face{font-family:IS;font-style:italic;src:url("${url('fonts/fraunces-italic.woff2')}")}
 @font-face{font-family:Inter;src:url("${url('fonts/inter.woff2')}");font-weight:100 900}
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;overflow:hidden;background:#0B1020;color:#F4F2EC;font-family:Inter;position:relative}
