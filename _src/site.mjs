@@ -42,11 +42,10 @@ export const SITE = {
 
   areaServed: ['Rouen', 'Elbeuf', 'Sotteville-lès-Rouen', 'Mont-Saint-Aignan', 'Bois-Guillaume', 'Le Grand-Quevilly', 'Darnétal', 'Le Havre', 'Caen'],
 
-  // TODO : coller ici le lien « Laisser un avis » de la fiche Google Business Profile
-  // (fiche Google > Demander des avis). Le lien apparaît dans le pied de page dès qu'il est rempli.
-  googleReviewUrl: null,
-  // TODO : lien vers la fiche Google qui affiche vos avis (« Voir mes avis Google »).
-  googleReviewsPageUrl: null,
+  // Lien « Laisser un avis » de la fiche Google Business Profile (fiche Google > Demander des avis)
+  googleReviewUrl: 'https://g.page/r/CYvMtUWUQwFdEAE/review',
+  // Lien vers la fiche Google qui affiche les avis (« 9 avis sur Google », « Voir mes avis Google »)
+  googleReviewsPageUrl: 'https://g.page/r/CYvMtUWUQwFdEAE',
 
   // Note globale affichée en haut du bloc (tous les avis Google, y compris ceux sans texte).
   reviewsSummary: { rating: 5, count: 9 },

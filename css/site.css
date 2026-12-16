@@ -535,3 +535,4 @@ table.inclus td:last-child{white-space:nowrap}
 .blog-band .post .link{color:var(--blue)}
 .rv-score .rv-btn{margin-left:10px;padding:12px 20px;font-size:14px;white-space:nowrap}
 @media(max-width:560px){.rv-score{flex-wrap:wrap}.rv-score .rv-btn{margin-left:0;width:100%;justify-content:center}}
+.rv-count{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}.rv-count:hover{color:var(--ink)}
