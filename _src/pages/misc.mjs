@@ -167,6 +167,7 @@ export default [
 <ul><li>Données de contact : 3 ans après le dernier échange.</li><li>Données de navigation (Google Analytics) : 14 mois maximum.</li><li>Données contractuelles (clients) : 10 ans (obligation légale comptable).</li></ul>
 <h2>6. Cookies</h2>
 <p>Le site utilise des cookies de mesure d’audience (Google Analytics, cookies tiers). Vous pouvez les désactiver à tout moment dans les paramètres de votre navigateur.</p>
+<p>La page d’accueil affiche quelques publications de la page Facebook de Loyb grâce aux modules officiels de Meta. Ces modules sont chargés depuis les serveurs de Meta lorsque vous faites défiler la page jusqu’à eux, et Meta peut alors déposer ses propres cookies, régis par sa <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
 ${todo('Bandeau cookies', 'Les cookies Google Analytics nécessitent un consentement préalable selon les recommandations de la CNIL. Prévoir un bandeau de consentement, ou une configuration d’Analytics exemptée de consentement.')}
 <h2>7. Vos droits (RGPD)</h2>
 <p>Conformément au Règlement général sur la protection des données et à la loi Informatique et Libertés, vous disposez des droits d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité.</p>

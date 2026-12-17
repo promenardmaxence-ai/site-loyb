@@ -31,6 +31,13 @@ export const SITE = {
     facebook: 'https://www.facebook.com/lightonyourbusiness',
     instagram: 'https://www.instagram.com/loyb__/',
   },
+  // Publications Facebook affichées sur l'accueil (les plus récentes d'abord). type : 'post' ou 'video' (reel).
+  socialPosts: [
+    { type: 'post', url: 'https://www.facebook.com/lightonyourbusiness/posts/pfbid0VkmEdxph9LLg7xPDFzD38iMZMmJtDAcB7uY4vum14vnrazY1kYu4EZv7L2gPJ4bXl', h: 625, title: 'Ton site passe-t-il le test des 5 secondes ?' },
+    { type: 'post', url: 'https://www.facebook.com/lightonyourbusiness/posts/pfbid029swWHNwZqpSBrWTNyVanETKx3kTU2ZDm8NngRsg2u3RcFcgtT6Q2mqbHghxNFRdil', h: 545, title: '3 étapes pour apparaître sur Google Maps' },
+    { type: 'post', url: 'https://www.facebook.com/lightonyourbusiness/posts/pfbid026vNVtzFdNfBD6dNuWdSJg8nmSWoZTjbDHug2oQkSoRvBbvUftCy9yXmS5gkC3J2ol', h: 565, title: 'Les 5 pages indispensables d’un site vitrine' },
+    { type: 'video', url: 'https://www.facebook.com/reel/1460250592861839/', h: 476, title: 'Reel Loyb' },
+  ],
   pagesJaunes: 'https://www.pagesjaunes.fr/pros/61950301',
 
   prices: {

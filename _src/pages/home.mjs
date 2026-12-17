@@ -116,6 +116,26 @@ export default [{
 
 ${reviewsBlock()}
 
+${SITE.socialPosts && SITE.socialPosts.length ? `<section class="alt social-band">
+  <div class="wrap">
+    <div class="social-head">
+      <div class="sec-head"><span class="eyebrow">Réseaux sociaux</span><h2>Les dernières <em>publications</em></h2>
+        <p class="lede">Conseils, coulisses et sites mis en ligne : l’actualité de Loyb sur Facebook et Instagram.</p></div>
+      <div class="row">
+        <a class="btn btn-primary" href="${SITE.social.facebook}" target="_blank" rel="noopener">${ICON.facebook} Suivre sur Facebook</a>
+        <a class="btn btn-ghost" href="${SITE.social.instagram}" target="_blank" rel="noopener">${ICON.instagram} Instagram</a>
+      </div>
+    </div>
+  </div>
+  <div class="fb-posts">
+    ${SITE.socialPosts.map((p) => p.type === 'video'
+      ? `<div class="fb-card fb-video"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(p.url)}&show_text=false&width=267&height=${p.h}" width="267" height="${p.h}" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen title="${p.title} — vidéo Facebook de Loyb"></iframe></div>`
+      : `<div class="fb-card"><iframe src="https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(p.url)}&show_text=true&width=350" width="350" height="${p.h}" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture; web-share" title="${p.title} — publication Facebook de Loyb"></iframe></div>`).join('\n    ')}
+  </div>
+  <div class="wrap fb-nav" hidden><button type="button" class="fb-arrow" data-dir="-1" aria-label="Publications précédentes">←</button><button type="button" class="fb-arrow" data-dir="1" aria-label="Publications suivantes">→</button></div>
+</section>
+<script>(function(){var r=document.querySelector('.fb-posts'),n=document.querySelector('.fb-nav');if(!r||!n)return;function u(){n.hidden=r.scrollWidth<=r.clientWidth+4}u();addEventListener('resize',u);n.addEventListener('click',function(e){var b=e.target.closest('.fb-arrow');if(b)r.scrollBy({left:b.dataset.dir*380,behavior:'smooth'})})})();</script>` : ''}
+
 <section class="dark blog-band">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Blog</span><h2>Conseils pour être <em>trouvé</em> et choisi</h2></div>

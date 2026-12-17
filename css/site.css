@@ -536,3 +536,17 @@ table.inclus td:last-child{white-space:nowrap}
 .rv-score .rv-btn{margin-left:10px;padding:12px 20px;font-size:14px;white-space:nowrap}
 @media(max-width:560px){.rv-score{flex-wrap:wrap}.rv-score .rv-btn{margin-left:0;width:100%;justify-content:center}}
 .rv-count{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}.rv-count:hover{color:var(--ink)}
+
+/* publications Facebook (accueil) */
+.social-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin-bottom:clamp(32px,4vw,56px)}
+.social-head .sec-head{margin-bottom:0}
+.social-band .btn svg{width:18px;height:18px}
+.fb-posts{--pad:max(var(--gut),calc((100% - var(--max))/2 + var(--gut)));display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:6px var(--pad) 24px;scrollbar-width:none}
+.fb-posts::-webkit-scrollbar{display:none}
+.fb-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}.fb-nav[hidden]{display:none}
+.fb-arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--ink,#0B1020);font-size:20px;cursor:pointer;transition:background .2s,border-color .2s}
+.fb-arrow:hover{border-color:var(--blue);color:var(--blue)}
+.fb-card{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:var(--shadow);overflow:hidden}
+.fb-card iframe{display:block;border:0;border-radius:6px;max-width:none}
+.fb-video{background:#0B1020;align-items:center}
+@media(max-width:420px){.fb-card{padding:4px}.fb-posts{gap:12px}}
