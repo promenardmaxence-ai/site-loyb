@@ -228,19 +228,19 @@ const faqSchema = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPag
 // liens vers d'autres pages
 // ------------------------------------------------------------------ articles conseillés (maillage vers le blog)
 const READS = {
-  '/creation-site-internet-rouen.html': ['/creer-site-internet-entreprise-etapes.html', '/article-prix-site-web-rouen.html', '/agence-web-ou-freelance-rouen.html'],
+  '/creation-site-internet-rouen.html': ['/pages-indispensables-site-vitrine.html', '/creer-site-internet-entreprise-etapes.html', '/article-prix-site-web-rouen.html'],
   '/creation-site-e-commerce-rouen.html': ['/site-vitrine-ou-boutique-en-ligne-rouen.html', '/creer-site-internet-entreprise-etapes.html', '/site-internet-ou-page-facebook.html'],
   '/referencement-naturel-rouen.html': ['/prix-referencement-naturel-rouen.html', '/referencement-intelligence-artificielle-chatgpt.html', '/erreurs-petit-site-introuvable-google.html'],
-  '/refonte-site-internet-rouen.html': ['/erreurs-petit-site-introuvable-google.html', '/delai-apparaitre-google-nouveau-site.html', '/prix-referencement-naturel-rouen.html'],
-  '/site-internet-artisan-commercant-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/site-internet-ou-page-facebook.html', '/site-vitrine-ou-boutique-en-ligne-rouen.html'],
+  '/refonte-site-internet-rouen.html': ['/signes-refaire-site-internet.html', '/erreurs-petit-site-introuvable-google.html', '/test-5-secondes-site-internet.html'],
+  '/site-internet-artisan-commercant-rouen.html': ['/test-5-secondes-site-internet.html', '/fiche-google-business-profile-commercants-rouen.html', '/site-internet-ou-page-facebook.html'],
   '/community-manager-rouen.html': ['/site-internet-ou-page-facebook.html', '/fiche-google-business-profile-commercants-rouen.html', '/referencement-intelligence-artificielle-chatgpt.html'],
-  '/formateur-creation-site-web-rouen.html': ['/creer-site-internet-entreprise-etapes.html', '/erreurs-petit-site-introuvable-google.html', '/referencement-intelligence-artificielle-chatgpt.html'],
+  '/formateur-creation-site-web-rouen.html': ['/pages-indispensables-site-vitrine.html', '/creer-site-internet-entreprise-etapes.html', '/test-5-secondes-site-internet.html'],
   '/creation-boutique-en-ligne-createur-artisan.html': ['/site-vitrine-ou-boutique-en-ligne-rouen.html', '/site-internet-ou-page-facebook.html', '/referencement-intelligence-artificielle-chatgpt.html'],
   '/site-internet-entreprise-batiment-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/article-prix-site-web-rouen.html', '/prix-referencement-naturel-rouen.html'],
   '/site-internet-restaurant-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/site-internet-ou-page-facebook.html', '/article-prix-site-web-rouen.html'],
   '/site-internet-coiffeur-institut-beaute-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/site-internet-ou-page-facebook.html', '/creer-site-internet-entreprise-etapes.html'],
-  '/site-internet-therapeute-praticien-rouen.html': ['/delai-apparaitre-google-nouveau-site.html', '/creer-site-internet-entreprise-etapes.html', '/erreurs-petit-site-introuvable-google.html'],
-  '/site-internet-par-metier.html': ['/creer-site-internet-entreprise-etapes.html', '/site-internet-ou-page-facebook.html', '/article-prix-site-web-rouen.html'],
+  '/site-internet-therapeute-praticien-rouen.html': ['/test-5-secondes-site-internet.html', '/creer-site-internet-entreprise-etapes.html', '/delai-apparaitre-google-nouveau-site.html'],
+  '/site-internet-par-metier.html': ['/pages-indispensables-site-vitrine.html', '/site-internet-ou-page-facebook.html', '/article-prix-site-web-rouen.html'],
   '/zones-intervention.html': ['/agence-web-ou-freelance-rouen.html', '/article-prix-site-web-rouen.html', '/fiche-google-business-profile-commercants-rouen.html'],
 };
 const CITY_READS = ['/agence-web-ou-freelance-rouen.html', '/article-prix-site-web-rouen.html', '/creer-site-internet-entreprise-etapes.html'];

@@ -1,6 +1,24 @@
 // Liste des articles du blog (utilisée par l'accueil, le blog et le sitemap)
 export const POSTS = [
   {
+    href: '/test-5-secondes-site-internet.html',
+    title: 'Votre site passe-t-il le test des 5 secondes ?',
+    excerpt: "Ce que vous faites, où vous intervenez, comment vous contacter : trois informations qui doivent sauter aux yeux dès le premier écran. Faites le test.",
+    date: '2026-12-17', dateLabel: '17 décembre 2026', read: '5 min', cat: 'Création de site',
+  },
+  {
+    href: '/pages-indispensables-site-vitrine.html',
+    title: 'Les 5 pages indispensables d’un site vitrine',
+    excerpt: "Accueil, services, à propos, réalisations et avis, contact : le rôle de chaque page et ce qu'elle doit contenir pour transformer un visiteur en client.",
+    date: '2026-12-17', dateLabel: '17 décembre 2026', read: '6 min', cat: 'Création de site',
+  },
+  {
+    href: '/signes-refaire-site-internet.html',
+    title: '4 signes qu’il est temps de refaire votre site',
+    excerpt: "Plus de 5 ans, gêne à le montrer, aucun contact, impossible à modifier : quatre signes qu'une refonte s'impose, et comment la faire sans rien perdre.",
+    date: '2026-12-17', dateLabel: '17 décembre 2026', read: '5 min', cat: 'Création de site',
+  },
+  {
     href: '/prix-referencement-naturel-rouen.html',
     title: 'Prix du référencement naturel à Rouen : ce que vous payez vraiment',
     excerpt: "Audit, prestation à la tâche ou accompagnement mensuel : ce que doit contenir un prix honnête, pourquoi 3 mois minimum, et les offres à fuir.",

@@ -21,7 +21,8 @@ for (const pg of pages) {
   seen.add(pg.path);
   const out = path.join(ROOT, pg.path);
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  const html = renderPage(pg);
+  // typographie française : espaces insécables dans les guillemets « … »
+  const html = renderPage(pg).replace(/« /g, '«\u00A0').replace(/ »/g, '\u00A0»');
   fs.writeFileSync(out, html);
   pg._hash = contentHash(html);
 }
@@ -59,6 +60,19 @@ const urls = pages.filter((p) => !p.noindex && p.path !== '/404.html').map((p) =
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 console.log(`sitemap : ${urls.length} URL`);
+
+// llms.txt : résumé du site pour les assistants IA (ChatGPT, Perplexity…), généré depuis les pages
+{
+  const idx = pages.filter((p) => !p.noindex && !['/404.html', '/merci.html', '/mentions-legales.html', '/politique-confidentialite.html'].includes(p.path));
+  const strip = (t) => String(t || '').replace(/\s*\|\s*Loyb.*$/, '').replace(/<[^>]+>/g, '');
+  const line = (p) => `- [${strip(p.title)}](${SITE.url}${p.path === '/index.html' ? '/' : p.path}): ${p.description}`;
+  const grp = (re) => idx.filter((p) => re.test(p.path)).map(line).join('\n');
+  const blog = new Set((await import(pathToFileURL(path.join(dir, 'posts-index.mjs')).href)).POSTS.map((p) => p.href));
+  const isCity = (p) => /^\/creation-site-internet-(?!rouen)/.test(p.path) || p.path === '/zones-intervention.html';
+  const services = idx.filter((p) => !blog.has(p.path) && !isCity(p) && p.path !== '/actualites.html').map(line).join('\n');
+  const txt = `# Loyb\n\n> Loyb est l'activité de ${SITE.owner}, créateur de sites internet et référenceur indépendant à Rouen (Normandie) : sites vitrines sur mesure dès ${SITE.prices.vitrine} €, boutiques en ligne, refonte, référencement naturel (SEO local), community management et formation. Devis gratuit sous 24 h.\n\nTéléphone : ${SITE.phone}. Zone : Rouen, la métropole rouennaise et la Normandie ; projets à distance partout en France.\n\n## Services et pages principales\n\n${services}\n\n## Zones d'intervention\n\n${idx.filter(isCity).map(line).join('\n')}\n\n## Blog\n\n${idx.filter((p) => blog.has(p.path)).map(line).join('\n')}\n`;
+  fs.writeFileSync(path.join(ROOT, 'llms.txt'), txt);
+}
 
 // liste pour les images de partage
 fs.writeFileSync(path.join(ROOT, '_src/pages.json'), JSON.stringify(pages.map((p) => ({ path: p.path, og: p.og, title: p.ogTitle || p.title, kicker: p.ogKicker || (p.hero && p.hero.eyebrow) || 'Loyb', h1: p.hero && p.hero.h1 })), null, 1));

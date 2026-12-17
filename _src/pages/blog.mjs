@@ -639,4 +639,123 @@ article({
     ['/fiche-google-business-profile-commercants-rouen.html', 'Guide de la fiche Google Business Profile', 'Article'],
   ],
 }),
+// =====================================================================  5 pages indispensables
+article({
+  path: '/pages-indispensables-site-vitrine.html',
+  title: 'Site vitrine : les 5 pages indispensables | Loyb',
+  description: 'Accueil, services, à propos, réalisations et avis, contact : les 5 pages indispensables d’un site vitrine, le rôle de chacune et ce qu’elle doit contenir.',
+  cat: 'Création de site', h1: 'Les 5 pages <em>indispensables</em> d’un site vitrine',
+  lede: 'Un site vitrine efficace n’a pas besoin de trente pages. Il lui en faut cinq, bien pensées, qui ont chacune un rôle précis : transformer un visiteur en client.',
+  date: '2026-12-17', dateLabel: '17 décembre 2026', read: '6 min',
+  tocItems: [['accueil', 'La page d’accueil'], ['services', 'Une page par service'], ['a-propos', 'La page à propos'], ['realisations', 'Réalisations et avis'], ['contact', 'La page contact'], ['ensuite', 'Et ensuite ?']],
+  body: `
+<p>Quand on prépare son site, la tentation est de tout mettre sur une seule page, ou au contraire d’en multiplier sans savoir à quoi elles servent. Dans les deux cas, le visiteur se perd et Google comprend mal ce que vous proposez. Voici les cinq pages qui forment la base de presque tous les sites vitrines que je crée, et ce que chacune doit faire.</p>
+
+<h2 id="accueil">1. La page d’accueil : dire qui vous êtes en quelques secondes</h2>
+<p>C’est souvent la première page vue, et le visiteur décide très vite s’il reste. Elle doit répondre immédiatement à trois questions : ce que vous faites, où vous intervenez et comment vous contacter. C’est ce que j’appelle le <a href="/test-5-secondes-site-internet.html">test des 5 secondes</a>.</p>
+<p>Ensuite, elle oriente : un résumé de vos services avec un lien vers chaque page détaillée, quelques preuves (réalisations, avis) et un bouton de contact bien visible. La page d’accueil n’a pas vocation à tout expliquer : elle donne envie d’aller plus loin.</p>
+
+<h2 id="services">2. Une page par service : la page qui attire depuis Google</h2>
+<p>C’est la règle la plus importante pour le référencement. Si vous êtes plombier et que vous faites du dépannage, de la rénovation de salle de bain et de l’entretien de chaudière, chaque prestation mérite sa propre page. Une personne qui cherche « rénovation salle de bain » arrivera directement sur la bonne page, avec un titre et un texte qui répondent exactement à sa recherche.</p>
+<p>Chaque page service présente la prestation, pour qui elle est faite, comment elle se déroule, la zone couverte et, si possible, un ordre de prix. Une page fourre-tout « Nos services » avec cinq lignes par prestation ne peut pas se positionner sur cinq recherches différentes.</p>
+
+<h2 id="a-propos">3. La page à propos : la confiance avant le premier appel</h2>
+<p>Pour une petite entreprise, la personne compte autant que le service. La page à propos montre qui se cache derrière le site : votre parcours, votre façon de travailler, une vraie photo. C’est souvent l’une des pages les plus consultées avant une prise de contact, surtout dans les métiers où l’on vient chez le client ou où l’on travaille sur des sujets personnels.</p>
+<p>Elle aide aussi Google : un nom, une activité et une localisation clairement associés renforcent la crédibilité de l’ensemble du site.</p>
+
+<h2 id="realisations">4. Réalisations et avis : la preuve</h2>
+<p>Dire que l’on fait du bon travail ne suffit pas ; il faut le montrer. Photos de chantiers, avant/après, projets terminés, accompagnés de quelques lignes de contexte : le besoin du client, ce qui a été fait, le résultat. Vous pouvez y ajouter les avis de vos clients, en renvoyant vers votre fiche Google pour qu’ils soient vérifiables.</p>
+<p>Pas encore beaucoup de réalisations ? Deux ou trois projets bien présentés valent mieux qu’une galerie de vingt photos sans explication. Vous pouvez voir comment je présente <a href="/realisations.html">mes propres réalisations</a>.</p>
+
+<h2 id="contact">5. La page contact : ne rien laisser au hasard</h2>
+<p>Elle doit être la plus simple possible : un téléphone cliquable sur mobile, un formulaire court (nom, moyen de contact, message), votre zone d’intervention, vos horaires et, si vous recevez du public, l’adresse et un plan. Indiquez aussi le délai de réponse : « réponse sous 24 h » rassure plus qu’un formulaire sans promesse.</p>
+<p>Le contact ne se limite pas à cette page : un bouton d’appel ou de devis visible sur toutes les pages évite au visiteur de le chercher.</p>
+
+<h2 id="ensuite">Et ensuite ?</h2>
+<p>Ces cinq pages sont le socle. Selon votre activité, on peut y ajouter une FAQ, des pages par ville si vous couvrez plusieurs secteurs, ou un blog pour répondre aux questions de vos clients. Mais mieux vaut cinq pages solides que quinze pages vides.</p>
+<p>Il vous en manque une ? C’est exactement ce que l’on construit ensemble lors d’une <a href="/creation-site-internet-rouen.html">création de site vitrine à Rouen</a>. Pour la méthode complète, lisez aussi <a href="/creer-site-internet-entreprise-etapes.html">les 7 étapes pour créer le site de son entreprise</a>.</p>`,
+  seeAlso: [
+    ['/creation-site-internet-rouen.html', 'Création de site vitrine à Rouen', 'Service'],
+    ['/test-5-secondes-site-internet.html', 'Le test des 5 secondes', 'Article'],
+    ['/article-prix-site-web-rouen.html', 'Prix d’un site vitrine à Rouen', 'Article'],
+  ],
+}),
+// =====================================================================  4 signes refonte
+article({
+  path: '/signes-refaire-site-internet.html',
+  title: 'Refaire son site internet : 4 signes qui alertent | Loyb',
+  description: 'Site de plus de 5 ans, gêne à le montrer, aucun contact, impossible à modifier : 4 signes qu’il est temps de refaire votre site internet.',
+  cat: 'Création de site', h1: '4 signes qu’il est temps de <em>refaire</em> votre site',
+  lede: 'Un site peut vous desservir sans que vous le sachiez. Voici quatre signes simples pour savoir s’il est temps de le refaire, et ce qu’une refonte doit corriger.',
+  date: '2026-12-17', dateLabel: '17 décembre 2026', read: '5 min',
+  tocItems: [['age', 'Il a plus de 5 ans'], ['montrer', 'Vous évitez de le montrer'], ['contacts', 'Il ne vous apporte aucun contact'], ['modifier', 'Vous ne pouvez pas le modifier'], ['refonte', 'Refaire sans tout perdre']],
+  body: `
+<p>Beaucoup d’entreprises ont un site « qui existe », mis en ligne il y a quelques années et jamais retouché depuis. Il ne coûte pas grand-chose, alors on le garde. Le problème, c’est qu’un site daté ne se contente pas d’être inutile : il peut faire fuir des clients qui, sans lui, vous auraient appelé. Combien de ces quatre signes reconnaissez-vous ?</p>
+
+<h2 id="age">1. Il a plus de 5 ans</h2>
+<p>En cinq ans, les usages changent beaucoup : la majorité des visites se fait désormais sur téléphone, les attentes en matière de vitesse ont augmenté et Google tient compte de l’expérience sur mobile. Un site conçu avant ces évolutions s’affiche souvent mal sur smartphone, charge lentement ou repose sur des technologies qui ne sont plus mises à jour, avec des risques de sécurité.</p>
+<p>L’âge n’est pas un problème en soi ; c’est un bon moment pour vérifier que le site tient toujours la route.</p>
+
+<h2 id="montrer">2. Vous évitez de le montrer</h2>
+<p>C’est le signe le plus révélateur. Quand un client vous demande votre site, vous répondez « il n’est pas à jour » ou vous préférez donner votre page Facebook ? Si vous n’êtes pas fier de votre site, vos prospects ne seront pas convaincus non plus. Votre site devrait être votre meilleur commercial, pas quelque chose que l’on cache.</p>
+
+<h2 id="contacts">3. Il ne vous apporte aucun contact</h2>
+<p>Un site vitrine a un objectif : générer des appels, des demandes de devis ou des visites. S’il ne vous apporte jamais de nouveaux clients, plusieurs causes sont possibles : il n’apparaît pas sur Google, le visiteur ne comprend pas tout de suite ce que vous faites, ou le moyen de vous contacter est difficile à trouver. Ces points se vérifient rapidement, par exemple avec le <a href="/test-5-secondes-site-internet.html">test des 5 secondes</a> et la liste des <a href="/erreurs-petit-site-introuvable-google.html">erreurs qui rendent un site introuvable</a>.</p>
+
+<h2 id="modifier">4. Vous ne pouvez pas le modifier</h2>
+<p>Changer un horaire, ajouter une photo ou une prestation ne devrait pas demander d’appeler un prestataire ni de payer à chaque fois. Si votre site est bloqué parce que vous n’avez pas les accès, que l’outil est trop compliqué ou que la personne qui l’a créé a disparu, il finit par se figer, et un site figé perd peu à peu en crédibilité comme en visibilité.</p>
+<p>Vérifiez au passage que le nom de domaine est bien à votre nom : c’est votre adresse sur internet, elle doit vous appartenir.</p>
+
+<h2 id="refonte">Refaire sans tout perdre</h2>
+<p>Une refonte ne consiste pas à tout jeter. Si votre site actuel a des pages qui reçoivent des visites depuis Google, il faut les conserver ou les rediriger proprement vers les nouvelles adresses, sinon vous perdez ce qui a été acquis. On garde ce qui fonctionne, on corrige ce qui bloque et on repart sur une base rapide, claire et facile à mettre à jour.</p>
+<p>Vous vous reconnaissez dans au moins un de ces signes ? Découvrez comment se déroule une <a href="/refonte-site-internet-rouen.html">refonte de site internet à Rouen</a>, ou <a href="/contact.html">demandez un avis gratuit</a> sur votre site actuel.</p>`,
+  seeAlso: [
+    ['/refonte-site-internet-rouen.html', 'Refonte de site internet à Rouen', 'Service'],
+    ['/erreurs-petit-site-introuvable-google.html', 'Les erreurs qui rendent un site introuvable', 'Article'],
+    ['/test-5-secondes-site-internet.html', 'Le test des 5 secondes', 'Article'],
+  ],
+}),
+// =====================================================================  test des 5 secondes
+article({
+  path: '/test-5-secondes-site-internet.html',
+  title: 'Le test des 5 secondes : votre site est-il clair ? | Loyb',
+  description: 'En arrivant sur votre site, un visiteur doit comprendre tout de suite ce que vous faites, où vous intervenez et comment vous contacter. Faites le test.',
+  cat: 'Création de site', h1: 'Votre site passe-t-il le <em>test des 5 secondes</em> ?',
+  lede: 'Un visiteur décide en quelques instants s’il reste sur votre site ou s’il retourne sur Google. Trois informations doivent sauter aux yeux. Voici comment vérifier les vôtres.',
+  date: '2026-12-17', dateLabel: '17 décembre 2026', read: '5 min',
+  tocItems: [['test', 'Le principe du test'], ['quoi', 'Ce que vous faites'], ['ou', 'Où vous intervenez'], ['contact', 'Comment vous contacter'], ['faire', 'Faire le test'], ['corriger', 'Si votre site échoue']],
+  body: `
+<p>Sur internet, personne ne lit une page de haut en bas avant de décider. Le visiteur balaye l’écran, cherche un signe qu’il est au bon endroit, et s’il ne le trouve pas, il revient en arrière et clique sur le concurrent suivant. Pour une entreprise locale, cela se joue dans le premier écran, celui que l’on voit sans faire défiler.</p>
+
+<h2 id="test">Le principe du test</h2>
+<p>Montrez la page d’accueil de votre site, sur un téléphone, à quelqu’un qui ne vous connaît pas. Laissez-lui cinq secondes, puis cachez l’écran et posez-lui trois questions. S’il ne sait pas répondre à l’une d’elles, votre site perd probablement des clients.</p>
+
+<h2 id="quoi">1. Ce que vous faites</h2>
+<p>Votre métier doit être écrit en gros, en haut de la page, avec des mots simples : « Électricien », « Salon de coiffure », « Création de sites internet ». Pas un slogan, pas une formule poétique : un visiteur qui lit « L’excellence à votre service » ne sait toujours pas ce que vous vendez.</p>
+<p>C’est aussi ce titre que Google utilise pour comprendre votre page. Un titre clair aide donc à la fois le visiteur et votre <a href="/referencement-naturel-rouen.html">référencement naturel</a>.</p>
+
+<h2 id="ou">2. Où vous intervenez</h2>
+<p>Pour une entreprise locale, la zone est essentielle. Une personne à Rouen qui tombe sur un artisan sans savoir s’il se déplace chez elle hésitera. Indiquez votre ville ou votre secteur dès le haut de la page : « à Rouen et dans la métropole », « à Elbeuf et alentours ». Cette information compte aussi beaucoup pour apparaître sur les recherches du type « métier + ville ».</p>
+
+<h2 id="contact">3. Comment vous contacter</h2>
+<p>Le visiteur convaincu doit pouvoir agir tout de suite : un bouton « Appeler » ou « Demander un devis » visible sans chercher, cliquable sur mobile. Si le téléphone n’apparaît qu’en bas de page, dans le pied de page en petits caractères, une partie des visiteurs abandonne avant de le trouver.</p>
+
+<h2 id="faire">Faire le test vous-même</h2>
+<ul>
+  <li>Ouvrez votre site sur votre téléphone, en navigation privée.</li>
+  <li>Regardez uniquement le premier écran, sans faire défiler.</li>
+  <li>Demandez-vous : mon métier est-il écrit clairement ? Ma ville ou ma zone apparaît-elle ? Puis-je appeler ou demander un devis en un geste ?</li>
+  <li>Encore mieux : faites-le faire par un proche qui ne connaît pas votre activité.</li>
+</ul>
+<p>Un seul « non » suffit pour que le visiteur parte chez le concurrent.</p>
+
+<h2 id="corriger">Si votre site échoue</h2>
+<p>La bonne nouvelle, c’est que c’est souvent l’une des corrections les plus rapides : retravailler le titre principal, ajouter la zone d’intervention, placer un bouton de contact bien visible. Si le reste du site est daté ou ne s’affiche pas bien sur mobile, il est peut-être temps d’aller plus loin : voyez les <a href="/signes-refaire-site-internet.html">4 signes qu’il faut refaire son site</a>.</p>
+<p>Tous les sites que je crée sont pensés pour passer ce test dès le premier écran. Découvrez la <a href="/creation-site-internet-rouen.html">création de site internet à Rouen</a>, ou envoyez-moi l’adresse de votre site pour un <a href="/contact.html">avis gratuit</a>.</p>`,
+  seeAlso: [
+    ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
+    ['/pages-indispensables-site-vitrine.html', 'Les 5 pages indispensables d’un site vitrine', 'Article'],
+    ['/signes-refaire-site-internet.html', '4 signes qu’il est temps de refaire son site', 'Article'],
+  ],
+}),
 ];
