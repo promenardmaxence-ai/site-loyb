@@ -1,7 +1,7 @@
 import { ICON, VITRINE, serviceSchema, metierLink, cityLink } from '../layout.mjs';
 
 const card = (icon, title, text) => `<div class="card reveal"><span class="ico">${ICON[icon]}</span><h3>${title}</h3><p>${text}</p></div>`;
-const city = (name, path) => serviceSchema(`Création de site internet à ${name}`, path, `Création de sites internet et référencement local pour les entreprises de ${name}.`, { areaServed: { '@type': 'City', name } });
+const city = (name, path) => serviceSchema(`Création de site internet à ${name}`, path, `Création de sites internet et référencement local pour les entreprises ${/^[AEÉIOUY]/i.test(name) ? 'd’' : 'de '}${name}.`, { areaServed: { '@type': 'City', name } });
 
 export default [
 // =====================================================================
@@ -56,7 +56,7 @@ export default [
     ['Mon entreprise est à Elbeuf, dois-je viser Rouen sur Google ?', 'Pas en priorité. Il est plus rentable d’être bien placé sur votre secteur, où la concurrence est plus faible, puis d’élargir si vous intervenez réellement plus loin.'],
     ['Combien coûte un site internet à Elbeuf ?', `Le tarif est le même qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
   ],
-  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-restaurant-rouen.html')],
+  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-saint-etienne-du-rouvray.html')],
 },
 // =====================================================================
 {
@@ -162,7 +162,7 @@ export default [
     ['Intervenez-vous dans les écoles de Mont-Saint-Aignan ?', 'Oui, j’interviens comme formateur auprès des écoles et des équipes, sur la création de site, le référencement et les réseaux sociaux. Le programme est adapté à chaque public.'],
     ['Combien de temps pour créer le site d’un cabinet ?', 'Comptez 2 à 4 semaines pour un site vitrine, à partir du moment où les textes et les photos sont disponibles.'],
   ],
-  seeAlso: [metierLink('/site-internet-therapeute-praticien-rouen.html'), metierLink('/site-internet-restaurant-rouen.html'), metierLink('/creation-boutique-en-ligne-createur-artisan.html')],
+  seeAlso: [metierLink('/site-internet-therapeute-praticien-rouen.html'), metierLink('/site-internet-restaurant-rouen.html'), cityLink('/creation-site-internet-bois-guillaume.html')],
 },
 // =====================================================================
 {

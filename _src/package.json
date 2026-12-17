@@ -10,7 +10,6 @@
   "devDependencies": {
     "playwright-core": "^1.50.0",
     "sharp": "^0.34.0",
-    "@fontsource/instrument-serif": "^5.1.0",
     "@fontsource-variable/inter": "^5.1.0"
   }
 }

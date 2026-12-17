@@ -450,7 +450,8 @@ export function businessSchema() {
       { '@type': 'Offer', name: 'Création de site vitrine', price: SITE.prices.vitrine, priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', minPrice: SITE.prices.vitrine, priceCurrency: 'EUR' }, url: SITE.url + '/creation-site-internet-rouen.html' },
       { '@type': 'Offer', name: 'Référencement naturel (SEO)', priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: SITE.prices.seo, priceCurrency: 'EUR', unitText: 'MON' }, url: SITE.url + '/referencement-naturel-rouen.html' },
     ],
-    sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.pagesJaunes],
+    sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.pagesJaunes, SITE.googleReviewsPageUrl].filter(Boolean),
+    ...(SITE.googleReviewsPageUrl ? { hasMap: SITE.googleReviewsPageUrl } : {}),
   };
 }
 

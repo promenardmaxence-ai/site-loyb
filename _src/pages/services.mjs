@@ -432,7 +432,7 @@ export default [
   seeAlso: [
     ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
     ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
-    ['/realisations.html', 'Toutes les réalisations', 'Portfolio'],
+    ['/formateur-creation-site-web-rouen.html', 'Formation création de site web et réseaux sociaux', 'Service'],
   ],
 },
 // =====================================================================

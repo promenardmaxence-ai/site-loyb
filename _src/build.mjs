@@ -1,6 +1,7 @@
 // Génère toutes les pages HTML, le sitemap et robots.txt.
 // Usage : node _src/build.mjs
 import fs from 'fs';
+import crypto from 'crypto';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { SITE } from './site.mjs';
@@ -20,8 +21,28 @@ for (const pg of pages) {
   seen.add(pg.path);
   const out = path.join(ROOT, pg.path);
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, renderPage(pg));
+  const html = renderPage(pg);
+  fs.writeFileSync(out, html);
+  pg._hash = contentHash(html);
 }
+
+// lastmod réel : la date ne change que si le contenu de la page (titre, description, <main>) a changé.
+// Mémorisé dans _src/lastmod.json (versionné).
+function contentHash(html) {
+  const pick = (re) => (html.match(re) || [''])[0];
+  return crypto.createHash('sha1').update(pick(/<title>[\s\S]*?<\/title>/) + pick(/<meta name="description"[^>]*>/) + pick(/<main[\s\S]*<\/main>/)).digest('hex').slice(0, 16);
+}
+const LM_FILE = path.join(ROOT, '_src/lastmod.json');
+const lmOld = fs.existsSync(LM_FILE) ? JSON.parse(fs.readFileSync(LM_FILE, 'utf8')) : {};
+const NOW = new Date().toISOString().slice(0, 10);
+const lmNew = {};
+for (const p of pages) {
+  const prev = lmOld[p.path];
+  lmNew[p.path] = { hash: p._hash, date: prev && prev.hash === p._hash ? prev.date : NOW };
+}
+fs.writeFileSync(LM_FILE, JSON.stringify(lmNew, null, 1) + '\n');
+const changed = pages.filter((p) => lmNew[p.path].date === NOW && (!lmOld[p.path] || lmOld[p.path].hash !== p._hash));
+if (changed.length) console.log(`contenu modifié : ${changed.map((p) => p.path).join(', ')}`);
 console.log(`${pages.length} pages générées`);
 
 // vérif. titres / descriptions uniques
@@ -33,7 +54,7 @@ for (const k of ['title', 'description']) {
 // sitemap (pages indexables uniquement)
 const urls = pages.filter((p) => !p.noindex && p.path !== '/404.html').map((p) => {
   const loc = SITE.url + (p.path === '/index.html' ? '/' : p.path);
-  return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${p.lastmod || TODAY}</lastmod>\n  </url>`;
+  return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${p.lastmod || lmNew[p.path].date}</lastmod>\n  </url>`;
 });
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);

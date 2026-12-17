@@ -21,8 +21,8 @@ const html = (pg) => {
   const title = (pg.h1 || pg.title.replace(/\s*\|\s*Loyb$/, '')).replace(/<(?!\/?em>)[^>]+>/g, '');
   const vis = visualFor(pg.path);
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:IS;src:url("${url('fonts/fraunces.woff2')}")}
-@font-face{font-family:IS;font-style:italic;src:url("${url('fonts/fraunces-italic.woff2')}")}
+@font-face{font-family:IS;src:url("${url('fonts/fraunces.woff2')}");font-weight:300 700}
+@font-face{font-family:IS;font-style:italic;src:url("${url('fonts/fraunces-italic.woff2')}");font-weight:300 700}
 @font-face{font-family:Inter;src:url("${url('fonts/inter.woff2')}");font-weight:100 900}
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;overflow:hidden;background:#0B1020;color:#F4F2EC;font-family:Inter;position:relative}
@@ -31,7 +31,7 @@ body{width:1200px;height:630px;overflow:hidden;background:#0B1020;color:#F4F2EC;
 .wrap{position:absolute;inset:0;padding:64px 72px;display:flex;flex-direction:column}
 .k{font-size:20px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#C9A66B;display:flex;align-items:center;gap:14px}
 .k:before{content:"";width:30px;height:1px;background:#C9A66B}
-h1{font-family:IS;font-weight:400;font-size:${vis ? (title.length > 50 ? 54 : 64) : (title.length > 70 ? 60 : title.length > 45 ? 70 : 84)}px;line-height:1.02;margin-top:28px;max-width:${vis ? 560 : 1000}px}
+h1{font-family:IS;font-weight:500;letter-spacing:-.02em;font-size:${vis ? (title.length > 50 ? 54 : 64) : (title.length > 70 ? 60 : title.length > 45 ? 70 : 84)}px;line-height:1.02;margin-top:28px;max-width:${vis ? 560 : 1000}px}
 h1 em{color:#C9A66B}
 .f{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:22px;color:#AEB4C6}
 .f img{height:34px}

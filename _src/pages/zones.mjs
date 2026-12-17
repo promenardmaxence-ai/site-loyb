@@ -4,7 +4,7 @@ import { ICON, VITRINE, CITIES, METIERS, serviceSchema, metierLink, cityLink } f
 
 const card = (icon, title, text) => `<div class="card reveal"><span class="ico">${ICON[icon]}</span><h3>${title}</h3><p>${text}</p></div>`;
 const offer = { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: SITE.prices.vitrine, priceCurrency: 'EUR' } };
-const city = (name, path) => serviceSchema(`Création de site internet à ${name}`, path, `Création de sites internet et référencement local pour les entreprises de ${name}.`, { areaServed: { '@type': 'City', name }, offers: offer });
+const city = (name, path) => serviceSchema(`Création de site internet à ${name}`, path, `Création de sites internet et référencement local pour les entreprises ${/^[AEÉIOUY]/i.test(name) ? 'd’' : 'de '}${name}.`, { areaServed: { '@type': 'City', name }, offers: offer });
 const crumbs = (label) => [['Zones d’intervention', '/zones-intervention.html'], [label]];
 
 // ------------------------------------------------------------------ carte de l'agglomération (SVG, sans dépendance)
@@ -108,7 +108,7 @@ export default [
     ['Mon cabinet est à Bois-Guillaume mais mes patients viennent de tout le plateau, comment le gérer ?', 'Votre site indique votre adresse et cite naturellement les communes d’où viennent vos patients. Votre fiche Google fait le reste pour les recherches « près de moi ».'],
     ['Pouvez-vous aussi gérer ma fiche Google ?', 'Oui, sa mise en place et son harmonisation avec le site font partie du lancement. Un suivi régulier est possible avec l’accompagnement en référencement.'],
   ],
-  seeAlso: [metierLink('/site-internet-therapeute-praticien-rouen.html'), metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), metierLink('/site-internet-entreprise-batiment-rouen.html')],
+  seeAlso: [metierLink('/site-internet-therapeute-praticien-rouen.html'), metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), cityLink('/creation-site-internet-mont-saint-aignan.html')],
 },
 // =====================================================================  Le Grand-Quevilly
 {
@@ -162,7 +162,7 @@ export default [
     ['Combien coûte un site internet au Grand-Quevilly ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
     ['Pouvez-vous reprendre mon ancien site ?', 'Oui. Une refonte conserve ce qui fonctionne déjà sur Google et redirige les anciennes pages, pour ne pas perdre votre visibilité.'],
   ],
-  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-coiffeur-institut-beaute-rouen.html')],
+  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-le-petit-quevilly.html')],
 },
 // =====================================================================  Darnétal
 {
@@ -216,7 +216,7 @@ export default [
     ['Combien coûte un site internet à Darnétal ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure ; une boutique en ligne est sur devis.`],
     ['Pouvez-vous faire les photos de mon atelier ?', 'Pour des photos simples du lieu et du travail en cours, oui, lors du rendez-vous. Pour un shooting produit poussé, je vous oriente vers un photographe.'],
   ],
-  seeAlso: [metierLink('/creation-boutique-en-ligne-createur-artisan.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-entreprise-batiment-rouen.html')],
+  seeAlso: [metierLink('/creation-boutique-en-ligne-createur-artisan.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-bois-guillaume.html')],
 },
 // =====================================================================  Saint-Étienne-du-Rouvray
 {
@@ -269,7 +269,7 @@ export default [
     ['Mon entreprise est au Madrillet et travaille surtout avec d’autres entreprises : un site est-il utile ?', 'Oui. Avant de vous contacter, un client ou un partenaire vérifie presque toujours votre site. Il doit présenter clairement vos savoir-faire, vos références et la manière de vous joindre.'],
     ['Combien coûte un site internet à Saint-Étienne-du-Rouvray ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
   ],
-  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-restaurant-rouen.html')],
+  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-elbeuf.html')],
 },
 // =====================================================================  Le Petit-Quevilly
 {
@@ -322,7 +322,7 @@ export default [
     ['Je suis tout près de Rouen : dois-je viser « Rouen » sur Google ?', 'Commencez par votre commune et votre quartier, où la concurrence est plus faible et les clients plus proches. On élargit ensuite si vous servez réellement toute la métropole.'],
     ['Combien coûte un site internet au Petit-Quevilly ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
   ],
-  seeAlso: [metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), metierLink('/site-internet-therapeute-praticien-rouen.html')],
+  seeAlso: [metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-le-grand-quevilly.html')],
 },
 // =====================================================================  page des zones
 {
