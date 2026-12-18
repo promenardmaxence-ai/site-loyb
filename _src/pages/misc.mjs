@@ -117,16 +117,15 @@ export default [
   title: 'Mentions légales | Loyb',
   description: 'Mentions légales du site loyb.fr : éditeur, directeur de la publication, entreprise, hébergeur et propriété intellectuelle.',
   crumbs: [['Mentions légales']],
-  hero: { h1: 'Mentions légales', lede: 'Dernière mise à jour : 14 décembre 2026', ctas: false },
+  hero: { h1: 'Mentions légales', lede: 'Dernière mise à jour : 18 décembre 2026', ctas: false },
   body: `<section><div class="wrap prose">
 <h2>1. Éditeur du site</h2>
-<p>Le site loyb.fr est édité par ${SITE.owner}, sous la marque Loyb.</p>
+<p>Le site loyb.fr est édité par ${SITE.owner}, entrepreneur individuel (EI), sous le nom commercial Loyb.</p>
 <ul><li>Adresse : ${a.street}, ${a.postalCode} ${a.city}, France</li><li>E-mail : ${mail}</li><li>Téléphone : ${SITE.phone}</li></ul>
 <h2>2. Directeur de la publication</h2>
 <p>${SITE.owner}, responsable de la publication et de la gestion technique du site.</p>
 <h2>3. Entreprise</h2>
-<p>L’entreprise est gérée par Céléna Chevet.</p>
-<ul><li>SIREN : 983 900 788</li><li>Adresse : ${a.street}, ${a.postalCode} ${a.city}, France</li></ul>
+<ul><li>Exploitant : ${SITE.owner}, entrepreneur individuel (EI)</li><li>Nom commercial : Loyb</li><li>SIRET : ${SITE.siret}</li><li>Code APE : ${SITE.ape}</li><li>Adresse : ${a.street}, ${a.postalCode} ${a.city}, France</li></ul>
 <h2>4. Hébergeur</h2>
 <ul><li>Hostinger International Ltd.</li><li>61 Lordou Vironos Street, 6023 Larnaca, Chypre</li><li>Site web : <a href="https://www.hostinger.fr" target="_blank" rel="noopener">www.hostinger.fr</a></li></ul>
 <h2>5. Propriété intellectuelle</h2>
@@ -149,13 +148,13 @@ export default [
   title: 'Politique de confidentialité | Loyb',
   description: 'Politique de confidentialité de loyb.fr : données collectées, finalités, durée de conservation, cookies et droits des utilisateurs (RGPD).',
   crumbs: [['Politique de confidentialité']],
-  hero: { h1: 'Politique de confidentialité', lede: 'Dernière mise à jour : 14 décembre 2026', ctas: false },
+  hero: { h1: 'Politique de confidentialité', lede: 'Dernière mise à jour : 18 décembre 2026', ctas: false },
   body: `<section><div class="wrap prose">
 <p>Chez Loyb, nous attachons une grande importance à la protection de vos données personnelles. Cette politique vous informe, en toute transparence, sur la manière dont vos informations sont collectées, utilisées et protégées lors de votre visite sur loyb.fr.</p>
 <h2>1. Responsable du traitement</h2>
 <p>Le responsable du traitement est ${SITE.owner}, éditeur et directeur de la publication du site loyb.fr.</p>
 <ul><li>Ville : ${a.city}, France</li><li>Contact : ${mail}</li><li>Téléphone : ${SITE.phone}</li></ul>
-<p>L’entreprise est gérée par Céléna Chevet (SIREN 983 900 788).</p>
+<p>Loyb est l’entreprise individuelle de ${SITE.owner} (SIRET ${SITE.siret}).</p>
 <h2>2. Données collectées</h2>
 <ul><li>Via le formulaire de contact : nom, entreprise, e-mail, téléphone, message.</li><li>Via la navigation : adresse IP, type de navigateur, pages consultées, durée de la visite (mesure d’audience via Google Analytics).</li></ul>
 <h2>3. Finalités du traitement</h2>

@@ -8,6 +8,9 @@ export const SITE = {
   name: 'Loyb',
   url: 'https://loyb.fr',
   owner: 'Maxence Ménard',
+  // entreprise individuelle (vérifié sur l'annuaire des entreprises le 18/12/2026)
+  siret: '947 504 783 00020',
+  ape: '62.01Z (programmation informatique)',
 
   // TODO : passer à une adresse @loyb.fr (ex. contact@loyb.fr) dès qu'elle existe.
   // C'est le seul endroit à modifier.
