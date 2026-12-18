@@ -121,11 +121,11 @@ export default [
   body: `<section><div class="wrap prose">
 <h2>1. Éditeur du site</h2>
 <p>Le site loyb.fr est édité par ${SITE.owner}, entrepreneur individuel (EI), sous le nom commercial Loyb.</p>
-<ul><li>Adresse : ${a.street}, ${a.postalCode} ${a.city}, France</li><li>E-mail : ${mail}</li><li>Téléphone : ${SITE.phone}</li></ul>
+<ul><li>Adresse : ${SITE.legalAddress.street}, ${SITE.legalAddress.postalCode} ${SITE.legalAddress.city}, France</li><li>E-mail : ${mail}</li><li>Téléphone : ${SITE.phone}</li></ul>
 <h2>2. Directeur de la publication</h2>
 <p>${SITE.owner}, responsable de la publication et de la gestion technique du site.</p>
 <h2>3. Entreprise</h2>
-<ul><li>Exploitant : ${SITE.owner}, entrepreneur individuel (EI)</li><li>Nom commercial : Loyb</li><li>SIRET : ${SITE.siret}</li><li>Code APE : ${SITE.ape}</li><li>Adresse : ${a.street}, ${a.postalCode} ${a.city}, France</li></ul>
+<ul><li>Exploitant : ${SITE.owner}, entrepreneur individuel (EI)</li><li>Nom commercial : Loyb</li><li>SIRET : ${SITE.siret}</li><li>Code APE : ${SITE.ape}</li><li>Adresse : ${SITE.legalAddress.street}, ${SITE.legalAddress.postalCode} ${SITE.legalAddress.city}, France</li></ul>
 <h2>4. Hébergeur</h2>
 <ul><li>Hostinger International Ltd.</li><li>61 Lordou Vironos Street, 6023 Larnaca, Chypre</li><li>Site web : <a href="https://www.hostinger.fr" target="_blank" rel="noopener">www.hostinger.fr</a></li></ul>
 <h2>5. Propriété intellectuelle</h2>
@@ -153,7 +153,7 @@ export default [
 <p>Chez Loyb, nous attachons une grande importance à la protection de vos données personnelles. Cette politique vous informe, en toute transparence, sur la manière dont vos informations sont collectées, utilisées et protégées lors de votre visite sur loyb.fr.</p>
 <h2>1. Responsable du traitement</h2>
 <p>Le responsable du traitement est ${SITE.owner}, éditeur et directeur de la publication du site loyb.fr.</p>
-<ul><li>Ville : ${a.city}, France</li><li>Contact : ${mail}</li><li>Téléphone : ${SITE.phone}</li></ul>
+<ul><li>Adresse : ${SITE.legalAddress.street}, ${SITE.legalAddress.postalCode} ${SITE.legalAddress.city}, France</li><li>Contact : ${mail}</li><li>Téléphone : ${SITE.phone}</li></ul>
 <p>Loyb est l’entreprise individuelle de ${SITE.owner} (SIRET ${SITE.siret}).</p>
 <h2>2. Données collectées</h2>
 <ul><li>Via le formulaire de contact : nom, entreprise, e-mail, téléphone, message.</li><li>Via la navigation : adresse IP, type de navigateur, pages consultées, durée de la visite (mesure d’audience via Google Analytics).</li></ul>

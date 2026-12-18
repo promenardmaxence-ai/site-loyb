@@ -20,13 +20,14 @@ export const SITE = {
   phoneIntl: '+33603418915',
 
   address: {
-    // adresse précise : affichée UNIQUEMENT dans les mentions légales (obligation légale)
-    street: '17 passage Luciline',
+    // zone d'activité affichée sur le site et dans les données structurées
     postalCode: '76000',
     city: 'Rouen',
     region: 'Normandie',
     country: 'FR',
   },
+  // adresse légale de l'entreprise : affichée UNIQUEMENT dans les mentions légales et la politique de confidentialité
+  legalAddress: { street: '6 clos des Champs', postalCode: '76350', city: 'Oissel' },
   geo: { lat: 49.4432, lng: 1.0993 },
 
   // TODO : confirmer que ces deux comptes sont bien ceux de Loyb.
