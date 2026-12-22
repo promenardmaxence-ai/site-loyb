@@ -61,10 +61,11 @@ export const SITE = {
   googleReviewsPageUrl: 'https://g.page/r/CYvMtUWUQwFdEAE',
 
   // Note globale affichée en haut du bloc (tous les avis Google, y compris ceux sans texte).
-  reviewsSummary: { rating: 5, count: 9 },
+  reviewsSummary: { rating: 5, count: 10 },
   // Avis Google recopiés mot pour mot (noms au format « Prénom.Initiale »). Ordre = ordre de la mosaïque.
   // Format : { name: 'Prénom.I', company: 'Entreprise', url: 'https://site-du-client.fr', rating: 5, text: 'Texte exact (\n = retour à la ligne)' }
   reviews: [
+    { name: 'Maryline.V', company: 'Les Lupalines', url: 'https://www.leslupalines.fr/', rating: 5, text: 'Je recommande vivement Maxence pour la création de site et le referencement. Il est très professionnel, à l\'écoute, réactif et engagé dans le projet.\nMaxence a su saisir mon univers pour le mettre en valeur sur mon site internet. Disponible pour des améliorations et de très bons conseils .' },
     { name: 'Clara.C', job: 'Avis Google', rating: 5, text: 'Nous sommes ravis d\'avoir fait appel à Loyb pour nous accompagner dans la création de notre entreprise !\n\nIl a réalisé notre site internet, créé notre identité visuelle et conçu différents supports de communication. Un travail de qualité, soigné et professionnel, avec une vraie capacité à comprendre nos attentes et à les retranscrire visuellement.\n\nNous avons particulièrement apprécié son écoute, sa créativité, sa disponibilité et son accompagnement tout au long du projet.\n\nNous recommandons vivement Loyb à tous ceux qui recherchent un professionnel sérieux, créatif et investi dans leurs projets !' },
     { name: 'Ilona.B', job: 'Avis Google', rating: 5, text: 'Un site web au top et des vidéos de qualité !! Je recommande LOYB et Maxence pour sa créativité et son professionnalisme !' },
     { name: 'Skyceo', rating: 5, text: 'Entreprise sérieuse\nLe patron est très sympa\nJe vous recommande sans problème' },
