@@ -85,7 +85,7 @@ export default [
 </section>`,
   faq: [
     ['Qui est derrière Loyb ?', `${SITE.owner}, créateur de sites internet et référenceur indépendant à Rouen. Il conçoit, développe et référence lui-même chaque site : vous avez un seul interlocuteur du premier appel à la mise en ligne.`],
-    ['Où intervient Loyb ?', 'À Rouen et dans toute la métropole (Mont-Saint-Aignan, Bois-Guillaume, Sotteville-lès-Rouen, Saint-Étienne-du-Rouvray, Oissel, Elbeuf, Montville…), au Havre et ailleurs en Normandie, et à distance partout en France.'],
+    ['Où intervient Loyb ?', 'À Rouen et dans toute la métropole (Mont-Saint-Aignan, Bois-Guillaume, Sotteville-lès-Rouen, Saint-Étienne-du-Rouvray, Oissel, Elbeuf, Montville, Canteleu, Maromme…), au Havre et ailleurs en Normandie, et à distance partout en France.'],
     ['Combien coûte un site internet avec Loyb ?', `Un site vitrine sur mesure démarre à ${VITRINE}, bases du référencement comprises. L’accompagnement en référencement naturel démarre à ${SEO} par mois. Le devis est gratuit et envoyé sous 24 h.`],
     ['Loyb est-il une agence web ?', 'Non : c’est un indépendant. Vous bénéficiez des mêmes compétences qu’en agence (design, développement, référencement), sans intermédiaire et avec des tarifs adaptés aux petites entreprises.'],
   ],

@@ -53,7 +53,7 @@ export const SITE = {
 
   gaId: 'G-P4TDKG7LRT',
 
-  areaServed: ['Rouen', 'Elbeuf', 'Sotteville-lès-Rouen', 'Mont-Saint-Aignan', 'Bois-Guillaume', 'Le Grand-Quevilly', 'Le Petit-Quevilly', 'Saint-Étienne-du-Rouvray', 'Darnétal', 'Montville', 'Oissel', 'Le Havre', 'Caen'],
+  areaServed: ['Rouen', 'Elbeuf', 'Sotteville-lès-Rouen', 'Mont-Saint-Aignan', 'Bois-Guillaume', 'Le Grand-Quevilly', 'Le Petit-Quevilly', 'Saint-Étienne-du-Rouvray', 'Darnétal', 'Montville', 'Oissel', 'Canteleu', 'Maromme', 'Le Havre', 'Caen'],
 
   // Lien « Laisser un avis » de la fiche Google Business Profile (fiche Google > Demander des avis)
   googleReviewUrl: 'https://g.page/r/CYvMtUWUQwFdEAE/review',

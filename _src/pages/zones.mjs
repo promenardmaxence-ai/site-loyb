@@ -19,6 +19,8 @@ const PTS = [
   ['Saint-Étienne-du-Rouvray', 49.3786, 1.1050, '/creation-site-internet-saint-etienne-du-rouvray.html', 'r'],
   ['Elbeuf', 49.2866, 1.0078, '/creation-site-internet-elbeuf.html', 'r'],
   ['Oissel', 49.3417, 1.0942, '/creation-site-internet-oissel.html', 'r'],
+  ['Canteleu', 49.4406, 1.0244, '/creation-site-internet-canteleu.html', 'l'],
+  ['Maromme', 49.4797, 1.0397, '/creation-site-internet-maromme.html', 'l'],
 ];
 function zoneMap() {
   const W = 620, H = 820, lng0 = 0.975, lng1 = 1.19, lat0 = 49.27, lat1 = 49.485;
@@ -35,7 +37,7 @@ function zoneMap() {
   }).join('');
   return `<svg class="map-zones" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="map-t map-d" xmlns="http://www.w3.org/2000/svg">
   <title id="map-t">Carte des zones d’intervention de Loyb autour de Rouen</title>
-  <desc id="map-d">Rouen au centre, entourée de Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Petit-Quevilly, Le Grand-Quevilly, Saint-Étienne-du-Rouvray, Oissel et Elbeuf, avec des cercles à 5, 10 et 20 km. Montville est au nord, hors de la carte. Le Havre et Caen sont accompagnés à distance.</desc>
+  <desc id="map-d">Rouen au centre, entourée de Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Petit-Quevilly, Le Grand-Quevilly, Saint-Étienne-du-Rouvray, Oissel, Elbeuf, Canteleu et Maromme, avec des cercles à 5, 10 et 20 km. Montville est au nord, hors de la carte. Le Havre et Caen sont accompagnés à distance.</desc>
   <rect width="${W}" height="${H}" fill="#0B1020"/>
   ${rings}${dots}
   <text x="30" y="${H - 58}" fill="rgba(247,245,240,.7)" font-size="15" font-family="Inter,Arial,sans-serif">↑ Montville (environ 20 min) · ← Le Havre (environ 1 h) · Caen (environ 1 h 30)</text>
@@ -52,6 +54,8 @@ const CITY_INFO = [
   ['Le Grand-Quevilly', '/creation-site-internet-le-grand-quevilly.html', 'Rive gauche, côté Seine : entreprises de services, bâtiment, commerces.'],
   ['Le Petit-Quevilly', '/creation-site-internet-le-petit-quevilly.html', 'Rive gauche, collée à Rouen : commerces de quartier, praticiens, artisans.'],
   ['Saint-Étienne-du-Rouvray', '/creation-site-internet-saint-etienne-du-rouvray.html', 'Au sud, du centre-ville au Technopôle du Madrillet : artisans, commerces, entreprises.'],
+  ['Canteleu', '/creation-site-internet-canteleu.html', 'À l’ouest, entre Seine et forêt de Roumare : artisans, commerces et praticiens.'],
+  ['Maromme', '/creation-site-internet-maromme.html', 'Au nord-ouest, dans la vallée du Cailly : commerces, praticiens et artisans.'],
   ['Montville', '/creation-site-internet-montville.html', 'Au nord, dans la vallée du Cailly : praticiens, commerces, artisans. Un client déjà accompagné sur place.'],
   ['Oissel', '/creation-site-internet-oissel.html', 'Au sud, au bord de la Seine : artisans, commerces et entreprises, entre Rouen et Elbeuf.'],
   ['Elbeuf', '/creation-site-internet-elbeuf.html', 'À environ 20 km : un bassin de vie à part, avec ses propres recherches Google.'],
@@ -371,7 +375,7 @@ export default [
     </ul>
     <p>Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a> détaille ces étapes. Pour les praticiens, la page <a href="/site-internet-therapeute-praticien-rouen.html">site internet pour thérapeute</a> donne des exemples de contenu.</p>
     <h2>Prix, délais et déroulé</h2>
-    <p>Je viens vous voir pour le premier rendez-vous, dans votre commerce ou votre cabinet, puis le projet avance à distance avec des points réguliers. Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, bases du référencement local comprises, et se réalise en 2 à 4 semaines. Le détail est sur la page <a href="/creation-site-internet-rouen.html">création de site vitrine</a>. Plus près de Rouen ? Voyez aussi <a href="/creation-site-internet-bois-guillaume.html">Bois-Guillaume</a> et <a href="/creation-site-internet-mont-saint-aignan.html">Mont-Saint-Aignan</a>.</p>
+    <p>Je viens vous voir pour le premier rendez-vous, dans votre commerce ou votre cabinet, puis le projet avance à distance avec des points réguliers. Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, bases du référencement local comprises, et se réalise en 2 à 4 semaines. Le détail est sur la page <a href="/creation-site-internet-rouen.html">création de site vitrine</a>. Plus bas dans la vallée ? Voyez <a href="/creation-site-internet-maromme.html">Maromme</a>. Plus près de Rouen : <a href="/creation-site-internet-bois-guillaume.html">Bois-Guillaume</a> et <a href="/creation-site-internet-mont-saint-aignan.html">Mont-Saint-Aignan</a>.</p>
   </div>
 </section>`,
   faq: [
@@ -433,6 +437,110 @@ export default [
   ],
   seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-saint-etienne-du-rouvray.html')],
 },
+// =====================================================================  Canteleu
+{
+  path: '/creation-site-internet-canteleu.html',
+  title: 'Création site internet Canteleu dès 800 € | Loyb',
+  description: `Création de site internet à Canteleu : site vitrine sur mesure pour artisans, commerces et praticiens de l’ouest de Rouen. Dès ${VITRINE}, devis 24 h.`,
+  crumbs: crumbs('Canteleu'),
+  hero: {
+    eyebrow: 'Canteleu & ouest de la métropole',
+    h1: 'Création de site internet à <em>Canteleu</em>',
+    lede: 'Pour les artisans, les commerces et les praticiens de Canteleu, des bords de Seine au plateau : un site sur mesure qui vous fait trouver par les habitants de l’ouest rouennais, de Croisset à la vallée du Cailly.',
+    meta: `<span><b>Dès ${VITRINE}</b></span><span><b>Environ 15 min</b> de Rouen</span><span><b>Rendez-vous</b> sur place</span>`,
+  },
+  schema: [city('Canteleu', '/creation-site-internet-canteleu.html')],
+  related: 'greginstall',
+  body: `
+<section>
+  <div class="wrap prose">
+    <h2>Une commune entre <em>Seine</em> et forêt de Roumare</h2>
+    <p>À l'ouest de Rouen, sur la rive droite, Canteleu réunit des quartiers très différents : Croisset et Dieppedalle le long de la Seine, Bapeaume, et le plateau en lisière de la forêt de Roumare. Membre de la Métropole Rouen Normandie, la commune vit au rythme de ses voisines : Déville-lès-Rouen, Maromme et les quartiers ouest de Rouen.</p>
+    <p>Pour une entreprise cantilienne, les clients sont proches, mais ils cherchent sur Google avec des mots très précis : « électricien Canteleu », « coiffeur près de moi », « kiné Déville-lès-Rouen ». Votre site doit répondre à ces recherches de quartier, plutôt que de viser d'emblée « Rouen », où la concurrence est bien plus forte.</p>
+    <h2>Les entreprises que j'accompagne à Canteleu</h2>
+  </div>
+  <div class="wrap mt-l">
+    <div class="grid g3">
+      ${card('shield', 'Artisans et bâtiment', 'Plombiers, électriciens, peintres, menuisiers : vos chantiers en photo, une page par prestation et un formulaire de devis simple.')}
+      ${card('store', 'Commerces de proximité', 'Boulangeries, restaurants, salons, boutiques : horaires, accès et services à jour sur le site comme sur Google Maps.')}
+      ${card('user', 'Praticiens et indépendants', 'Kinés, ostéopathes, coachs, thérapeutes : une présentation rassurante et la prise de rendez-vous en un clic.')}
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap prose">
+    <h2>Être trouvé dans l'ouest rouennais</h2>
+    <ul>
+      <li><strong>Nommez votre commune et votre quartier</strong> : Canteleu, Croisset, le plateau, et les communes que vous couvrez vraiment, écrits naturellement dans vos pages.</li>
+      <li><strong>Soignez votre fiche Google Business Profile</strong> : bonne adresse, bonne catégorie, photos récentes et avis. C'est elle qui vous place sur la carte.</li>
+      <li><strong>Montrez des réalisations locales</strong>, avec l'accord de vos clients : un chantier, une vitrine, un avant-après.</li>
+      <li><strong>Gardez les mêmes coordonnées partout</strong> : site, fiche Google, Pages Jaunes, réseaux sociaux.</li>
+    </ul>
+    <p>Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a> détaille ces étapes. Pour aller plus loin, l'accompagnement en <a href="/referencement-naturel-rouen.html">référencement naturel</a> est présenté avec son <a href="/prix-referencement-naturel-rouen.html">budget</a>.</p>
+    <h2>Prix, délais et déroulé</h2>
+    <p>Le premier rendez-vous se fait chez vous, dans vos locaux, votre boutique ou sur un chantier. La suite avance à distance, avec des points réguliers par téléphone ou en visio. Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, bases du référencement local comprises, et se réalise en 2 à 4 semaines. Votre entreprise est juste à côté ? Voyez aussi <a href="/creation-site-internet-maromme.html">Maromme</a> et <a href="/creation-site-internet-mont-saint-aignan.html">Mont-Saint-Aignan</a>.</p>
+  </div>
+</section>`,
+  faq: [
+    ['Vous déplacez-vous à Canteleu ?', 'Oui, pour le premier rendez-vous à Canteleu comme à Déville-lès-Rouen, Maromme ou Saint-Martin-de-Boscherville. La suite du projet avance par téléphone et visio.'],
+    ['Mon entreprise est à Canteleu : dois-je viser Rouen sur Google ?', 'Pas en priorité. Il est plus rentable d’être bien placé sur Canteleu et les communes voisines, où la concurrence est plus faible, puis d’élargir si vous intervenez réellement plus loin.'],
+    ['Combien coûte un site internet à Canteleu ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
+  ],
+  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-maromme.html')],
+},
+// =====================================================================  Maromme
+{
+  path: '/creation-site-internet-maromme.html',
+  title: 'Création site internet Maromme dès 800 € | Loyb',
+  description: `Création de site internet à Maromme et dans la basse vallée du Cailly : site vitrine sur mesure pour commerces, artisans et praticiens. Dès ${VITRINE}, devis 24 h.`,
+  crumbs: crumbs('Maromme'),
+  hero: {
+    eyebrow: 'Maromme & vallée du Cailly',
+    h1: 'Création de site internet à <em>Maromme</em>',
+    lede: 'Pour les commerces, les artisans et les praticiens de Maromme et des communes voisines : un site sur mesure qui vous fait trouver par les habitants de la vallée du Cailly, de Déville-lès-Rouen au Houlme.',
+    meta: `<span><b>Dès ${VITRINE}</b></span><span><b>Environ 15 min</b> de Rouen</span><span><b>Rendez-vous</b> sur place</span>`,
+  },
+  schema: [city('Maromme', '/creation-site-internet-maromme.html')],
+  related: 'leclatdesoi',
+  body: `
+<section>
+  <div class="wrap prose">
+    <h2>Le cœur de la <em>vallée du Cailly</em>, aux portes de Rouen</h2>
+    <p>Au nord-ouest de Rouen, Maromme s'étend dans la vallée du Cailly, entre Déville-lès-Rouen et Notre-Dame-de-Bondeville, et monte jusqu'au plateau de la Maine. Membre de la Métropole Rouen Normandie, la commune a ses commerces, ses services et ses artisans, et partage son bassin de vie avec Canteleu, Le Houlme et Malaunay.</p>
+    <p>Dans la vallée, on cherche un professionnel « près de chez soi » : « boulangerie Maromme », « plombier vallée du Cailly », « ostéopathe Déville-lès-Rouen ». Pour une entreprise marommaise, c'est une chance : la concurrence sur Google y est bien plus faible qu'en centre-ville de Rouen, à condition d'avoir un site qui parle clairement de votre secteur.</p>
+    <h2>Les activités que j'accompagne à Maromme</h2>
+  </div>
+  <div class="wrap mt-l">
+    <div class="grid g3">
+      ${card('store', 'Commerces et restaurants', 'Horaires, carte, accès et services à jour sur le site comme sur Google Maps, pour faire venir les clients de la vallée.')}
+      ${card('user', 'Praticiens et bien-être', 'Kinés, ostéopathes, esthéticiennes, thérapeutes : une présentation rassurante et la prise de rendez-vous en un clic.')}
+      ${card('shield', 'Artisans et bâtiment', 'Vos chantiers en photo, une page par prestation et un numéro qui se compose en un geste depuis le téléphone.')}
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap prose">
+    <h2>Être trouvé dans la vallée du Cailly</h2>
+    <ul>
+      <li><strong>Dites où vous êtes et jusqu'où vous allez</strong> : Maromme et les communes que vous couvrez réellement, écrites naturellement dans vos pages.</li>
+      <li><strong>Soignez votre fiche Google Business Profile</strong> : bonne adresse, bonne catégorie, photos récentes et avis. C'est elle qui vous place sur la carte.</li>
+      <li><strong>Montrez votre lieu et vos réalisations</strong> : une vitrine, un cabinet, un chantier, avec l'accord de vos clients.</li>
+      <li><strong>Gardez les mêmes coordonnées partout</strong> : site, fiche Google, Pages Jaunes, réseaux sociaux.</li>
+    </ul>
+    <p>Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a> détaille ces étapes. Pour aller plus loin, l'accompagnement en <a href="/referencement-naturel-rouen.html">référencement naturel</a> est présenté avec son <a href="/prix-referencement-naturel-rouen.html">budget</a>.</p>
+    <h2>Prix, délais et déroulé</h2>
+    <p>Je viens vous voir pour le premier rendez-vous, dans votre commerce, votre cabinet ou sur un chantier, puis le projet avance à distance avec des points réguliers. Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, bases du référencement local comprises, et se réalise en 2 à 4 semaines. Plus haut dans la vallée ? Voyez aussi <a href="/creation-site-internet-montville.html">Montville</a>. Côté Seine : <a href="/creation-site-internet-canteleu.html">Canteleu</a>.</p>
+  </div>
+</section>`,
+  faq: [
+    ['Vous déplacez-vous à Maromme ?', 'Oui, pour le premier rendez-vous à Maromme comme à Déville-lès-Rouen, Notre-Dame-de-Bondeville ou au Houlme. La suite se fait par téléphone et visio.'],
+    ['Mon entreprise est à Maromme : dois-je viser Rouen sur Google ?', 'Pas en priorité. Il est plus rentable d’être bien placé sur Maromme et la vallée du Cailly, où la concurrence est plus faible, puis d’élargir si vous intervenez réellement plus loin.'],
+    ['Combien coûte un site internet à Maromme ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
+  ],
+  seeAlso: [metierLink('/site-internet-therapeute-praticien-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-montville.html')],
+},
 // =====================================================================  page des zones
 {
   path: '/zones-intervention.html',
@@ -459,7 +567,7 @@ export default [
 <section class="white">
   <div class="wrap prose">
     <h2>Comment je travaille selon la distance</h2>
-    <p><strong>Dans la métropole rouennaise</strong> (Rouen, Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Grand-Quevilly, Saint-Étienne-du-Rouvray, Oissel, Montville, Elbeuf), le premier rendez-vous se fait chez vous. Je découvre votre lieu, votre clientèle, et je fais parfois quelques photos. La suite avance par téléphone et visio, avec un rendez-vous de présentation de la maquette si vous le souhaitez.</p>
+    <p><strong>Dans la métropole rouennaise</strong> (Rouen, Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Grand-Quevilly, Saint-Étienne-du-Rouvray, Oissel, Canteleu, Maromme, Montville, Elbeuf), le premier rendez-vous se fait chez vous. Je découvre votre lieu, votre clientèle, et je fais parfois quelques photos. La suite avance par téléphone et visio, avec un rendez-vous de présentation de la maquette si vous le souhaitez.</p>
     <p><strong>Au Havre, à Caen et ailleurs en Normandie</strong>, nous faisons le premier échange en visio, puis je me déplace quand c'est utile. Pour les boutiques de créateurs, tout peut se faire à distance, partout en France.</p>
     <p>Le prix ne change pas selon la ville : un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, et le premier rendez-vous est gratuit. Votre commune n'est pas listée ? <a href="/contact.html">Écrivez-moi</a>, j'interviens bien au-delà de ces villes.</p>
     <p>Pour trouver la page la plus proche de votre activité, voyez aussi les <a href="/site-internet-par-metier.html">sites internet par métier</a>.</p>

@@ -63,6 +63,8 @@ export const CITIES = [
   { href: '/creation-site-internet-darnetal.html', label: 'Darnétal' },
   { href: '/creation-site-internet-le-petit-quevilly.html', label: 'Le Petit-Quevilly' },
   { href: '/creation-site-internet-saint-etienne-du-rouvray.html', label: 'Saint-Étienne-du-Rouvray' },
+  { href: '/creation-site-internet-canteleu.html', label: 'Canteleu' },
+  { href: '/creation-site-internet-maromme.html', label: 'Maromme' },
   { href: '/creation-site-internet-montville.html', label: 'Montville' },
   { href: '/creation-site-internet-oissel.html', label: 'Oissel' },
   { href: '/creation-site-internet-le-havre.html', label: 'Le Havre' },
