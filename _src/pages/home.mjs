@@ -129,8 +129,8 @@ ${SITE.socialPosts && SITE.socialPosts.length ? `<section class="alt social-band
   </div>
   <div class="fb-posts">
     ${SITE.socialPosts.map((p) => p.type === 'video'
-      ? `<div class="fb-card fb-video"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(p.url)}&show_text=false&width=267&height=${p.h}" width="267" height="${p.h}" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen title="${p.title} — vidéo Facebook de Loyb"></iframe></div>`
-      : `<div class="fb-card"><iframe src="https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(p.url)}&show_text=true&width=350" width="350" height="${p.h}" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture; web-share" title="${p.title} — publication Facebook de Loyb"></iframe></div>`).join('\n    ')}
+      ? `<div class="fb-card fb-video"><a class="fb-ph" href="${p.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${ICON.facebook}<span>${p.title}</span><em>Voir sur Facebook</em></a><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(p.url)}&show_text=false&width=267&height=${p.h}" width="267" height="${p.h}" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen title="${p.title} — vidéo Facebook de Loyb"></iframe></div>`
+      : `<div class="fb-card"><a class="fb-ph" href="${p.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${ICON.facebook}<span>${p.title}</span><em>Voir sur Facebook</em></a><iframe src="https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(p.url)}&show_text=true&width=350" width="350" height="${p.h}" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture; web-share" title="${p.title} — publication Facebook de Loyb"></iframe></div>`).join('\n    ')}
   </div>
   <div class="wrap fb-nav" hidden><button type="button" class="fb-arrow" data-dir="-1" aria-label="Publications précédentes">←</button><button type="button" class="fb-arrow" data-dir="1" aria-label="Publications suivantes">→</button></div>
 </section>

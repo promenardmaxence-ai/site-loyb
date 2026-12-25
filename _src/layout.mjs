@@ -110,7 +110,7 @@ export function reviewsBlock() {
   <div class="rv-head"><div class="sec-head"><span class="eyebrow">Avis clients</span><h2>Ce qu'en disent mes <em>clients</em></h2></div>${score}</div>
 </div>
 <div class="rv-marquee reveal"><div class="rv-track"><div class="rv-group">${list.map((r, i) => card(r, i)).join('')}</div><div class="rv-group" aria-hidden="true">${list.map((r, i) => card(r, i, true)).join('')}</div></div></div>
-<div class="wrap"><p class="rv-foot">${SITE.googleReviewsPageUrl ? `<a class="link" href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google ${ICON.arrow}</a>` : ''}</p></div></section>`;
+<div class="wrap"><p class="rv-foot">${SITE.googleReviewsPageUrl ? `<a class="link" href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google</a>` : ''}</p></div></section>`;
 }
 
 // ------------------------------------------------------------------ images
@@ -138,7 +138,7 @@ export function mockup({ desk, phone, alt, altPhone, eager = false, tag = '', si
 export const PROJECTS = {
   lupalines: {
     name: 'Les Lupalines', url: 'https://www.leslupalines.fr', display: 'leslupalines.fr',
-    sector: 'Bijoux en cuir recyclé faits main, près de Rouen', type: 'Site e-commerce sur mesure + référencement naturel',
+    sector: 'Bijoux en cuir recyclé faits main, près de Rouen', type: 'Site e-commerce + référencement naturel',
     desk: 'lupalines-desktop', phone: 'lupalines-mobile',
     alt: "Page d'accueil du site e-commerce Les Lupalines, bijoux en cuir recyclé faits main près de Rouen",
     text: "Site e-commerce sur mesure pour une créatrice de bijoux en cuir recyclé près de Rouen : boutique, pages catégories, journal, paiement sécurisé et référencement naturel.",
