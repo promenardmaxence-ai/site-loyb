@@ -58,7 +58,9 @@ const urls = pages.filter((p) => !p.noindex && p.path !== '/404.html').map((p) =
   return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${p.lastmod || lmNew[p.path].date}</lastmod>\n  </url>`;
 });
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+// robots.txt : tout le monde est autorisé ; les robots des moteurs et des assistants IA sont nommés pour lever toute ambiguïté
+const AI_BOTS = ['Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'MistralAI-User'];
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\n# moteurs de recherche et assistants IA (ChatGPT, Claude, Gemini, Perplexity, Copilot…)\n${AI_BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 console.log(`sitemap : ${urls.length} URL`);
 
 // llms.txt : résumé du site pour les assistants IA (ChatGPT, Perplexity…), généré depuis les pages

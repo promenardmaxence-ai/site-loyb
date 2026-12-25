@@ -56,7 +56,7 @@ export default [
     ['Mon entreprise est à Elbeuf, dois-je viser Rouen sur Google ?', 'Pas en priorité. Il est plus rentable d’être bien placé sur votre secteur, où la concurrence est plus faible, puis d’élargir si vous intervenez réellement plus loin.'],
     ['Combien coûte un site internet à Elbeuf ?', `Le tarif est le même qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
   ],
-  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-saint-etienne-du-rouvray.html')],
+  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-oissel.html')],
 },
 // =====================================================================
 {

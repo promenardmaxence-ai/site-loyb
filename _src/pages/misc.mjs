@@ -49,7 +49,7 @@ export default [
       <h2>Le parcours</h2>
       <p>J'ai lancé Loyb en 2022 pour créer des sites internet pour des indépendants et des petites structures de la région rouennaise. Depuis, plus de quarante projets — cabinets de bien-être, conciergerie, enseigniste, créatrice de bijoux — avec la même exigence : un site n'est pas un objet de décoration, c'est un outil qui doit ramener des clients.</p>
       <p>C'est pour ça que je ne sépare jamais le design du référencement. Un beau site que personne ne trouve ne sert à rien ; un site bien référencé qui n'inspire pas confiance ne convertit pas. Les deux se construisent ensemble, dès la première maquette.</p>
-      <p>Je forme aussi : écoles de communication, chefs d'entreprise et équipes. Transmettre oblige à clarifier sa méthode, et ça rend meilleur sur les projets.</p>
+      <p>Je forme aussi : écoles de communication, chefs d'entreprise et équipes (voir la <a href="/formateur-creation-site-web-rouen.html">formation à la création de site web</a>). Transmettre oblige à clarifier sa méthode, et ça rend meilleur sur les projets.</p>
       ${todo('Cohérence des chiffres', 'Le site indique « 5 ans d’expérience » et « studio créé en 2022 ». À confirmer (expérience antérieure à Loyb ?) pour que les deux informations ne paraissent pas contradictoires.')}
     </div>
   </div>
@@ -66,7 +66,29 @@ export default [
       </ol>
     </div>
   </div>
+</section>
+<section>
+  <div class="wrap prose">
+    <h2>Loyb en <em>bref</em></h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Qui</th><td>Loyb, entreprise individuelle de ${SITE.owner}, créateur de sites internet et référenceur indépendant (SIRET ${SITE.siret})</td></tr>
+        <tr><th scope="row">Où</th><td>Rouen et la métropole rouennaise (Seine-Maritime, Normandie) ; projets à distance partout en France</td></tr>
+        <tr><th scope="row">Services</th><td><a href="/creation-site-internet-rouen.html">sites vitrines</a>, <a href="/creation-site-e-commerce-rouen.html">boutiques en ligne</a>, <a href="/refonte-site-internet-rouen.html">refonte</a>, <a href="/referencement-naturel-rouen.html">référencement naturel</a> (SEO local, fiche Google), <a href="/community-manager-rouen.html">community management</a>, <a href="/formateur-creation-site-web-rouen.html">formation</a></td></tr>
+        <tr><th scope="row">Tarifs</th><td>site vitrine sur mesure dès ${VITRINE} ; référencement naturel dès ${SEO} par mois ; devis gratuit sous 24 h</td></tr>
+        <tr><th scope="row">Réalisations</th><td><a href="/realisations/les-lupalines.html">Les Lupalines</a> (boutique en ligne de bijoux), L’éclat de soi (cabinet de bien-être à Montville), Greg Install (enseignes) : voir les <a href="/realisations.html">réalisations</a></td></tr>
+        <tr><th scope="row">Avis</th><td>${SITE.reviewsSummary.rating}/5 sur Google (${SITE.reviewsSummary.count} avis)</td></tr>
+        <tr><th scope="row">Contact</th><td><a href="tel:${SITE.phoneIntl}">${SITE.phone}</a> · <a href="/contact.html">formulaire de contact</a></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>`,
+  faq: [
+    ['Qui est derrière Loyb ?', `${SITE.owner}, créateur de sites internet et référenceur indépendant à Rouen. Il conçoit, développe et référence lui-même chaque site : vous avez un seul interlocuteur du premier appel à la mise en ligne.`],
+    ['Où intervient Loyb ?', 'À Rouen et dans toute la métropole (Mont-Saint-Aignan, Bois-Guillaume, Sotteville-lès-Rouen, Saint-Étienne-du-Rouvray, Oissel, Elbeuf, Montville…), au Havre et ailleurs en Normandie, et à distance partout en France.'],
+    ['Combien coûte un site internet avec Loyb ?', `Un site vitrine sur mesure démarre à ${VITRINE}, bases du référencement comprises. L’accompagnement en référencement naturel démarre à ${SEO} par mois. Le devis est gratuit et envoyé sous 24 h.`],
+    ['Loyb est-il une agence web ?', 'Non : c’est un indépendant. Vous bénéficiez des mêmes compétences qu’en agence (design, développement, référencement), sans intermédiaire et avec des tarifs adaptés aux petites entreprises.'],
+  ],
   seeAlso: [['/realisations.html', 'Voir les réalisations', 'Portfolio'], ['/creation-site-internet-rouen.html', 'Création de site internet', 'Service'], ['/formateur-creation-site-web-rouen.html', 'Formation création de site web', 'Service']],
 },
 // =====================================================================
@@ -86,7 +108,7 @@ export default [
         <a href="mailto:${SITE.email}"><small>E-mail</small><b style="font-size:clamp(20px,2.4vw,28px);word-break:break-all">${SITE.email}</b><span class="small">Réponse sous 24 heures ouvrées</span></a>
         <div><small>Basé à</small><b>${a.city}</b><span class="small">Seine-Maritime, Normandie</span></div>
       </div>
-      <p class="small" style="margin-top:24px">J’interviens à Rouen, Elbeuf, Sotteville-lès-Rouen, Mont-Saint-Aignan, Le Havre, et à distance partout en France.</p>
+      <p class="small" style="margin-top:24px">J’interviens à Rouen, Elbeuf, Sotteville-lès-Rouen, Mont-Saint-Aignan, Montville, Oissel, <a href="/creation-site-internet-le-havre.html">Le Havre</a>, et à distance partout en France. Toutes les communes : <a href="/zones-intervention.html">zones d’intervention</a>.</p>
     </div>
     ${quizForm()}
   </div>

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Usage : sh _src/deploy.sh "message de commit"
-# Commit + push sur GitHub, puis déclenche le déploiement Hostinger et vérifie l'accueil.
+# Commit + push sur GitHub, puis déclenche le déploiement Hostinger, vérifie l'accueil et prévient IndexNow.
 # L'URL du webhook Hostinger est lue dans .deploy-webhook (fichier local, exclu de Git).
 set -e
 cd "$(dirname "$0")/.."
@@ -15,3 +15,5 @@ local_size=$(wc -c < index.html | tr -d ' ')
 live_size=$(curl -s "https://loyb.fr/?v=$(date +%s)" | wc -c | tr -d ' ')
 echo "accueil : local $local_size octets / en ligne $live_size octets"
 [ "$local_size" = "$live_size" ] && echo "OK : en ligne" || echo "ATTENTION : la version en ligne diffère"
+# prévenir Bing / IndexNow des pages à jour (ChatGPT et Copilot s'appuient sur l'index de Bing)
+node _src/indexnow.mjs || echo "(IndexNow : échec, sans conséquence pour le site)"

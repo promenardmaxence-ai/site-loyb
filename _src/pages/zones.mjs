@@ -18,6 +18,7 @@ const PTS = [
   ['Le Petit-Quevilly', 49.4236, 1.0603, '/creation-site-internet-le-petit-quevilly.html', 'l'],
   ['Saint-Étienne-du-Rouvray', 49.3786, 1.1050, '/creation-site-internet-saint-etienne-du-rouvray.html', 'r'],
   ['Elbeuf', 49.2866, 1.0078, '/creation-site-internet-elbeuf.html', 'r'],
+  ['Oissel', 49.3417, 1.0942, '/creation-site-internet-oissel.html', 'r'],
 ];
 function zoneMap() {
   const W = 620, H = 820, lng0 = 0.975, lng1 = 1.19, lat0 = 49.27, lat1 = 49.485;
@@ -34,10 +35,10 @@ function zoneMap() {
   }).join('');
   return `<svg class="map-zones" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="map-t map-d" xmlns="http://www.w3.org/2000/svg">
   <title id="map-t">Carte des zones d’intervention de Loyb autour de Rouen</title>
-  <desc id="map-d">Rouen au centre, entourée de Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Petit-Quevilly, Le Grand-Quevilly, Saint-Étienne-du-Rouvray et Elbeuf, avec des cercles à 5, 10 et 20 km. Le Havre et Caen sont accompagnés à distance.</desc>
+  <desc id="map-d">Rouen au centre, entourée de Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Petit-Quevilly, Le Grand-Quevilly, Saint-Étienne-du-Rouvray, Oissel et Elbeuf, avec des cercles à 5, 10 et 20 km. Montville est au nord, hors de la carte. Le Havre et Caen sont accompagnés à distance.</desc>
   <rect width="${W}" height="${H}" fill="#0B1020"/>
   ${rings}${dots}
-  <text x="30" y="${H - 58}" fill="rgba(247,245,240,.7)" font-size="15" font-family="Inter,Arial,sans-serif">← Le Havre (environ 1 h) · Caen (environ 1 h 30)</text>
+  <text x="30" y="${H - 58}" fill="rgba(247,245,240,.7)" font-size="15" font-family="Inter,Arial,sans-serif">↑ Montville (environ 20 min) · ← Le Havre (environ 1 h) · Caen (environ 1 h 30)</text>
   <text x="30" y="${H - 28}" fill="rgba(247,245,240,.45)" font-size="12" font-family="Inter,Arial,sans-serif">Carte schématique — distances à vol d’oiseau depuis Rouen</text>
 </svg>`;
 }
@@ -51,6 +52,8 @@ const CITY_INFO = [
   ['Le Grand-Quevilly', '/creation-site-internet-le-grand-quevilly.html', 'Rive gauche, côté Seine : entreprises de services, bâtiment, commerces.'],
   ['Le Petit-Quevilly', '/creation-site-internet-le-petit-quevilly.html', 'Rive gauche, collée à Rouen : commerces de quartier, praticiens, artisans.'],
   ['Saint-Étienne-du-Rouvray', '/creation-site-internet-saint-etienne-du-rouvray.html', 'Au sud, du centre-ville au Technopôle du Madrillet : artisans, commerces, entreprises.'],
+  ['Montville', '/creation-site-internet-montville.html', 'Au nord, dans la vallée du Cailly : praticiens, commerces, artisans. Un client déjà accompagné sur place.'],
+  ['Oissel', '/creation-site-internet-oissel.html', 'Au sud, au bord de la Seine : artisans, commerces et entreprises, entre Rouen et Elbeuf.'],
   ['Elbeuf', '/creation-site-internet-elbeuf.html', 'À environ 20 km : un bassin de vie à part, avec ses propres recherches Google.'],
   ['Le Havre', '/creation-site-internet-le-havre.html', 'À environ 1 h : premier rendez-vous sur place, puis suivi en visio.'],
 ];
@@ -108,7 +111,7 @@ export default [
     ['Mon cabinet est à Bois-Guillaume mais mes patients viennent de tout le plateau, comment le gérer ?', 'Votre site indique votre adresse et cite naturellement les communes d’où viennent vos patients. Votre fiche Google fait le reste pour les recherches « près de moi ».'],
     ['Pouvez-vous aussi gérer ma fiche Google ?', 'Oui, sa mise en place et son harmonisation avec le site font partie du lancement. Un suivi régulier est possible avec l’accompagnement en référencement.'],
   ],
-  seeAlso: [metierLink('/site-internet-therapeute-praticien-rouen.html'), metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), cityLink('/creation-site-internet-mont-saint-aignan.html')],
+  seeAlso: [metierLink('/site-internet-therapeute-praticien-rouen.html'), metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), cityLink('/creation-site-internet-montville.html')],
 },
 // =====================================================================  Le Grand-Quevilly
 {
@@ -252,7 +255,7 @@ export default [
 <section class="white">
   <div class="wrap prose">
     <h2>Être trouvé dans le sud de la métropole</h2>
-    <p>Une entreprise stéphanaise travaille souvent avec les communes voisines : Sotteville-lès-Rouen, Oissel, Petit-Couronne, Le Madrillet, et parfois toute l'agglomération. Pour que Google vous propose aux bonnes personnes :</p>
+    <p>Une entreprise stéphanaise travaille souvent avec les communes voisines : Sotteville-lès-Rouen, <a href="/creation-site-internet-oissel.html">Oissel</a>, Petit-Couronne, Le Madrillet, et parfois toute l'agglomération. Pour que Google vous propose aux bonnes personnes :</p>
     <ul>
       <li><strong>dites où vous êtes et jusqu'où vous allez</strong>, naturellement, dans les textes et les titres de pages ;</li>
       <li><strong>reliez votre site à une fiche Google Business Profile</strong> complète, à la bonne adresse et dans la bonne catégorie ;</li>
@@ -324,6 +327,112 @@ export default [
   ],
   seeAlso: [metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-le-grand-quevilly.html')],
 },
+// =====================================================================  Montville
+{
+  path: '/creation-site-internet-montville.html',
+  title: 'Création site internet Montville dès 800 € | Loyb',
+  description: `Création de site internet à Montville et dans la vallée du Cailly : site vitrine sur mesure pour commerces, praticiens et artisans. Dès ${VITRINE}, devis 24 h.`,
+  crumbs: crumbs('Montville'),
+  hero: {
+    eyebrow: 'Montville & vallée du Cailly',
+    h1: 'Création de site internet à <em>Montville</em>',
+    lede: 'Pour les commerces, les praticiens et les artisans de Montville et des communes voisines : un site sur mesure qui vous fait trouver par les habitants de la vallée du Cailly, pas seulement par ceux de Rouen.',
+    meta: `<span><b>Dès ${VITRINE}</b></span><span><b>Environ 20 min</b> de Rouen</span><span><b>Un client</b> déjà accompagné sur place</span>`,
+  },
+  schema: [city('Montville', '/creation-site-internet-montville.html')],
+  related: 'leclatdesoi',
+  body: `
+<section>
+  <div class="wrap prose">
+    <h2>Un bourg <em>vivant</em>, au nord de la métropole</h2>
+    <p>Dans la vallée du Cailly, au nord de Rouen, Montville fait partie de la Métropole Rouen Normandie tout en gardant l'allure d'un bourg à taille humaine. On y vient pour ses commerces, ses praticiens et le musée des Sapeurs-Pompiers de France. La gare la relie directement à Rouen.</p>
+    <p>Ses habitants, comme ceux de Malaunay, du Houlme, d'Houppeville ou de Clères, cherchent d'abord un professionnel « près de chez eux ». Pour une entreprise montvillaise, c'est une chance : la concurrence sur Google est bien plus faible qu'en centre-ville de Rouen, à condition d'avoir un site qui dit clairement où vous êtes et ce que vous faites.</p>
+    <h2>Un exemple concret à Montville : L'éclat de soi</h2>
+    <p>J'ai créé le site vitrine de L'éclat de soi, un cabinet de nutrition et de bien-être installé à Montville, et réalisé ses vidéos pour les réseaux sociaux. Le site présente l'accompagnement proposé et mène directement à la prise de rendez-vous. Dans son avis Google, sa fondatrice explique que, grâce au site et aux vidéos, son institut à Montville « fonctionne à merveille ».</p>
+    <h2>Les activités que j'accompagne dans la vallée du Cailly</h2>
+  </div>
+  <div class="wrap mt-l">
+    <div class="grid g3">
+      ${card('user', 'Praticiens et bien-être', 'Nutrition, ostéopathie, sophrologie, esthétique : un site rassurant qui présente vos soins et remplit l’agenda, comme pour L’éclat de soi.')}
+      ${card('store', 'Commerces du bourg', 'Boulangerie, fleuriste, restaurant, salon de coiffure : horaires, accès, actualités et fiche Google toujours à jour.')}
+      ${card('shield', 'Artisans du secteur', 'Plombiers, électriciens, paysagistes qui interviennent entre Rouen et le pays de Caux : une page par prestation et une zone d’intervention claire.')}
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap prose">
+    <h2>Être trouvé à Montville et alentour</h2>
+    <ul>
+      <li><strong>Nommer votre commune et votre secteur</strong> : Montville et les communes voisines que vous servez vraiment, sans longue liste artificielle.</li>
+      <li><strong>Relier le site à une fiche Google Business Profile</strong> complète : bonne catégorie, horaires exacts, photos récentes, réponses aux avis.</li>
+      <li><strong>Des avis réguliers</strong> : dans une petite commune, quelques avis détaillés font déjà la différence.</li>
+      <li><strong>Un site rapide sur mobile</strong> : la plupart des recherches « près de moi » se font sur téléphone.</li>
+    </ul>
+    <p>Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a> détaille ces étapes. Pour les praticiens, la page <a href="/site-internet-therapeute-praticien-rouen.html">site internet pour thérapeute</a> donne des exemples de contenu.</p>
+    <h2>Prix, délais et déroulé</h2>
+    <p>Je viens vous voir pour le premier rendez-vous, dans votre commerce ou votre cabinet, puis le projet avance à distance avec des points réguliers. Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, bases du référencement local comprises, et se réalise en 2 à 4 semaines. Le détail est sur la page <a href="/creation-site-internet-rouen.html">création de site vitrine</a>. Plus près de Rouen ? Voyez aussi <a href="/creation-site-internet-bois-guillaume.html">Bois-Guillaume</a> et <a href="/creation-site-internet-mont-saint-aignan.html">Mont-Saint-Aignan</a>.</p>
+  </div>
+</section>`,
+  faq: [
+    ['Vous déplacez-vous à Montville ?', 'Oui, pour le premier rendez-vous à Montville comme à Malaunay, au Houlme, à Houppeville ou à Clères. La suite se fait par téléphone et visio.'],
+    ['Avez-vous déjà travaillé pour une entreprise de Montville ?', 'Oui : le site vitrine et les vidéos de L’éclat de soi, cabinet de nutrition et de bien-être à Montville.'],
+    ['Combien coûte un site internet à Montville ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
+  ],
+  seeAlso: [metierLink('/site-internet-therapeute-praticien-rouen.html'), metierLink('/site-internet-coiffeur-institut-beaute-rouen.html'), cityLink('/creation-site-internet-bois-guillaume.html')],
+},
+// =====================================================================  Oissel
+{
+  path: '/creation-site-internet-oissel.html',
+  title: 'Création site internet Oissel dès 800 € | Loyb',
+  description: `Création de site internet à Oissel : site vitrine sur mesure pour artisans, commerces et entreprises au sud de Rouen. Dès ${VITRINE}, devis 24 h.`,
+  crumbs: crumbs('Oissel'),
+  hero: {
+    eyebrow: 'Oissel & sud de la métropole',
+    h1: 'Création de site internet à <em>Oissel</em>',
+    lede: 'Pour les artisans, les commerces et les entreprises d’Oissel, entre Seine et forêt du Rouvray : un site sur mesure qui vous fait trouver par les clients du sud de la métropole, de Saint-Étienne-du-Rouvray à la boucle d’Elbeuf.',
+    meta: `<span><b>Dès ${VITRINE}</b></span><span><b>Environ 20 min</b> de Rouen</span><span><b>Rendez-vous</b> sur place</span>`,
+  },
+  schema: [city('Oissel', '/creation-site-internet-oissel.html')],
+  related: 'greginstall',
+  body: `
+<section>
+  <div class="wrap prose">
+    <h2>Une ville au bord de la <em>Seine</em>, entre Rouen et Elbeuf</h2>
+    <p>Au sud de Rouen, Oissel s'étire le long de la Seine, au pied de la forêt du Rouvray. Membre de la Métropole Rouen Normandie, la ville a un centre commerçant, des quartiers résidentiels, des zones d'activité et une gare bien desservie. Elle vit en lien étroit avec ses voisines : Saint-Étienne-du-Rouvray, Tourville-la-Rivière et sa zone commerciale, Cléon, Orival et Saint-Aubin-lès-Elbeuf.</p>
+    <p>Pour une entreprise osselienne, la zone de chalandise est donc large, mais les recherches Google restent très locales : « plombier Oissel », « coiffeur près de moi », « garage Saint-Étienne-du-Rouvray ». Votre site doit répondre à ces recherches précises, plutôt que de se battre sur « Rouen ».</p>
+    <h2>Les entreprises que j'accompagne à Oissel</h2>
+  </div>
+  <div class="wrap mt-l">
+    <div class="grid g3">
+      ${card('shield', 'Artisans et bâtiment', 'Plombiers, électriciens, couvreurs, menuisiers : vos chantiers en photo, une page par prestation et un numéro qui se compose en un geste.')}
+      ${card('store', 'Commerces de centre-ville', 'Boulangeries, restaurants, salons, boutiques : horaires, accès et services à jour sur le site comme sur Google Maps.')}
+      ${card('user', 'Entreprises et services B2B', 'Logistique, maintenance, sous-traitance industrielle : un site sérieux qui présente vos savoir-faire et rassure vos clients professionnels.')}
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap prose">
+    <h2>Être trouvé dans le sud de la métropole</h2>
+    <ul>
+      <li><strong>Dites où vous êtes et jusqu'où vous allez</strong> : Oissel et les communes que vous couvrez réellement, écrites naturellement dans vos pages.</li>
+      <li><strong>Soignez votre fiche Google Business Profile</strong> : bonne adresse, bonne catégorie, photos récentes et avis. C'est elle qui vous place sur la carte.</li>
+      <li><strong>Montrez des réalisations locales</strong>, avec l'accord de vos clients : un chantier, une vitrine, un aménagement.</li>
+      <li><strong>Gardez les mêmes coordonnées partout</strong> : site, fiche Google, Pages Jaunes, réseaux sociaux.</li>
+    </ul>
+    <p>Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a> détaille ces étapes. Pour aller plus loin, l'accompagnement en <a href="/referencement-naturel-rouen.html">référencement naturel</a> est présenté avec son <a href="/prix-referencement-naturel-rouen.html">budget</a>.</p>
+    <h2>Prix, délais et déroulé</h2>
+    <p>Le premier rendez-vous se fait chez vous, dans vos locaux, votre boutique ou sur un chantier. La suite avance à distance, avec des points réguliers par téléphone ou en visio. Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong> et se réalise en 2 à 4 semaines. Votre entreprise est juste à côté ? Voyez aussi <a href="/creation-site-internet-saint-etienne-du-rouvray.html">Saint-Étienne-du-Rouvray</a> et <a href="/creation-site-internet-elbeuf.html">Elbeuf</a>.</p>
+  </div>
+</section>`,
+  faq: [
+    ['Vous déplacez-vous à Oissel ?', 'Oui, pour le premier rendez-vous à Oissel comme à Tourville-la-Rivière, Cléon ou Saint-Étienne-du-Rouvray. La suite du projet avance par téléphone et visio.'],
+    ['Mon entreprise est à Oissel : dois-je viser Rouen sur Google ?', 'Pas en priorité. Il est plus rentable d’être bien placé sur Oissel et les communes voisines, où la concurrence est plus faible, puis d’élargir si vous intervenez réellement plus loin.'],
+    ['Combien coûte un site internet à Oissel ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
+  ],
+  seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-saint-etienne-du-rouvray.html')],
+},
 // =====================================================================  page des zones
 {
   path: '/zones-intervention.html',
@@ -350,7 +459,7 @@ export default [
 <section class="white">
   <div class="wrap prose">
     <h2>Comment je travaille selon la distance</h2>
-    <p><strong>Dans la métropole rouennaise</strong> (Rouen, Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Grand-Quevilly, Elbeuf), le premier rendez-vous se fait chez vous. Je découvre votre lieu, votre clientèle, et je fais parfois quelques photos. La suite avance par téléphone et visio, avec un rendez-vous de présentation de la maquette si vous le souhaitez.</p>
+    <p><strong>Dans la métropole rouennaise</strong> (Rouen, Mont-Saint-Aignan, Bois-Guillaume, Darnétal, Sotteville-lès-Rouen, Le Grand-Quevilly, Saint-Étienne-du-Rouvray, Oissel, Montville, Elbeuf), le premier rendez-vous se fait chez vous. Je découvre votre lieu, votre clientèle, et je fais parfois quelques photos. La suite avance par téléphone et visio, avec un rendez-vous de présentation de la maquette si vous le souhaitez.</p>
     <p><strong>Au Havre, à Caen et ailleurs en Normandie</strong>, nous faisons le premier échange en visio, puis je me déplace quand c'est utile. Pour les boutiques de créateurs, tout peut se faire à distance, partout en France.</p>
     <p>Le prix ne change pas selon la ville : un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, et le premier rendez-vous est gratuit. Votre commune n'est pas listée ? <a href="/contact.html">Écrivez-moi</a>, j'interviens bien au-delà de ces villes.</p>
     <p>Pour trouver la page la plus proche de votre activité, voyez aussi les <a href="/site-internet-par-metier.html">sites internet par métier</a>.</p>

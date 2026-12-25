@@ -84,6 +84,12 @@
   "h1": "Votre site passe-t-il le <em>test des 5 secondes</em> ?"
  },
  {
+  "path": "/cout-annuel-site-internet.html",
+  "title": "Coût d’un site internet par an : frais à prévoir | Loyb",
+  "kicker": "Création de site",
+  "h1": "Combien coûte un site internet <em>par an</em> ?"
+ },
+ {
   "path": "/creation-site-internet-elbeuf.html",
   "title": "Création site internet Elbeuf — Site vitrine & SEO | Loyb",
   "kicker": "Elbeuf & agglomération",
@@ -268,6 +274,18 @@
   "title": "Création site internet Petit-Quevilly dès 800 € | Loyb",
   "kicker": "Le Petit-Quevilly & rive gauche",
   "h1": "Création de site internet au <em>Petit-Quevilly</em>"
+ },
+ {
+  "path": "/creation-site-internet-montville.html",
+  "title": "Création site internet Montville dès 800 € | Loyb",
+  "kicker": "Montville & vallée du Cailly",
+  "h1": "Création de site internet à <em>Montville</em>"
+ },
+ {
+  "path": "/creation-site-internet-oissel.html",
+  "title": "Création site internet Oissel dès 800 € | Loyb",
+  "kicker": "Oissel & sud de la métropole",
+  "h1": "Création de site internet à <em>Oissel</em>"
  },
  {
   "path": "/zones-intervention.html",

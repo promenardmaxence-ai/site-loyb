@@ -114,7 +114,7 @@ article({
     <tr><td><strong>Référencement SEO</strong><br><span class="small">Accompagnement sur plusieurs mois</span></td><td>500 € – 2 000 €/mois</td><td><strong>dès ${SEO}/mois</strong></td></tr>
   </tbody>
 </table>
-<p>Le détail de chaque offre est sur les pages <a href="/creation-site-internet-rouen.html">création de site internet</a>, <a href="/creation-site-e-commerce-rouen.html">création de site e-commerce</a> et <a href="/referencement-naturel-rouen.html">référencement naturel</a>.</p>
+<p>Le détail de chaque offre est sur les pages <a href="/creation-site-internet-rouen.html">création de site internet</a>, <a href="/creation-site-e-commerce-rouen.html">création de site e-commerce</a> et <a href="/referencement-naturel-rouen.html">référencement naturel</a>. Pour les frais qui reviennent chaque année, lisez <a href="/cout-annuel-site-internet.html">combien coûte un site internet par an</a>. Pour le budget du référencement lui-même, voyez l’article <a href="/prix-referencement-naturel-rouen.html">combien coûte le référencement naturel à Rouen</a>.</p>
 <h2 id="variations">Pourquoi les prix varient autant</h2>
 <p>Un site web, ce n'est pas qu'une page sur internet. Derrière le prix, il y a du temps de travail, des compétences techniques et une stratégie. Voici ce qui fait monter ou baisser la facture.</p>
 <h3>Ce qui coûte (et qui vaut son prix)</h3>
@@ -204,7 +204,7 @@ article({
   <li>Changer toute la structure du site tous les mois : laissez à Google le temps de comprendre vos pages.</li>
   <li>Oublier une consigne de non-indexation laissée pendant le développement : c'est plus fréquent qu'on ne le croit. J'en parle dans l'article sur <a href="/erreurs-petit-site-introuvable-google.html">les erreurs qui empêchent un site d'être trouvé</a>.</li>
 </ul>
-<p>En résumé : quelques jours pour exister, quelques semaines pour les premières apparitions, trois à six mois pour des positions solides sur des recherches locales. Si vous voulez qu'on regarde où en est votre site, l'audit proposé avec l'<a href="/referencement-naturel-rouen.html">accompagnement en référencement naturel</a> est gratuit.</p>`,
+<p>En résumé : quelques jours pour exister, quelques semaines pour les premières apparitions, trois à six mois pour des positions solides sur des recherches locales. Si vous voulez qu'on regarde où en est votre site, l'audit proposé avec l'<a href="/referencement-naturel-rouen.html">accompagnement en référencement naturel</a> est gratuit. Pour savoir quel budget prévoir, lisez <a href="/prix-referencement-naturel-rouen.html">le prix du référencement naturel</a> ; et pour aller au-delà de Google, voyez comment <a href="/referencement-intelligence-artificielle-chatgpt.html">être trouvé par ChatGPT et l’IA</a>.</p>`,
   seeAlso: [
     ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
     ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
@@ -315,7 +315,7 @@ article({
 
 <h2 id="site">Fiche et site : le duo</h2>
 <p>La fiche fait apparaître votre commerce sur la carte ; le site convainc ceux qui veulent en savoir plus, et renforce la fiche aux yeux de Google. Un site avec une page par service et des coordonnées cohérentes rend la fiche plus solide.</p>
-<p>Pour aller plus loin : la page <a href="/site-internet-artisan-commercant-rouen.html">site internet pour artisans et commerçants</a> et l'accompagnement en <a href="/referencement-naturel-rouen.html">référencement naturel local</a>, qui inclut l'optimisation de la fiche.</p>`,
+<p>Pour aller plus loin : la page <a href="/site-internet-artisan-commercant-rouen.html">site internet pour artisans et commerçants</a> et l'accompagnement en <a href="/referencement-naturel-rouen.html">référencement naturel local</a>, qui inclut l'optimisation de la fiche (budget détaillé dans <a href="/prix-referencement-naturel-rouen.html">le prix du référencement naturel à Rouen</a>).</p>`,
   seeAlso: [
     ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
     ['/site-internet-artisan-commercant-rouen.html', 'Site internet pour artisans et commerçants', 'Service'],
@@ -371,7 +371,7 @@ article({
   <li>Testez la vitesse de votre site sur téléphone avec l'outil PageSpeed Insights de Google.</li>
   <li>Vérifiez que chaque page a un titre différent en regardant l'onglet de votre navigateur.</li>
 </ul>
-<p>Si vous préférez un regard extérieur, l'audit proposé avec l'<a href="/referencement-naturel-rouen.html">accompagnement en référencement naturel</a> est gratuit. Et si les problèmes viennent de la structure même du site, une <a href="/creation-site-internet-rouen.html">nouvelle version bien construite</a> est parfois plus rentable que des corrections au cas par cas.</p>`,
+<p>Si vous préférez un regard extérieur, l'audit proposé avec l'<a href="/referencement-naturel-rouen.html">accompagnement en référencement naturel</a> est gratuit. Et si les problèmes viennent de la structure même du site, une <a href="/creation-site-internet-rouen.html">nouvelle version bien construite</a> est parfois plus rentable que des corrections au cas par cas : l’article <a href="/signes-refaire-site-internet.html">4 signes qu’il est temps de refaire son site</a> aide à trancher.</p>`,
   seeAlso: [
     ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],
     ['/refonte-site-internet-rouen.html', 'Refonte de site internet', 'Service'],
@@ -396,7 +396,7 @@ article({
 <h3>Le freelance</h3>
 <p>Un indépendant qui gère le projet de bout en bout. L'échange est direct et le tarif souvent plus accessible. Le risque : un profil très bon en graphisme mais faible en référencement, ou l'inverse. Il faut vérifier qu'il couvre bien tout ce dont vous avez besoin.</p>
 <h3>Les plateformes et les outils à faire soi-même</h3>
-<p>Les plateformes de mise en relation permettent de comparer des profils et des tarifs horaires. Les outils de création en ligne permettent de tout faire seul. Ces solutions conviennent pour tester une idée, beaucoup moins quand le site doit ramener des clients durablement.</p>
+<p>Les plateformes de mise en relation permettent de comparer des profils et des tarifs horaires. Les outils de création en ligne permettent de tout faire seul. Ces solutions conviennent pour tester une idée, beaucoup moins quand le site doit ramener des clients durablement. Si vous tenez à le faire vous-même, une <a href="/formateur-creation-site-web-rouen.html">formation à la création de site</a> évite les erreurs les plus coûteuses.</p>
 
 <h2 id="criteres">Les critères qui comptent vraiment</h2>
 <ul>
@@ -756,6 +756,57 @@ article({
     ['/creation-site-internet-rouen.html', 'Création de site internet à Rouen', 'Service'],
     ['/pages-indispensables-site-vitrine.html', 'Les 5 pages indispensables d’un site vitrine', 'Article'],
     ['/signes-refaire-site-internet.html', '4 signes qu’il est temps de refaire son site', 'Article'],
+  ],
+}),
+// =====================================================================  coût annuel d'un site
+article({
+  path: '/cout-annuel-site-internet.html',
+  title: 'Coût d’un site internet par an : frais à prévoir | Loyb',
+  description: 'Nom de domaine, hébergement, e-mail, maintenance : combien coûte un site internet chaque année une fois en ligne, et les frais à éviter.',
+  cat: 'Création de site', h1: 'Combien coûte un site internet <em>par an</em> ?',
+  lede: 'Le prix de création n’est qu’une partie du budget. Une fois en ligne, un site a quelques frais réguliers : voici lesquels sont indispensables, lesquels sont facultatifs, et comment éviter les mauvaises surprises.',
+  date: '2026-12-21', dateLabel: '21 décembre 2026', read: '6 min',
+  tocItems: [['indispensables', 'Les frais indispensables'], ['facultatifs', 'Les frais facultatifs'], ['pieges', 'Les pièges à éviter'], ['budget', 'Un budget type'], ['loyb', 'Chez Loyb']],
+  body: `
+<p>Quand on demande un devis pour un site internet, on pense au prix de création. C’est normal : c’est la plus grosse dépense. Mais un site a aussi des frais qui reviennent chaque année. Bien les connaître évite deux erreurs : choisir une offre « pas chère » qui coûte cher sur la durée, ou payer un abonnement pour des services dont vous n’avez pas besoin.</p>
+<p>Les montants ci-dessous sont des ordres de grandeur constatés en 2026 pour un site vitrine de petite entreprise. Ils varient selon les fournisseurs.</p>
+
+<h2 id="indispensables">Les frais indispensables</h2>
+<h3>Le nom de domaine</h3>
+<p>C’est votre adresse sur internet, par exemple <em>votre-entreprise.fr</em>. Il se loue à l’année, en général pour une dizaine à une vingtaine d’euros par an pour un .fr ou un .com. Un point essentiel : <strong>il doit être enregistré à votre nom</strong>, pas à celui de votre prestataire. C’est ce qui vous permet de changer de prestataire sans perdre votre adresse, ni votre référencement.</p>
+<h3>L’hébergement</h3>
+<p>C’est l’espace où sont stockés les fichiers du site, sur un serveur allumé en permanence. Pour un site vitrine, un hébergement mutualisé suffit largement : comptez de quelques euros à une quinzaine d’euros par mois, souvent payés à l’année. Le certificat de sécurité (le cadenas dans le navigateur) est aujourd’hui inclus gratuitement chez la plupart des hébergeurs.</p>
+<p>Un bon hébergement se juge sur trois points : la vitesse, les sauvegardes automatiques et un support joignable. Un site lent perd des visiteurs, et Google en tient compte.</p>
+
+<h2 id="facultatifs">Les frais facultatifs</h2>
+<h3>Les adresses e-mail professionnelles</h3>
+<p>Une adresse <em>contact@votre-entreprise.fr</em> inspire plus confiance qu’une adresse gratuite. Certaines offres d’hébergement en incluent ; les messageries professionnelles les plus complètes coûtent quelques euros par mois et par adresse.</p>
+<h3>La maintenance</h3>
+<p>Selon la technologie du site, la maintenance consiste à appliquer les mises à jour de sécurité, vérifier les sauvegardes et corriger les petits problèmes. Un site construit avec un gestionnaire de contenu et de nombreuses extensions en a besoin régulièrement ; un site plus simple, beaucoup moins. Demandez toujours ce qui se passe si vous ne souscrivez pas de maintenance.</p>
+<h3>Le référencement dans la durée</h3>
+<p>Un site bien construit part avec de bonnes bases sur Google. Pour monter sur des recherches disputées, un travail régulier (contenus, fiche Google, suivi des positions) fait la différence. Ce n’est pas obligatoire, mais c’est souvent là que se joue le retour sur investissement : le détail est dans l’article sur <a href="/prix-referencement-naturel-rouen.html">le prix du référencement naturel</a>.</p>
+<h3>Les modifications</h3>
+<p>Ajouter une page, refaire une section, créer une offre saisonnière : ces évolutions se chiffrent au cas par cas. Si vous pouvez modifier vous-même vos textes, vos photos et vos horaires, vous n’en aurez besoin que pour les vrais changements.</p>
+
+<h2 id="pieges">Les pièges à éviter</h2>
+<ul>
+  <li><strong>Le site « offert » avec abonnement</strong> : un site à 0 € contre un engagement de 24 ou 48 mois peut coûter plusieurs milliers d’euros au total, et le site n’est parfois jamais à vous à la fin du contrat.</li>
+  <li><strong>Le nom de domaine au nom du prestataire</strong> : en cas de désaccord, vous risquez de perdre votre adresse et tout le référencement acquis.</li>
+  <li><strong>Les frais cachés</strong> : extensions payantes, licences de thème, frais de « mise à jour » non annoncés. Un devis honnête liste les frais annuels dès le départ.</li>
+  <li><strong>L’absence d’accès</strong> : vous devez pouvoir récupérer vos accès (nom de domaine, hébergement, administration du site) à tout moment.</li>
+</ul>
+
+<h2 id="budget">Un budget type</h2>
+<p>Pour un site vitrine de petite entreprise, les frais indispensables (nom de domaine et hébergement) représentent en général <strong>entre une cinquantaine et deux cents euros par an</strong>. Tout le reste (e-mail, maintenance, référencement, évolutions) dépend de vos besoins et de vos objectifs.</p>
+<p>Pour une boutique en ligne, ajoutez les frais de paiement prélevés sur chaque vente par la solution de paiement, et éventuellement l’abonnement à une plateforme e-commerce. L’article <a href="/site-vitrine-ou-boutique-en-ligne-rouen.html">site vitrine ou boutique en ligne</a> aide à choisir.</p>
+
+<h2 id="loyb">Chez Loyb</h2>
+<p>Il n’y a pas d’abonnement obligatoire pour le site lui-même. Seuls l’hébergement et le nom de domaine sont des frais annuels, présentés clairement dans le devis, et le nom de domaine est à votre nom. Chaque projet inclut 30 jours de garantie et une prise en main pour modifier vos contenus vous-même. Ensuite, maintenance et suivi du référencement (dès ${SEO} par mois) sont proposés, sans obligation.</p>
+<p>Pour le prix de création, voyez l’article <a href="/article-prix-site-web-rouen.html">prix d’un site vitrine à Rouen</a> (dès ${VITRINE}), ou <a href="/contact.html">demandez un devis gratuit</a> : il détaille la création et les frais annuels, ligne par ligne.</p>`,
+  seeAlso: [
+    ['/article-prix-site-web-rouen.html', 'Prix d’un site vitrine à Rouen', 'Article'],
+    ['/prix-referencement-naturel-rouen.html', 'Prix du référencement naturel à Rouen', 'Article'],
+    ['/creation-site-internet-rouen.html', 'Création de site vitrine à Rouen', 'Service'],
   ],
 }),
 ];

@@ -1,6 +1,12 @@
 // Liste des articles du blog (utilisée par l'accueil, le blog et le sitemap)
 export const POSTS = [
   {
+    href: '/cout-annuel-site-internet.html',
+    title: 'Combien coûte un site internet par an ?',
+    excerpt: "Nom de domaine, hébergement, e-mail, maintenance : les frais réguliers d'un site une fois en ligne, ceux qui sont facultatifs, et les pièges à éviter.",
+    date: '2026-12-21', dateLabel: '21 décembre 2026', read: '6 min', cat: 'Création de site',
+  },
+  {
     href: '/test-5-secondes-site-internet.html',
     title: 'Votre site passe-t-il le test des 5 secondes ?',
     excerpt: "Ce que vous faites, où vous intervenez, comment vous contacter : trois informations qui doivent sauter aux yeux dès le premier écran. Faites le test.",

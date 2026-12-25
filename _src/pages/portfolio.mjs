@@ -150,7 +150,9 @@ export default [
 <section>
   <div class="wrap prose">
     <h2>4. Une base pour durer</h2>
-    ${todo('Résultats Les Lupalines', 'À compléter avec l’accord de la cliente : positions Google obtenues (par exemple sur « boucles d’oreilles en cuir » ou « bijoux cuir Rouen »), évolution des visites et des ventes, et si possible un mot de la créatrice. Aucun chiffre n’est affiché tant qu’il n’est pas validé.')}
+    ${todo('Résultats Les Lupalines', 'À compléter avec l’accord de la cliente : positions Google obtenues (par exemple sur « boucles d’oreilles en cuir » ou « bijoux cuir Rouen »), évolution des visites et des ventes. Aucun chiffre n’est affiché tant qu’il n’est pas confirmé.')}
+    <blockquote>« Maxence a su saisir mon univers pour le mettre en valeur sur mon site internet. »</blockquote>
+    <p class="small">Maryline V., créatrice des Lupalines, dans son <a href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">avis Google<span class="sr-only"> (nouvel onglet)</span></a> (5 étoiles).</p>
     <p>Chaque catégorie, chaque fiche produit et chaque article répond à une recherche précise, avec ses propres titre, description et contenu. C'est la base d'un référencement qui progresse dans la durée.</p>
     <p>Vous êtes créateur ou artisan d'art ? La page <a href="/creation-boutique-en-ligne-createur-artisan.html">création de boutique en ligne pour créateur et artisan</a> reprend cette approche pour votre activité. La page <a href="/creation-site-e-commerce-rouen.html">création de site e-commerce à Rouen</a> détaille la méthode, et le <a href="/referencement-naturel-rouen.html">référencement naturel</a> prend le relais après la mise en ligne.</p>
   </div>

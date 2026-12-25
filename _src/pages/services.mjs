@@ -76,7 +76,7 @@ export default [
     ['Combien de temps faut-il pour créer un site vitrine ?', 'Comptez 2 à 4 semaines à partir du moment où les textes et les photos sont disponibles. Le planning est fixé ensemble dès le devis.'],
     ['Pourrai-je modifier mon site moi-même ?', 'Oui. Une session de prise en main est prévue à la livraison pour que vous puissiez changer vos textes, vos photos ou vos horaires sans dépendre de personne.'],
     ['Mon site sera-t-il visible sur Google ?', 'Il est livré avec les fondations du référencement : structure, balises, vitesse, version mobile, données structurées et plan du site déclaré à Google. Pour des recherches très disputées, un accompagnement SEO dans la durée est recommandé.'],
-    ['Faut-il prévoir un abonnement ?', 'Il n’y a pas d’abonnement obligatoire pour le site lui-même. Seuls l’hébergement et le nom de domaine sont des frais annuels, présentés clairement dans le devis.'],
+    ['Faut-il prévoir un abonnement ?', 'Il n’y a pas d’abonnement obligatoire pour le site lui-même. Seuls l’hébergement et le nom de domaine sont des frais annuels, présentés clairement dans le devis. Le détail est dans l’article <a href="/cout-annuel-site-internet.html">combien coûte un site internet par an</a>.'],
   ],
   reviews: true,
   seeAlso: [
