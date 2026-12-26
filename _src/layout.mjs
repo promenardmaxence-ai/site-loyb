@@ -266,7 +266,7 @@ export function personSchema() {
 
 export function seeAlso(items, title = 'À voir aussi') {
   if (!items || !items.length) return '';
-  return `<section class="tight"><div class="wrap">
+  return `<section class="tight see-also"><div class="wrap">
   <h2 class="sr-only">${title}</h2>
   <div class="related">${items.map(([href, label, kicker]) => `<a href="${href}" class="reveal"><small>${kicker || 'À voir aussi'}</small><b>${label}</b><span>Découvrir →</span></a>`).join('')}</div>
 </div></section>`;

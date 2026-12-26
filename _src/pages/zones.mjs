@@ -493,7 +493,7 @@ export default [
 {
   path: '/creation-site-internet-maromme.html',
   title: 'Création site internet Maromme dès 800 € | Loyb',
-  description: `Création de site internet à Maromme et dans la basse vallée du Cailly : site vitrine sur mesure pour commerces, artisans et praticiens. Dès ${VITRINE}, devis 24 h.`,
+  description: `Création de site internet à Maromme et dans la vallée du Cailly : site vitrine sur mesure pour commerces, artisans et praticiens. Dès ${VITRINE}, devis 24 h.`,
   crumbs: crumbs('Maromme'),
   hero: {
     eyebrow: 'Maromme & vallée du Cailly',

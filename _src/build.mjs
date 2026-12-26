@@ -22,9 +22,16 @@ for (const pg of pages) {
   const out = path.join(ROOT, pg.path);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   // typographie française : espaces insécables dans les guillemets « … »
-  const html = renderPage(pg).replace(/« /g, '«\u00A0').replace(/ »/g, '\u00A0»');
+  // et avant : ; ? ! (texte visible uniquement : ni balises, ni <script>, ni <style>)
+  const html = frenchSpaces(renderPage(pg).replace(/« /g, '«\u00A0').replace(/ »/g, '\u00A0»'));
   fs.writeFileSync(out, html);
   pg._hash = contentHash(html);
+}
+
+function frenchSpaces(html) {
+  // les blocs <script>/<style> sont gardés tels quels ; ailleurs, seul le texte entre les balises change
+  return html.split(/(<(?:script|style)\b[\s\S]*?<\/(?:script|style)>)/i).map((chunk, i) => i % 2 ? chunk
+    : chunk.split(/(<[^>]*>)/).map((part) => part.startsWith('<') ? part : part.replace(/ ([:;?!])(?=[\s<]|$)/g, '\u00A0$1')).join('')).join('');
 }
 
 // lastmod réel : la date ne change que si le contenu de la page (titre, description, <main>) a changé.
