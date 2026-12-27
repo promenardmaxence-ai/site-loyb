@@ -113,6 +113,37 @@ export function reviewsBlock() {
 <div class="wrap"><p class="rv-foot">${SITE.googleReviewsPageUrl ? `<a class="link" href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google</a>` : ''}</p></div></section>`;
 }
 
+// vidéos de clients (SITE.clientVideos) + invitation à envoyer la sienne
+export function clientVideosBlock() {
+  const list = SITE.clientVideos || [];
+  if (!list.length) return '';
+  const mail = `mailto:${SITE.email}?subject=${encodeURIComponent('Ma vidéo pour Loyb')}&body=${encodeURIComponent('Bonjour Maxence,\n\nVoici ma vidéo (ou le lien vers ma publication) :\n\nNom de mon entreprise :\nJ’accepte que ma vidéo soit affichée sur loyb.fr : oui / non\n')}`;
+  const item = (v) => `<article class="cv-item reveal">
+      <div class="fb-card fb-video cv-video"><a class="fb-ph" href="${v.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${ICON.facebook}<span>${esc(v.name)}</span><em>Voir sur Facebook</em></a><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(v.url)}&show_text=false&width=267&height=476" width="267" height="476" loading="lazy" scrolling="no" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen title="Vidéo de ${esc(v.name)} à propos de Loyb"></iframe></div>
+      <div class="cv-copy">
+        <blockquote cite="${v.url}">« ${esc(v.quote)} »</blockquote>
+        <p class="cv-who"><b>${esc(v.name)}</b><span>${esc(v.place)}</span></p>
+        <p class="cv-links"><a class="link" href="${v.url}" target="_blank" rel="noopener">Voir sur Facebook<span class="sr-only"> la vidéo de ${esc(v.name)} (nouvel onglet)</span></a>${v.site ? `<a class="link" href="${v.site}" target="_blank" rel="noopener">Voir son site<span class="sr-only"> (nouvel onglet)</span></a>` : ''}</p>
+      </div>
+    </article>`;
+  return `<section class="white cv" id="ils-parlent-de-nous"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Vidéos de clients</span><h2>Ils parlent de <em>nous</em></h2></div>
+  <div class="cv-grid">
+    <div class="cv-list">${list.map(item).join('')}</div>
+    <aside class="cv-invite reveal">
+      <h3>Vous êtes client ? À vous de jouer</h3>
+      <p>Racontez votre projet en vidéo : elle sera affichée ici, avec un lien vers votre site.</p>
+      <ol>
+        <li><b>Filmez-vous</b> au téléphone, à la verticale, 30 à 60 secondes.</li>
+        <li><b>Dites</b> qui vous êtes, ce que nous avons fait ensemble et ce que ça a changé.</li>
+        <li><b>Publiez-la</b> en identifiant Loyb, ou envoyez-la-moi par e-mail.</li>
+      </ol>
+      <a class="btn btn-primary" href="${mail}">Envoyer ma vidéo ${ICON.arrow}</a>
+    </aside>
+  </div>
+</div></section>`;
+}
+
 // ------------------------------------------------------------------ images
 // <picture> WebP à partir de img/w/<nom>-<largeur>.webp
 export function pic(name, alt, { widths, sizes = '100vw', eager = false, cls = '' } = {}) {

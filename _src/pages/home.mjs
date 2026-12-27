@@ -1,5 +1,5 @@
 import { SITE } from '../site.mjs';
-import { ICON, SERVICES, CITIES, METIERS, reviewsBlock, mockup, featureLupalines, workCard, pic, todo, businessSchema, VITRINE, SEO, PROJECTS } from '../layout.mjs';
+import { ICON, SERVICES, CITIES, METIERS, reviewsBlock, clientVideosBlock, mockup, featureLupalines, workCard, pic, todo, businessSchema, VITRINE, SEO, PROJECTS } from '../layout.mjs';
 import { POSTS } from './posts-index.mjs';
 
 const svcText = {
@@ -115,6 +115,8 @@ export default [{
 </section>
 
 ${reviewsBlock()}
+
+${clientVideosBlock()}
 
 ${SITE.socialPosts && SITE.socialPosts.length ? `<section class="alt social-band">
   <div class="wrap">

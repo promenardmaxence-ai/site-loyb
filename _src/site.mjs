@@ -55,6 +55,12 @@ export const SITE = {
 
   areaServed: ['Rouen', 'Elbeuf', 'Sotteville-lès-Rouen', 'Mont-Saint-Aignan', 'Bois-Guillaume', 'Le Grand-Quevilly', 'Le Petit-Quevilly', 'Saint-Étienne-du-Rouvray', 'Darnétal', 'Montville', 'Oissel', 'Canteleu', 'Maromme', 'Le Havre', 'Caen'],
 
+  // Vidéos de clients, section « Ils parlent de nous » de l'accueil (la plus récente d'abord).
+  // Pour en ajouter une : copier une ligne. quote = extrait mot pour mot de la publication du client.
+  clientVideos: [
+    { name: 'L’éclat de soi', place: 'Nutrition et bien-être, Montville', site: 'https://www.leclatdesoi.fr/', url: 'https://www.facebook.com/reel/1586362953298647/', quote: 'Un immense merci à Maxence, notre community manager, qui sublime nos images et donne vie à L’Eclat de Soi. Son œil, sa créativité et son sens du détail font toute la différence !' },
+  ],
+
   // Lien « Laisser un avis » de la fiche Google Business Profile (fiche Google > Demander des avis)
   googleReviewUrl: 'https://g.page/r/CYvMtUWUQwFdEAE/review',
   // Lien vers la fiche Google qui affiche les avis (« 9 avis sur Google », « Voir mes avis Google »)

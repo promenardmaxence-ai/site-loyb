@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 git add -A
 git commit -q -m "$1
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || echo "(rien à committer)"
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" || echo "(rien à committer)"
 GIT_TERMINAL_PROMPT=0 git push -q origin main
 curl -s -o /dev/null -w "webhook Hostinger : %{http_code}\n" -X POST -H "Content-Type: application/json" -d "{}" "$(cat .deploy-webhook)"
 sleep 25

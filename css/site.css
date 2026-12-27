@@ -559,3 +559,23 @@ table.inclus td:last-child{white-space:nowrap}
 .fb-video .fb-ph{background:#0B1020;color:#fff}
 .fb-video .fb-ph em{color:var(--blue-l)}
 @media(max-width:420px){.fb-card{padding:4px}.fb-ph{inset:4px}.fb-posts{gap:12px}}
+
+/* vidéos de clients : « Ils parlent de nous » */
+.cv{scroll-margin-top:70px}
+.cv-grid{display:grid;gap:clamp(32px,4vw,56px)}
+.cv-list{display:grid;gap:40px;min-width:0}
+.cv-item{display:grid;gap:26px;justify-items:start}
+.cv-video{width:289px;max-width:100%;justify-content:center}
+.cv-copy{display:grid;gap:20px}
+.cv-copy blockquote{margin:0;font-family:var(--serif);font-size:clamp(21px,2vw,26px);line-height:1.4;color:var(--ink)}
+.cv-who{display:grid;gap:2px}.cv-who b{color:var(--ink)}.cv-who span{font-size:14.5px;color:var(--muted)}
+.cv-links{display:flex;flex-wrap:wrap;gap:10px 24px}
+.cv-invite{display:grid;gap:18px;align-content:start;padding:clamp(24px,3vw,36px);border-radius:var(--r);background:var(--paper-2);border:1px solid var(--line)}
+.cv-invite h3{font-size:22px}
+.cv-invite ol{margin:0;padding-left:1.2em;display:grid;gap:12px}
+.cv-invite li::marker{color:var(--blue);font-weight:600}
+.cv-invite .btn{justify-self:start}
+@media(min-width:680px){.cv-item{grid-template-columns:289px minmax(0,1fr);gap:clamp(28px,3vw,44px);align-items:center}}
+@media(min-width:1080px){.cv-grid{grid-template-columns:minmax(0,1fr) 360px;align-items:center}}
+@media(max-width:679px){.cv-video{justify-self:center}}
+@media(max-width:420px){.cv-video{width:277px}.cv-invite .btn{width:100%}}
