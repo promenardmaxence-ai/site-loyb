@@ -17,4 +17,6 @@ $body = "Nouvelle demande depuis loyb.fr\n\n"
 $headers = "From: Loyb <contact@loyb.fr>\r\n" . ($email ? "Reply-To: $email\r\n" : '')
   . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
 $ok = mail($to, $subject, $body, $headers, '-fcontact@loyb.fr');
+// statistiques (loyb.fr/admin) : on compte la demande, jamais son contenu ; une erreur ici ne bloque pas l'envoi
+if ($ok) { try { require_once __DIR__ . '/admin/lib.php'; loyb_ajouter('devis', '/contact.html'); } catch (Throwable $e) {} }
 header('Location: ' . ($ok ? '/merci.html' : '/contact.html?erreur=1#devis'));

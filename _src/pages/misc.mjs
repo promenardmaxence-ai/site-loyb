@@ -170,7 +170,7 @@ export default [
   title: 'Politique de confidentialité | Loyb',
   description: 'Politique de confidentialité de loyb.fr : données collectées, finalités, durée de conservation, cookies et droits des utilisateurs (RGPD).',
   crumbs: [['Politique de confidentialité']],
-  hero: { h1: 'Politique de confidentialité', lede: 'Dernière mise à jour : 18 décembre 2026', ctas: false },
+  hero: { h1: 'Politique de confidentialité', lede: 'Dernière mise à jour : 27 décembre 2026', ctas: false },
   body: `<section><div class="wrap prose">
 <p>Chez Loyb, nous attachons une grande importance à la protection de vos données personnelles. Cette politique vous informe, en toute transparence, sur la manière dont vos informations sont collectées, utilisées et protégées lors de votre visite sur loyb.fr.</p>
 <h2>1. Responsable du traitement</h2>
@@ -178,14 +178,14 @@ export default [
 <ul><li>Adresse : ${SITE.legalAddress.street}, ${SITE.legalAddress.postalCode} ${SITE.legalAddress.city}, France</li><li>Contact : ${mail}</li><li>Téléphone : ${SITE.phone}</li></ul>
 <p>Loyb est l’entreprise individuelle de ${SITE.owner} (SIRET ${SITE.siret}).</p>
 <h2>2. Données collectées</h2>
-<ul><li>Via le formulaire de contact : nom, entreprise, e-mail, téléphone, message.</li><li>Via la navigation : adresse IP, type de navigateur, pages consultées, durée de la visite (mesure d’audience via Google Analytics).</li></ul>
+<ul><li>Via le formulaire de contact : nom, entreprise, e-mail, téléphone, message.</li><li>Via la navigation : adresse IP, type de navigateur, pages consultées, durée de la visite (mesure d’audience via Google Analytics).</li><li>Mesure d’audience interne, sans cookie : page consultée, site de provenance, type d’appareil, clics sur le téléphone ou l’e-mail et envoi du formulaire. L’adresse IP n’est pas enregistrée ; elle sert à calculer un identifiant anonyme renouvelé chaque jour.</li></ul>
 <h2>3. Finalités du traitement</h2>
 <ul><li>Répondre à vos demandes de devis ou d’informations.</li><li>Améliorer la qualité du site et de nos services.</li><li>Réaliser des statistiques de fréquentation.</li></ul>
 <p>Aucune donnée n’est revendue ni transmise à des tiers à des fins commerciales.</p>
 <h2>4. Base légale</h2>
 <p>Le traitement repose sur votre consentement (formulaire de contact, cookies) et sur l’intérêt légitime de Loyb à assurer le bon fonctionnement et l’amélioration de son site.</p>
 <h2>5. Durée de conservation</h2>
-<ul><li>Données de contact : 3 ans après le dernier échange.</li><li>Données de navigation (Google Analytics) : 14 mois maximum.</li><li>Données contractuelles (clients) : 10 ans (obligation légale comptable).</li></ul>
+<ul><li>Données de contact : 3 ans après le dernier échange.</li><li>Données de navigation (Google Analytics) : 14 mois maximum.</li><li>Mesure d’audience interne : 13 mois.</li><li>Données contractuelles (clients) : 10 ans (obligation légale comptable).</li></ul>
 <h2>6. Cookies</h2>
 <p>Le site utilise des cookies de mesure d’audience (Google Analytics, cookies tiers). Vous pouvez les désactiver à tout moment dans les paramètres de votre navigateur.</p>
 <p>La page d’accueil affiche quelques publications de la page Facebook de Loyb grâce aux modules officiels de Meta. Ces modules sont chargés depuis les serveurs de Meta lorsque vous faites défiler la page jusqu’à eux, et Meta peut alors déposer ses propres cookies, régis par sa <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">politique de confidentialité</a>.</p>

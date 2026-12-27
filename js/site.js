@@ -89,6 +89,20 @@
     if (track) track.style.animationPlayState = track.querySelector('.rv-card.open') ? 'paused' : '';
   });
 
+  /* mesure d'audience maison (mesure.php → loyb.fr/admin) : sans cookie, sans donnée personnelle */
+  var mesure = function (type) {
+    if (!navigator.sendBeacon || navigator.webdriver || location.protocol !== 'https:') return;
+    var u = (location.search.match(/[?&]utm_source=([^&]*)/) || [])[1] || '';
+    navigator.sendBeacon('/mesure.php', new URLSearchParams({ t: type, p: location.pathname, r: d.referrer, u: u }));
+  };
+  if (d.prerendering) d.addEventListener('prerenderingchange', function () { mesure('vue'); }, { once: true });
+  else mesure('vue');
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (a) mesure(a.protocol === 'tel:' ? 'tel' : 'mail');
+  });
+  if (quiz) quiz.addEventListener('change', function () { mesure('form'); }, { once: true });
+
   /* apparitions au défilement */
   var els = d.querySelectorAll('.reveal');
   if (!els.length) return;

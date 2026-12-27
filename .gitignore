@@ -10,3 +10,4 @@ CLAUDE.md
 node_modules/
 package-lock.json
 img/raw/
+.admin-code
