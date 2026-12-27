@@ -46,7 +46,7 @@ function loyb_ajouter($type, $page, $source = '') {
   if (is_file($f) && filesize($f) > 15000000) return; // garde-fou contre un envoi massif
   if (!is_file($f)) loyb_purger();
   $l = ['t' => time(), 'e' => $type, 'p' => $page, 'v' => loyb_visiteur(), 's' => $source, 'm' => preg_match('/Mobi|Android/i', $_SERVER['HTTP_USER_AGENT'] ?? '') ? 1 : 0];
-  @file_put_contents($f, json_encode($l, JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+  if (@file_put_contents($f, json_encode($l, JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX) === false && !headers_sent() && basename($_SERVER['SCRIPT_NAME'] ?? '') === 'mesure.php') http_response_code(507); // écriture impossible
 }
 // conservation : 13 mois
 function loyb_purger() {

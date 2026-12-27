@@ -127,7 +127,7 @@ th+th,td+td{text-align:right;padding-left:14px;white-space:nowrap;font-variant-n
 .log{max-width:420px;margin:9vh auto;padding:0 20px}.log label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}.log input{width:100%;padding:13px 14px;border:1px solid #9A9FAE;border-radius:10px;font:inherit}
 .log button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:99px;background:#245FE7;color:#fff;font:600 16px Inter,Arial,sans-serif;cursor:pointer}.err{background:#FBE9E7;color:#8C1D18;padding:12px 14px;border-radius:10px;margin:16px 0 0}
 .note{font-size:13.5px;color:#545B6E;margin:24px 0 50px}
-@media(max-width:560px){.lc td,.lc th{white-space:normal!important}.lc td:nth-child(2){width:26%}.lc td:nth-child(3){width:26%}}
+@media(max-width:560px){.lc td,.lc th{white-space:normal!important}.lc td{font-size:13.5px}.lc td:nth-child(2){width:31%}.lc td:nth-child(3){width:25%}}
 @media(max-width:860px){.k{grid-template-columns:1fr 1fr}.g{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.k{gap:10px}.k .c{padding:16px}.k b{font-size:30px}.c{padding:18px}.per{width:100%;justify-content:space-between}.per a{padding:8px 10px}}
 @media(max-width:360px){.per a{padding:8px 7px;font-size:13px}}
 </style></head><body>
