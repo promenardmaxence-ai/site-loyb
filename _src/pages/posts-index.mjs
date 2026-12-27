@@ -1,6 +1,12 @@
 // Liste des articles du blog (utilisée par l'accueil, le blog et le sitemap)
 export const POSTS = [
   {
+    href: '/prix-community-manager-rouen.html',
+    title: 'Prix d’un community manager à Rouen : combien prévoir par mois ?',
+    excerpt: "Forfait mensuel, tarif à la journée, vidéo en plus ou comprise : les repères du marché, ce qui fait varier la facture et les questions à poser avant de signer.",
+    date: '2026-12-27', dateLabel: '27 décembre 2026', read: '6 min', cat: 'Réseaux sociaux',
+  },
+  {
     href: '/cout-annuel-site-internet.html',
     title: 'Combien coûte un site internet par an ?',
     excerpt: "Nom de domaine, hébergement, e-mail, maintenance : les frais réguliers d'un site une fois en ligne, ceux qui sont facultatifs, et les pièges à éviter.",

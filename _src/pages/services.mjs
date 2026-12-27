@@ -1,5 +1,5 @@
 import { SITE } from '../site.mjs';
-import { ICON, VITRINE, SEO, serviceSchema, todo, metierLink, cityLink } from '../layout.mjs';
+import { ICON, VITRINE, SEO, serviceSchema, todo, metierLink, cityLink, clientVideosBlock } from '../layout.mjs';
 
 const card = (icon, title, text) => `<div class="card reveal"><span class="ico">${ICON[icon]}</span><h3>${title}</h3><p>${text}</p></div>`;
 const crumbsSvc = (label) => [[label]];
@@ -420,14 +420,15 @@ export default [
     <h2>Réseaux sociaux et référencement : le duo gagnant</h2>
     <p>Les réseaux sociaux n'améliorent pas directement votre position sur Google, mais ils entretiennent votre notoriété, génèrent des recherches sur votre nom, et ramènent des visiteurs vers votre site. À l'inverse, un site bien référencé donne de la crédibilité à vos publications. Pour la partie Google, voyez la page <a href="/referencement-naturel-rouen.html">référencement naturel à Rouen</a>, et pour la fiche locale, le <a href="/fiche-google-business-profile-commercants-rouen.html">guide Google Business Profile</a>.</p>
     <h2>Combien ça coûte ?</h2>
-    <p>Le community management fonctionne au forfait mensuel, calibré selon le nombre de réseaux, la fréquence de publication et le volume de tournage. Le premier échange, gratuit, sert à définir ce périmètre et à vous remettre un devis clair.</p>
+    <p>Le community management fonctionne au forfait mensuel, calibré selon le nombre de réseaux, la fréquence de publication et le volume de tournage. Le premier échange, gratuit, sert à définir ce périmètre et à vous remettre un devis clair. Pour comparer, l’article <a href="/prix-community-manager-rouen.html">prix d’un community manager à Rouen</a> donne les repères du marché, le plus souvent entre 500 et 1 500 € par mois chez un indépendant.</p>
   </div>
-</section>`,
+</section>
+${clientVideosBlock({ invite: false })}`,
   faq: [
     ['Sur quels réseaux sociaux faut-il être présent ?', 'Cela dépend de votre clientèle. Instagram et Facebook conviennent à la plupart des commerces et métiers du bien-être, LinkedIn aux services aux entreprises. Mieux vaut un ou deux réseaux bien tenus que cinq abandonnés.'],
     ['Combien de publications par mois faut-il prévoir ?', 'La régularité compte plus que le volume. Le rythme est fixé selon vos objectifs et votre budget, puis ajusté au vu des résultats mensuels.'],
     ['Vous déplacez-vous pour les tournages ?', 'Oui, dans toute la métropole rouennaise et en Seine-Maritime. Les contenus sont tournés dans vos locaux, avec vos équipes et vos produits.'],
-    ['Combien coûte un community manager à Rouen ?', 'Le tarif est un forfait mensuel qui dépend du nombre de réseaux, de la fréquence de publication et du volume de tournage. Vous recevez un devis après un premier échange gratuit.'],
+    ['Combien coûte un community manager à Rouen ?', 'Le tarif est un forfait mensuel qui dépend du nombre de réseaux, de la fréquence de publication et du volume de tournage. Sur le marché, un indépendant se situe le plus souvent entre 500 et 1 500 € par mois. Chez Loyb, vous recevez un devis après un premier échange gratuit.'],
   ],
   seeAlso: [
     ['/referencement-naturel-rouen.html', 'Référencement naturel à Rouen', 'Service'],

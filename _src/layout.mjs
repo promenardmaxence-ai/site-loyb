@@ -114,7 +114,7 @@ export function reviewsBlock() {
 }
 
 // vidéos de clients (SITE.clientVideos) + invitation à envoyer la sienne
-export function clientVideosBlock() {
+export function clientVideosBlock({ invite = true } = {}) {
   const list = SITE.clientVideos || [];
   if (!list.length) return '';
   const mail = `mailto:${SITE.email}?subject=${encodeURIComponent('Ma vidéo pour Loyb')}&body=${encodeURIComponent('Bonjour Maxence,\n\nVoici ma vidéo (ou le lien vers ma publication) :\n\nNom de mon entreprise :\nJ’accepte que ma vidéo soit affichée sur loyb.fr : oui / non\n')}`;
@@ -128,9 +128,9 @@ export function clientVideosBlock() {
     </article>`;
   return `<section class="white cv" id="ils-parlent-de-nous"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">Vidéos de clients</span><h2>Ils parlent de <em>nous</em></h2></div>
-  <div class="cv-grid">
+  <div class="${invite ? 'cv-grid' : 'cv-solo'}">
     <div class="cv-list">${list.map(item).join('')}</div>
-    <aside class="cv-invite reveal">
+    ${invite ? `<aside class="cv-invite reveal">
       <h3>Vous êtes client ? À vous de jouer</h3>
       <p>Racontez votre projet en vidéo : elle sera affichée ici, avec un lien vers votre site.</p>
       <ol>
@@ -139,7 +139,7 @@ export function clientVideosBlock() {
         <li><b>Publiez-la</b> en identifiant Loyb, ou envoyez-la-moi par e-mail.</li>
       </ol>
       <a class="btn btn-primary" href="${mail}">Envoyer ma vidéo ${ICON.arrow}</a>
-    </aside>
+    </aside>` : ''}
   </div>
 </div></section>`;
 }
@@ -268,12 +268,12 @@ const READS = {
   '/referencement-naturel-rouen.html': ['/prix-referencement-naturel-rouen.html', '/referencement-intelligence-artificielle-chatgpt.html', '/erreurs-petit-site-introuvable-google.html'],
   '/refonte-site-internet-rouen.html': ['/signes-refaire-site-internet.html', '/erreurs-petit-site-introuvable-google.html', '/test-5-secondes-site-internet.html'],
   '/site-internet-artisan-commercant-rouen.html': ['/test-5-secondes-site-internet.html', '/fiche-google-business-profile-commercants-rouen.html', '/site-internet-ou-page-facebook.html'],
-  '/community-manager-rouen.html': ['/site-internet-ou-page-facebook.html', '/fiche-google-business-profile-commercants-rouen.html', '/referencement-intelligence-artificielle-chatgpt.html'],
+  '/community-manager-rouen.html': ['/prix-community-manager-rouen.html', '/site-internet-ou-page-facebook.html', '/fiche-google-business-profile-commercants-rouen.html'],
   '/formateur-creation-site-web-rouen.html': ['/pages-indispensables-site-vitrine.html', '/creer-site-internet-entreprise-etapes.html', '/test-5-secondes-site-internet.html'],
   '/creation-boutique-en-ligne-createur-artisan.html': ['/site-vitrine-ou-boutique-en-ligne-rouen.html', '/site-internet-ou-page-facebook.html', '/referencement-intelligence-artificielle-chatgpt.html'],
   '/site-internet-entreprise-batiment-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/article-prix-site-web-rouen.html', '/prix-referencement-naturel-rouen.html'],
-  '/site-internet-restaurant-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/site-internet-ou-page-facebook.html', '/article-prix-site-web-rouen.html'],
-  '/site-internet-coiffeur-institut-beaute-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/site-internet-ou-page-facebook.html', '/creer-site-internet-entreprise-etapes.html'],
+  '/site-internet-restaurant-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/prix-community-manager-rouen.html', '/article-prix-site-web-rouen.html'],
+  '/site-internet-coiffeur-institut-beaute-rouen.html': ['/fiche-google-business-profile-commercants-rouen.html', '/prix-community-manager-rouen.html', '/creer-site-internet-entreprise-etapes.html'],
   '/site-internet-therapeute-praticien-rouen.html': ['/test-5-secondes-site-internet.html', '/creer-site-internet-entreprise-etapes.html', '/delai-apparaitre-google-nouveau-site.html'],
   '/site-internet-par-metier.html': ['/pages-indispensables-site-vitrine.html', '/site-internet-ou-page-facebook.html', '/article-prix-site-web-rouen.html'],
   '/zones-intervention.html': ['/agence-web-ou-freelance-rouen.html', '/article-prix-site-web-rouen.html', '/fiche-google-business-profile-commercants-rouen.html'],

@@ -47,6 +47,7 @@ const b = await chromium.launch({ channel: 'chrome' });
 const ctx = await b.newContext({ viewport: { width: 1200, height: 630 } });
 const page = await ctx.newPage();
 for (const pg of pages) {
+  if (process.argv.length > 2 && !process.argv.includes(pg.path)) continue; // node _src/og.mjs /page.html : seulement cette page
   if (pg.og) continue; // réutilise l'image d'une autre page
   const name = pg.path.replace(/^\//, '').replace(/\//g, '-').replace(/\.html$/, '');
   const tmp = path.join(ROOT, '_src/og-tmp.html');

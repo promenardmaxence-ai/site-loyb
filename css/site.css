@@ -579,3 +579,4 @@ table.inclus td:last-child{white-space:nowrap}
 @media(min-width:1080px){.cv-grid{grid-template-columns:minmax(0,1fr) 360px;align-items:center}}
 @media(max-width:679px){.cv-video{justify-self:center}}
 @media(max-width:420px){.cv-video{width:277px}.cv-invite .btn{width:100%}}
+.cv-solo{max-width:920px}

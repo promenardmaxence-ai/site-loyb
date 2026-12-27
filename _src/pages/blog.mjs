@@ -809,4 +809,73 @@ article({
     ['/creation-site-internet-rouen.html', 'Création de site vitrine à Rouen', 'Service'],
   ],
 }),
+// =====================================================================  prix community manager
+article({
+  path: '/prix-community-manager-rouen.html',
+  title: 'Prix d’un community manager à Rouen par mois | Loyb',
+  description: 'Combien coûte un community manager à Rouen ? Forfaits mensuels, tarif à la journée, vidéo : les prix du marché et les questions à poser avant de signer.',
+  cat: 'Réseaux sociaux', h1: 'Prix d’un community manager à <em>Rouen</em> : combien prévoir ?',
+  lede: 'De quelques centaines d’euros à plusieurs milliers par mois : les écarts sont énormes, parce que les prestations n’ont rien à voir entre elles. Voici les repères du marché, ce que chaque budget permet, et comment comparer deux devis.',
+  date: '2026-12-27', dateLabel: '27 décembre 2026', read: '6 min',
+  tocItems: [['reperes', 'Les prix du marché'], ['variations', 'Ce qui fait varier le prix'], ['compris', 'Ce qu’un forfait doit préciser'], ['choisir', 'Freelance, agence ou soi-même'], ['questions', 'Les questions à poser'], ['loyb', 'Chez Loyb']],
+  body: `
+<p>Pour une petite entreprise, la gestion des réseaux sociaux par un indépendant se situe le plus souvent <strong>entre 500 et 1 500 € par mois</strong>. On trouve moins cher, avec peu ou pas de création de contenu, et beaucoup plus cher dès qu’il y a plusieurs réseaux, des tournages fréquents ou de la publicité.</p>
+
+<h2 id="reperes">Les prix du marché en 2026</h2>
+<table>
+  <thead><tr><th>Formule</th><th>Prix constaté</th><th>Pour qui</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Freelance, au forfait</strong></td><td>500 € – 1 500 €/mois</td><td>Commerces, artisans, praticiens</td></tr>
+    <tr><td><strong>Freelance, à la journée</strong></td><td>250 € – 600 €/jour</td><td>Besoin ponctuel : tournage, audit, lancement</td></tr>
+    <tr><td><strong>Agence</strong></td><td>À partir de 800 € – 1 500 €/mois</td><td>Entreprises avec plusieurs réseaux ou plusieurs sites</td></tr>
+  </tbody>
+</table>
+<p class="small">Ordres de grandeur relevés fin 2026 dans des grilles tarifaires publiées en ligne (<a href="https://copeps.fr/actualites/tarif-community-manager-freelance-par-mois/" target="_blank" rel="noopener">Copeps</a>, <a href="https://plateya.fr/blog/detail/tarif-community-manager-2026-grille-de-prix-freelance-agence" target="_blank" rel="noopener">Plateya</a>, <a href="https://wisestart.fr/guides/premiers-clients/combien-coute-strategie-reseaux-sociaux/" target="_blank" rel="noopener">Wisestart</a>). Ce sont des repères nationaux, pas les tarifs de Loyb.</p>
+
+<h2 id="variations">Ce qui fait varier le prix</h2>
+<h3>Le nombre de réseaux</h3>
+<p>Chaque réseau ajoute du travail : un format, un ton, des messages à suivre. Pour la plupart des entreprises locales, un ou deux réseaux bien tenus suffisent.</p>
+<h3>Qui crée les contenus</h3>
+<p>C’est le premier facteur de prix. Publier des photos que vous envoyez prend peu de temps. Se déplacer, filmer, monter et sous-titrer une vidéo en demande beaucoup plus. Deux forfaits au même prix peuvent donc cacher deux prestations très différentes.</p>
+<h3>Le rythme de publication</h3>
+<p>Plus de publications, c’est plus d’heures. Mais publier davantage n’apporte pas toujours plus de clients : mieux vaut un rythme modeste, tenu toute l’année, qu’un mois intense suivi d’un silence.</p>
+<h3>Les réponses aux messages</h3>
+<p>Certains forfaits s’arrêtent à la publication. D’autres comprennent les réponses aux commentaires et aux messages privés. Pour un commerce, où une question peut devenir une vente, la différence compte.</p>
+<h3>La publicité</h3>
+<p>Le budget versé à Facebook ou Instagram pour des annonces s’ajoute presque toujours au forfait. Vérifiez que les deux montants sont séparés sur le devis.</p>
+
+<h2 id="compris">Ce qu’un forfait doit préciser</h2>
+<ul>
+  <li>Les réseaux concernés et le nombre de publications par mois.</li>
+  <li>Le nombre de vidéos et de tournages, avec ou sans déplacement.</li>
+  <li>La validation : voyez-vous les contenus avant leur mise en ligne ?</li>
+  <li>Les réponses aux commentaires et aux messages : comprises ou non.</li>
+  <li>Le bilan mensuel et les chiffres suivis.</li>
+  <li>La durée d’engagement et les conditions d’arrêt.</li>
+</ul>
+
+<h2 id="choisir">Freelance, agence ou faire soi-même ?</h2>
+<p><strong>Faire soi-même</strong> ne coûte que du temps. C’est un bon choix si vous aimez cela et si vous pouvez y consacrer quelques heures chaque semaine. Une <a href="/formateur-creation-site-web-rouen.html">formation</a> peut suffire à prendre de bonnes habitudes.</p>
+<p><strong>Un freelance</strong> convient bien aux petites entreprises : un seul interlocuteur, qui connaît votre activité et vient filmer chez vous.</p>
+<p><strong>Une agence</strong> a du sens quand il faut plusieurs métiers en même temps, par exemple de grosses campagnes publicitaires. Les critères sont les mêmes que pour un site : ils sont détaillés dans <a href="/agence-web-ou-freelance-rouen.html">agence web ou freelance à Rouen</a>.</p>
+
+<h2 id="questions">Les questions à poser avant de signer</h2>
+<ul>
+  <li><strong>Les comptes restent-ils à mon nom ?</strong> Vous devez rester administrateur de vos pages, sans exception.</li>
+  <li><strong>À qui appartiennent les photos et les vidéos ?</strong> Demandez à pouvoir les réutiliser, par exemple sur votre site.</li>
+  <li><strong>Quel objectif visons-nous ?</strong> Des appels, des rendez-vous ou des visites en boutique, plutôt qu’un nombre d’abonnés.</li>
+  <li><strong>Puis-je voir des comptes que vous gérez ?</strong> Regardez la régularité et la qualité, pas seulement les vues.</li>
+</ul>
+<blockquote>Méfiez-vous des promesses de milliers d’abonnés en quelques semaines. Des abonnés achetés ne poussent jamais la porte d’un commerce.</blockquote>
+<p>Si votre budget ne permet pas tout, commencez par ce qui dure : une <a href="/fiche-google-business-profile-commercants-rouen.html">fiche Google bien remplie</a> et un site clair. L’article <a href="/site-internet-ou-page-facebook.html">site internet ou page Facebook</a> aide à fixer les priorités.</p>
+
+<h2 id="loyb">Chez Loyb</h2>
+<p>Le forfait est mensuel et établi sur devis, selon le nombre de réseaux, le rythme et le volume de tournage. Je viens filmer dans vos locaux, à Rouen et en Seine-Maritime, puis je m’occupe du montage, des légendes et de la publication.</p>
+<p>C’est ce que je fais pour L’éclat de soi, un cabinet de nutrition et de bien-être à Montville, qui a <a href="/#ils-parlent-de-nous">partagé son avis en vidéo</a>. Pour le détail de l’accompagnement, voyez la page <a href="/community-manager-rouen.html">community manager à Rouen</a>, ou <a href="/contact.html">demandez un devis gratuit</a> : réponse sous 24 h.</p>`,
+  seeAlso: [
+    ['/community-manager-rouen.html', 'Community manager à Rouen', 'Service'],
+    ['/site-internet-ou-page-facebook.html', 'Site internet ou page Facebook ?', 'Article'],
+    ['/prix-referencement-naturel-rouen.html', 'Prix du référencement naturel à Rouen', 'Article'],
+  ],
+}),
 ];
