@@ -352,7 +352,7 @@ export default [
     <p>Dans la vallée du Cailly, au nord de Rouen, Montville fait partie de la Métropole Rouen Normandie tout en gardant l'allure d'un bourg à taille humaine. On y vient pour ses commerces, ses praticiens et le musée des Sapeurs-Pompiers de France. La gare la relie directement à Rouen.</p>
     <p>Ses habitants, comme ceux de Malaunay, du Houlme, d'Houppeville ou de Clères, cherchent d'abord un professionnel « près de chez eux ». Pour une entreprise montvillaise, c'est une chance : la concurrence sur Google est bien plus faible qu'en centre-ville de Rouen, à condition d'avoir un site qui dit clairement où vous êtes et ce que vous faites.</p>
     <h2>Un exemple concret à Montville : L'éclat de soi</h2>
-    <p>J'ai créé le site vitrine de L'éclat de soi, un cabinet de nutrition et de bien-être installé à Montville, et réalisé ses vidéos pour les réseaux sociaux. Le site présente l'accompagnement proposé et mène directement à la prise de rendez-vous. Dans son avis Google, sa fondatrice explique que, grâce au site et aux vidéos, son institut à Montville « fonctionne à merveille ».</p>
+    <p>J'ai créé le site vitrine de L'éclat de soi, un cabinet de nutrition et de bien-être installé à Montville, et réalisé ses vidéos pour les réseaux sociaux. Le site présente l'accompagnement proposé et mène directement à la prise de rendez-vous. Dans son avis Google, sa fondatrice explique que, grâce au site et aux vidéos, son institut à Montville « fonctionne à merveille ». Le projet est détaillé dans <a href="/realisations/leclat-de-soi.html">l’étude de cas L’éclat de soi</a>.</p>
     <h2>Les activités que j'accompagne dans la vallée du Cailly</h2>
   </div>
   <div class="wrap mt-l">
@@ -418,22 +418,29 @@ export default [
 
 <section class="white">
   <div class="wrap prose">
-    <h2>Être trouvé dans le sud de la métropole</h2>
-    <ul>
-      <li><strong>Dites où vous êtes et jusqu'où vous allez</strong> : Oissel et les communes que vous couvrez réellement, écrites naturellement dans vos pages.</li>
-      <li><strong>Soignez votre fiche Google Business Profile</strong> : bonne adresse, bonne catégorie, photos récentes et avis. C'est elle qui vous place sur la carte.</li>
-      <li><strong>Montrez des réalisations locales</strong>, avec l'accord de vos clients : un chantier, une vitrine, un aménagement.</li>
-      <li><strong>Gardez les mêmes coordonnées partout</strong> : site, fiche Google, Pages Jaunes, réseaux sociaux.</li>
-    </ul>
-    <p>Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a> détaille ces étapes. Pour aller plus loin, l'accompagnement en <a href="/referencement-naturel-rouen.html">référencement naturel</a> est présenté avec son <a href="/prix-referencement-naturel-rouen.html">budget</a>.</p>
-    <h2>Prix, délais et déroulé</h2>
-    <p>Le premier rendez-vous se fait chez vous, dans vos locaux, votre boutique ou sur un chantier. La suite avance à distance, avec des points réguliers par téléphone ou en visio. Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong> et se réalise en 2 à 4 semaines. Votre entreprise est juste à côté ? Voyez aussi <a href="/creation-site-internet-saint-etienne-du-rouvray.html">Saint-Étienne-du-Rouvray</a> et <a href="/creation-site-internet-elbeuf.html">Elbeuf</a>.</p>
+    <h2>Exemple : le site d'un artisan osselien, page par page</h2>
+    <p>Prenons un plombier installé à Oissel, qui travaille aussi à Saint-Étienne-du-Rouvray et vers Elbeuf. Cinq ou six pages suffisent, si chacune a un rôle :</p>
+    <table>
+      <thead><tr><th>Page</th><th>Ce qu'elle doit dire</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Accueil</strong></td><td>Le métier, la ville, le numéro de téléphone. Tout se comprend sans faire défiler.</td></tr>
+        <tr><td><strong>Dépannage</strong></td><td>Les urgences prises en charge, les horaires réels, le délai habituel.</td></tr>
+        <tr><td><strong>Salle de bains</strong></td><td>Des photos avant et après, les étapes, une idée du budget.</td></tr>
+        <tr><td><strong>Chantiers</strong></td><td>Quelques réalisations avec la commune et le type de travaux.</td></tr>
+        <tr><td><strong>Contact</strong></td><td>Un formulaire court et la zone de déplacement.</td></tr>
+      </tbody>
+    </table>
+    <p>Le dépannage et la rénovation ont chacun leur page parce que ce sont deux clients différents : l'un appelle dans la minute, l'autre compare des devis pendant des semaines. D'autres exemples sont sur la page <a href="/site-internet-entreprise-batiment-rouen.html">site internet pour le bâtiment</a>.</p>
+    <h2>Et si vos clients sont des entreprises ?</h2>
+    <p>Un acheteur ne cherche pas « près de moi » : il vérifie qui vous êtes après un appel ou une recommandation. Le site doit alors montrer vos moyens, vos certifications, vos secteurs et un contact direct. Une présentation claire, à jour, pèse plus qu'une longue liste de services.</p>
+    <h2>Le budget</h2>
+    <p>Comptez à partir de <strong>${VITRINE}</strong> pour un site vitrine, livré en 2 à 4 semaines. Je viens à Oissel pour le premier rendez-vous. Vous êtes juste à côté ? Voyez <a href="/creation-site-internet-saint-etienne-du-rouvray.html">Saint-Étienne-du-Rouvray</a> et <a href="/creation-site-internet-elbeuf.html">Elbeuf</a>.</p>
   </div>
 </section>`,
   faq: [
-    ['Vous déplacez-vous à Oissel ?', 'Oui, pour le premier rendez-vous à Oissel comme à Tourville-la-Rivière, Cléon ou Saint-Étienne-du-Rouvray. La suite du projet avance par téléphone et visio.'],
-    ['Mon entreprise est à Oissel : dois-je viser Rouen sur Google ?', 'Pas en priorité. Il est plus rentable d’être bien placé sur Oissel et les communes voisines, où la concurrence est plus faible, puis d’élargir si vous intervenez réellement plus loin.'],
-    ['Combien coûte un site internet à Oissel ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
+    ['Faut-il une page pour Oissel et une autre pour Elbeuf ?', 'Seulement si vous avez des choses différentes à y dire : des chantiers, une équipe, des délais propres à chaque secteur. Deux pages identiques où seul le nom de la ville change n’apportent rien.'],
+    ['Je n’ai pas de belles photos de chantiers, est-ce bloquant ?', 'Non. Des photos prises au téléphone, nettes et bien éclairées, conviennent très bien. Je vous indique lesquelles prendre, et je peux venir en faire si besoin.'],
+    ['Combien coûte un site internet à Oissel ?', `À partir de ${VITRINE} pour un site vitrine sur mesure. Le premier rendez-vous sur place est gratuit, sans frais de déplacement.`],
   ],
   seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-saint-etienne-du-rouvray.html')],
 },
@@ -470,22 +477,29 @@ export default [
 
 <section class="white">
   <div class="wrap prose">
-    <h2>Être trouvé dans l'ouest rouennais</h2>
+    <h2>Vous travaillez chez vous ou chez vos clients ?</h2>
+    <p>Beaucoup d'indépendants n'ont pas de vitrine : ils exercent à domicile, ou se déplacent. Sur Google, la règle n'est pas la même dans les deux cas.</p>
     <ul>
-      <li><strong>Nommez votre commune et votre quartier</strong> : Canteleu, Croisset, le plateau, et les communes que vous couvrez vraiment, écrits naturellement dans vos pages.</li>
-      <li><strong>Soignez votre fiche Google Business Profile</strong> : bonne adresse, bonne catégorie, photos récentes et avis. C'est elle qui vous place sur la carte.</li>
-      <li><strong>Montrez des réalisations locales</strong>, avec l'accord de vos clients : un chantier, une vitrine, un avant-après.</li>
-      <li><strong>Gardez les mêmes coordonnées partout</strong> : site, fiche Google, Pages Jaunes, réseaux sociaux.</li>
+      <li><strong>Vous recevez du public à une adresse fixe</strong> : affichez-la partout de la même façon, avec l'étage, le parking et l'arrêt de bus le plus proche.</li>
+      <li><strong>Vous vous déplacez uniquement</strong> : Google demande de masquer votre adresse sur la fiche et d'indiquer à la place une zone desservie. Votre domicile reste privé.</li>
+      <li><strong>Vous faites les deux</strong> : l'adresse et la zone desservie peuvent être affichées ensemble.</li>
     </ul>
-    <p>Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a> détaille ces étapes. Pour aller plus loin, l'accompagnement en <a href="/referencement-naturel-rouen.html">référencement naturel</a> est présenté avec son <a href="/prix-referencement-naturel-rouen.html">budget</a>.</p>
-    <h2>Prix, délais et déroulé</h2>
-    <p>Le premier rendez-vous se fait chez vous, dans vos locaux, votre boutique ou sur un chantier. La suite avance à distance, avec des points réguliers par téléphone ou en visio. Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, bases du référencement local comprises, et se réalise en 2 à 4 semaines. Votre entreprise est juste à côté ? Voyez aussi <a href="/creation-site-internet-maromme.html">Maromme</a> et <a href="/creation-site-internet-mont-saint-aignan.html">Mont-Saint-Aignan</a>.</p>
+    <p>Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google</a> explique où régler cela.</p>
+    <h2>Haut ou bas de Canteleu : aidez vos clients à venir</h2>
+    <p>Entre les bords de Seine et le plateau, le dénivelé compte. Un client qui vient de Rouen ne sait pas toujours où se trouve votre rue. Une page d'accès simple, avec un repère connu, un plan et une photo de l'entrée, évite les retards et les appels de dernière minute. C'est aussi un texte que vos concurrents n'ont pas.</p>
+    <h2>Par quoi commencer avec un petit budget</h2>
+    <ol>
+      <li>Une fiche Google complète, gratuite, avec de vraies photos.</li>
+      <li>Un site de quelques pages, à partir de <strong>${VITRINE}</strong>, qui répond aux questions qu'on vous pose toujours.</li>
+      <li>Un avis demandé à chaque client satisfait, avec un lien direct.</li>
+    </ol>
+    <p>Le reste peut attendre. Voisins de Canteleu : <a href="/creation-site-internet-maromme.html">Maromme</a> et <a href="/creation-site-internet-mont-saint-aignan.html">Mont-Saint-Aignan</a>.</p>
   </div>
 </section>`,
   faq: [
-    ['Vous déplacez-vous à Canteleu ?', 'Oui, pour le premier rendez-vous à Canteleu comme à Déville-lès-Rouen, Maromme ou Saint-Martin-de-Boscherville. La suite du projet avance par téléphone et visio.'],
-    ['Mon entreprise est à Canteleu : dois-je viser Rouen sur Google ?', 'Pas en priorité. Il est plus rentable d’être bien placé sur Canteleu et les communes voisines, où la concurrence est plus faible, puis d’élargir si vous intervenez réellement plus loin.'],
-    ['Combien coûte un site internet à Canteleu ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
+    ['J’exerce à domicile à Canteleu : mon adresse sera-t-elle visible ?', 'Sur votre fiche Google, elle peut être masquée si vous ne recevez pas de clients. En revanche, les mentions légales d’un site professionnel doivent comporter une adresse : une domiciliation permet d’éviter d’y mettre votre logement.'],
+    ['Un site est-il utile si je travaille déjà par le bouche-à-oreille ?', 'Oui, parce que la personne à qui l’on vous recommande va souvent chercher votre nom avant d’appeler. Le site confirme la recommandation et donne votre numéro.'],
+    ['Combien coûte un site internet à Canteleu ?', `Un site vitrine sur mesure démarre à ${VITRINE}. Je me déplace à Canteleu pour en parler, sans frais.`],
   ],
   seeAlso: [metierLink('/site-internet-entreprise-batiment-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-maromme.html')],
 },
@@ -522,22 +536,33 @@ export default [
 
 <section class="white">
   <div class="wrap prose">
-    <h2>Être trouvé dans la vallée du Cailly</h2>
-    <ul>
-      <li><strong>Dites où vous êtes et jusqu'où vous allez</strong> : Maromme et les communes que vous couvrez réellement, écrites naturellement dans vos pages.</li>
-      <li><strong>Soignez votre fiche Google Business Profile</strong> : bonne adresse, bonne catégorie, photos récentes et avis. C'est elle qui vous place sur la carte.</li>
-      <li><strong>Montrez votre lieu et vos réalisations</strong> : une vitrine, un cabinet, un chantier, avec l'accord de vos clients.</li>
-      <li><strong>Gardez les mêmes coordonnées partout</strong> : site, fiche Google, Pages Jaunes, réseaux sociaux.</li>
-    </ul>
-    <p>Le <a href="/fiche-google-business-profile-commercants-rouen.html">guide de la fiche Google Business Profile</a> détaille ces étapes. Pour aller plus loin, l'accompagnement en <a href="/referencement-naturel-rouen.html">référencement naturel</a> est présenté avec son <a href="/prix-referencement-naturel-rouen.html">budget</a>.</p>
-    <h2>Prix, délais et déroulé</h2>
-    <p>Je viens vous voir pour le premier rendez-vous, dans votre commerce, votre cabinet ou sur un chantier, puis le projet avance à distance avec des points réguliers. Un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>, bases du référencement local comprises, et se réalise en 2 à 4 semaines. Plus haut dans la vallée ? Voyez aussi <a href="/creation-site-internet-montville.html">Montville</a>. Côté Seine : <a href="/creation-site-internet-canteleu.html">Canteleu</a>.</p>
+    <h2>Quelle page répond à quelle recherche ?</h2>
+    <p>Un bon site local ne répète pas « Maromme » partout. Il donne une réponse nette à chaque question que se posent vos clients. Pour un salon de coiffure, par exemple :</p>
+    <table>
+      <thead><tr><th>Ce que la personne cherche</th><th>Ce qui doit répondre</th></tr></thead>
+      <tbody>
+        <tr><td>« coiffeur Maromme »</td><td>La fiche Google et la page d'accueil</td></tr>
+        <tr><td>« prix balayage »</td><td>Une page de tarifs lisible, pas une photo de la carte</td></tr>
+        <tr><td>« coiffeur ouvert lundi »</td><td>Des horaires exacts, sur le site et sur la fiche</td></tr>
+        <tr><td>Le nom du salon</td><td>Le site, avec le bouton de rendez-vous en haut</td></tr>
+      </tbody>
+    </table>
+    <p>Le même tableau se construit pour un restaurant, un garage ou un cabinet. C'est par là que je commence, avant toute maquette.</p>
+    <h2>Trois contrôles à faire aujourd'hui</h2>
+    <ol>
+      <li><strong>Cherchez votre nom sur Google</strong> depuis un téléphone. Le numéro affiché est-il le bon ?</li>
+      <li><strong>Regardez vos horaires</strong>, jours fériés compris. Une porte fermée coûte un client, et parfois un mauvais avis.</li>
+      <li><strong>Lisez vos trois derniers avis.</strong> Y avez-vous répondu ? Les futurs clients lisent aussi les réponses.</li>
+    </ol>
+    <p>Si l'un des trois coince, corrigez-le avant de penser à un nouveau site : c'est gratuit et l'effet est immédiat. Le <a href="/test-5-secondes-site-internet.html">test des 5 secondes</a> complète ce contrôle pour un site déjà en ligne.</p>
+    <h2>Pour aller plus loin</h2>
+    <p>Un site vitrine démarre à <strong>${VITRINE}</strong> et demande 2 à 4 semaines. Un peu plus haut dans la vallée, à <a href="/creation-site-internet-montville.html">Montville</a>, vous pouvez voir un exemple réel : <a href="/realisations/leclat-de-soi.html">L’éclat de soi</a>. Côté Seine, voyez <a href="/creation-site-internet-canteleu.html">Canteleu</a>.</p>
   </div>
 </section>`,
   faq: [
-    ['Vous déplacez-vous à Maromme ?', 'Oui, pour le premier rendez-vous à Maromme comme à Déville-lès-Rouen, Notre-Dame-de-Bondeville ou au Houlme. La suite se fait par téléphone et visio.'],
-    ['Mon entreprise est à Maromme : dois-je viser Rouen sur Google ?', 'Pas en priorité. Il est plus rentable d’être bien placé sur Maromme et la vallée du Cailly, où la concurrence est plus faible, puis d’élargir si vous intervenez réellement plus loin.'],
-    ['Combien coûte un site internet à Maromme ?', `Le même prix qu’à Rouen : à partir de ${VITRINE} pour un site vitrine sur mesure, sans frais de déplacement pour le premier rendez-vous.`],
+    ['J’ai déjà un site, faut-il tout refaire ?', 'Pas forcément. Si la structure est saine, corriger les titres, les textes et la vitesse peut suffire. Je regarde votre site et je vous dis franchement si une refonte se justifie.'],
+    ['Pouvez-vous reprendre ma fiche Google en même temps ?', 'Oui. Catégories, horaires, photos et description peuvent être revus avec le site, pour que les deux disent la même chose. Vous restez propriétaire de la fiche.'],
+    ['Combien coûte un site internet à Maromme ?', `Le tarif de départ est de ${VITRINE} pour un site vitrine sur mesure, rendez-vous sur place compris.`],
   ],
   seeAlso: [metierLink('/site-internet-therapeute-praticien-rouen.html'), metierLink('/site-internet-artisan-commercant-rouen.html'), cityLink('/creation-site-internet-montville.html')],
 },

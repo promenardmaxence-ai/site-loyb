@@ -13,6 +13,7 @@ fs.mkdirSync(path.join(ROOT, 'img/og'), { recursive: true });
 const visualFor = (p) => {
   if (/lupalines|e-commerce|index|realisations\.html/.test(p)) return 'img/w/lupalines-desktop-1440.webp';
   if (/artisan|elbeuf/.test(p)) return 'img/w/greginstall-desktop-1440.webp';
+  if (/leclat-de-soi/.test(p)) return 'img/w/leclatdesoi-desktop-1440.webp';
   if (/community/.test(p)) return 'img/w/eclat-video-610.webp';
   return null;
 };

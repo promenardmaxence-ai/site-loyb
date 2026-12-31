@@ -181,6 +181,7 @@ export const PROJECTS = {
     desk: 'leclatdesoi-desktop',
     alt: "Site vitrine de L'éclat de soi, espace nutrition et bien-être à Montville près de Rouen",
     text: "Un site vitrine pour un cabinet de nutrition et de bien-être : présentation de l'accompagnement, prise de rendez-vous directe.",
+    caseStudy: '/realisations/leclat-de-soi.html',
   },
   greginstall: {
     name: 'Greg Install', url: 'https://greginstall.com/', display: 'greginstall.com',
@@ -365,7 +366,7 @@ function footer() {
       <div><p class="foot-h">Services</p><ul>${SERVICES.map((s) => `<li><a href="${s.href}">${s.label}</a></li>`).join('')}<li><a href="/formateur-creation-site-web-rouen.html">Formation</a></li></ul></div>
       <div><p class="foot-h">Métiers</p><ul>${METIERS.map((m) => `<li><a href="${m.href}">${m.label}</a></li>`).join('')}<li><a href="/site-internet-par-metier.html">Tous les métiers</a></li></ul></div>
       <div><p class="foot-h">Villes</p><ul>${CITIES.map((c) => `<li><a href="${c.href}">Site internet ${c.label}</a></li>`).join('')}<li><a href="/zones-intervention.html">Zones d'intervention</a></li></ul></div>
-      <div><p class="foot-h">Loyb</p><ul><li><a href="/realisations.html">Réalisations</a></li><li><a href="/realisations/les-lupalines.html">Étude de cas Les Lupalines</a></li>${SITE.googleReviewsPageUrl ? `<li><a href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google</a></li>` : ''}<li><a href="/actualites.html">Blog</a></li><li><a href="/article-prix-site-web-rouen.html">Prix d'un site vitrine</a></li><li><a href="/a-propos.html">À propos</a></li><li><a href="/contact.html">Contact & devis</a></li>${SITE.googleReviewUrl ? `<li><a href="${SITE.googleReviewUrl}" target="_blank" rel="noopener">Laisser un avis Google</a></li>` : '<!-- TODO — lien « Laisser un avis Google » : renseigner googleReviewUrl dans _src/site.mjs -->'}<li><a href="/mentions-legales.html">Mentions légales</a></li><li><a href="/politique-confidentialite.html">Confidentialité</a></li></ul></div>
+      <div><p class="foot-h">Loyb</p><ul><li><a href="/realisations.html">Réalisations</a></li><li><a href="/realisations/les-lupalines.html">Étude de cas Les Lupalines</a></li><li><a href="/realisations/leclat-de-soi.html">Étude de cas L’éclat de soi</a></li>${SITE.googleReviewsPageUrl ? `<li><a href="${SITE.googleReviewsPageUrl}" target="_blank" rel="noopener">Voir mes avis Google</a></li>` : ''}<li><a href="/actualites.html">Blog</a></li><li><a href="/article-prix-site-web-rouen.html">Prix d'un site vitrine</a></li><li><a href="/a-propos.html">À propos</a></li><li><a href="/contact.html">Contact & devis</a></li>${SITE.googleReviewUrl ? `<li><a href="${SITE.googleReviewUrl}" target="_blank" rel="noopener">Laisser un avis Google</a></li>` : '<!-- TODO — lien « Laisser un avis Google » : renseigner googleReviewUrl dans _src/site.mjs -->'}<li><a href="/mentions-legales.html">Mentions légales</a></li><li><a href="/politique-confidentialite.html">Confidentialité</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Loyb — ${SITE.owner}, ${a.city} (Normandie)</span><span>Site conçu et référencé par Loyb</span></div>
   </div>

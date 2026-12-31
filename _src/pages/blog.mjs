@@ -80,9 +80,9 @@ article({
   path: '/article-prix-site-web-rouen.html', draft: false,
   title: 'Prix site vitrine Rouen : ce qui est inclus dès 800 € | Loyb',
   description: `Prix d'un site vitrine à Rouen : ce qui est inclus dès ${VITRINE}, les tarifs du marché, le vrai coût d'un site pas cher. Devis gratuit sous 24 h.`,
-  cat: 'Création de site', h1: 'Prix d’un site vitrine à <em>Rouen</em> : combien prévoir en 2026 ?',
+  cat: 'Création de site', h1: 'Prix d’un site vitrine à <em>Rouen</em> : combien prévoir en 2027 ?',
   lede: 'Un site vitrine peut coûter 300 € chez un freelance débutant ou 8 000 € dans une grande agence. Entre les deux, voici les prix du marché, ce qui justifie l’écart, et comment ne pas payer trop cher pour un résultat décevant.',
-  date: '2026-04-15', dateLabel: '15 avril 2026', modified: '2026-12-14', read: '5 min',
+  date: '2026-04-15', dateLabel: '15 avril 2026', modified: '2026-12-31', read: '5 min',
   tocItems: [['inclus', 'Ce qui est inclus dès 800 €'], ['types', 'Les types de sites et leurs prix'], ['variations', 'Pourquoi les prix varient autant'], ['pas-cher', 'Un site pas cher, bonne idée ?'], ['prestataires', 'Freelance, agence ou studio'], ['retenir', 'À retenir avant de choisir']],
   body: `
 <p>C'est souvent la première question, et elle mérite une réponse claire. Chez moi, un site vitrine sur mesure démarre à <strong>${VITRINE}</strong>. Voici exactement ce que ce prix comprend, puis les repères du marché rouennais pour comparer.</p>
